@@ -1,0 +1,3 @@
+run_id,measured_at,member,experiment,scale,env,dataset,job,executors,repeat,metric,value,unit,status,git_commit,notes
+20261129-120422-D-resource-phase3-hyperv,2026-11-29T12:04:22+00:00,D,resource,1000,k3s,,phase3-hyperv,,1,vm_hours,100.91,h,ok,84c93c6,"Hyper-V local host 4 VMs (12 vCPU, 16 GiB RAM), 25.23h wall time (2026-11-24T10:15:40Z to 2026-11-25T11:29:22Z); cost_usd=0 because local Hyper-V"
+20261129-120422-D-resource-phase3-hyperv,2026-11-29T12:04:22+00:00,D,resource,1000,k3s,,phase3-hyperv,,1,cost_usd,0,USD,ok,84c93c6,"Hyper-V local host 4 VMs (12 vCPU, 16 GiB RAM), 25.23h wall time (2026-11-24T10:15:40Z to 2026-11-25T11:29:22Z); cost_usd=0 because local Hyper-V"

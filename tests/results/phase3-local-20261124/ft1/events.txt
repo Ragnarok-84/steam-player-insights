@@ -1,78 +1,304 @@
-LAST SEEN   TYPE      REASON             OBJECT                              MESSAGE
-58m         Normal    Killing            pod/p3-s3-1000-e1-r3-wszgh          Stopping container driver
-58m         Normal    Killing            pod/p3-s3-1000-e1-r3-wszgh          Stopping container producer
-58m         Warning   FailedScheduling   pod/p3-s3-1000-e2-r1-kjglt          0/4 nodes are available: 1 Insufficient memory, 3 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
-58m         Normal    SuccessfulCreate   job/p3-s3-1000-e2-r1                Created pod: p3-s3-1000-e2-r1-kjglt
-58m         Normal    Created            pod/p3-s3-1000-e2-r1-kjglt          Created container: producer
-58m         Normal    Pulled             pod/p3-s3-1000-e2-r1-kjglt          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-58m         Normal    Started            pod/p3-s3-1000-e2-r1-kjglt          Started container driver
-58m         Normal    Created            pod/p3-s3-1000-e2-r1-kjglt          Created container: driver
-58m         Normal    Pulled             pod/p3-s3-1000-e2-r1-kjglt          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-58m         Normal    Scheduled          pod/p3-s3-1000-e2-r1-kjglt          Successfully assigned steam-ft/p3-s3-1000-e2-r1-kjglt to steam-worker-3
-58m         Normal    Started            pod/p3-s3-1000-e2-r1-kjglt          Started container producer
-58m         Normal    Started            pod/p3-s3-1000-e2-r1-kjglt-exec-1   Started container spark-kubernetes-executor
-58m         Normal    Created            pod/p3-s3-1000-e2-r1-kjglt-exec-1   Created container: spark-kubernetes-executor
-58m         Normal    Scheduled          pod/p3-s3-1000-e2-r1-kjglt-exec-2   Successfully assigned steam-ft/p3-s3-1000-e2-r1-kjglt-exec-2 to steam-worker-1
-58m         Normal    Pulled             pod/p3-s3-1000-e2-r1-kjglt-exec-2   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-58m         Normal    Scheduled          pod/p3-s3-1000-e2-r1-kjglt-exec-1   Successfully assigned steam-ft/p3-s3-1000-e2-r1-kjglt-exec-1 to steam-worker-2
-58m         Normal    Pulled             pod/p3-s3-1000-e2-r1-kjglt-exec-1   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-58m         Normal    Created            pod/p3-s3-1000-e2-r1-kjglt-exec-2   Created container: spark-kubernetes-executor
-58m         Normal    Started            pod/p3-s3-1000-e2-r1-kjglt-exec-2   Started container spark-kubernetes-executor
-55m         Normal    Killing            pod/p3-s3-1000-e2-r1-kjglt          Stopping container driver
-55m         Normal    Killing            pod/p3-s3-1000-e2-r1-kjglt          Stopping container producer
-55m         Warning   FailedScheduling   pod/p3-s3-1000-e2-r2-72rz8          0/4 nodes are available: 1 Insufficient memory, 3 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
-55m         Normal    SuccessfulCreate   job/p3-s3-1000-e2-r2                Created pod: p3-s3-1000-e2-r2-72rz8
-54m         Normal    Scheduled          pod/p3-s3-1000-e2-r2-72rz8          Successfully assigned steam-ft/p3-s3-1000-e2-r2-72rz8 to steam-worker-3
-54m         Normal    Pulled             pod/p3-s3-1000-e2-r2-72rz8          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-54m         Normal    Created            pod/p3-s3-1000-e2-r2-72rz8          Created container: producer
-54m         Normal    Started            pod/p3-s3-1000-e2-r2-72rz8          Started container producer
-54m         Normal    Started            pod/p3-s3-1000-e2-r2-72rz8          Started container driver
-54m         Normal    Created            pod/p3-s3-1000-e2-r2-72rz8          Created container: driver
-54m         Normal    Pulled             pod/p3-s3-1000-e2-r2-72rz8          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-54m         Normal    Started            pod/p3-s3-1000-e2-r2-72rz8-exec-2   Started container spark-kubernetes-executor
-54m         Normal    Created            pod/p3-s3-1000-e2-r2-72rz8-exec-1   Created container: spark-kubernetes-executor
-54m         Normal    Started            pod/p3-s3-1000-e2-r2-72rz8-exec-1   Started container spark-kubernetes-executor
-54m         Normal    Scheduled          pod/p3-s3-1000-e2-r2-72rz8-exec-2   Successfully assigned steam-ft/p3-s3-1000-e2-r2-72rz8-exec-2 to steam-worker-1
-54m         Normal    Pulled             pod/p3-s3-1000-e2-r2-72rz8-exec-2   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-54m         Normal    Created            pod/p3-s3-1000-e2-r2-72rz8-exec-2   Created container: spark-kubernetes-executor
-54m         Normal    Scheduled          pod/p3-s3-1000-e2-r2-72rz8-exec-1   Successfully assigned steam-ft/p3-s3-1000-e2-r2-72rz8-exec-1 to steam-worker-2
-54m         Normal    Pulled             pod/p3-s3-1000-e2-r2-72rz8-exec-1   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-51m         Normal    Killing            pod/p3-s3-1000-e2-r2-72rz8          Stopping container driver
-51m         Normal    Killing            pod/p3-s3-1000-e2-r2-72rz8          Stopping container producer
-51m         Warning   FailedScheduling   pod/p3-s3-1000-e2-r3-scm59          0/4 nodes are available: 1 Insufficient memory, 3 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
-51m         Normal    SuccessfulCreate   job/p3-s3-1000-e2-r3                Created pod: p3-s3-1000-e2-r3-scm59
-51m         Normal    Started            pod/p3-s3-1000-e2-r3-scm59          Started container producer
-51m         Normal    Pulled             pod/p3-s3-1000-e2-r3-scm59          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-51m         Normal    Started            pod/p3-s3-1000-e2-r3-scm59          Started container driver
-51m         Normal    Created            pod/p3-s3-1000-e2-r3-scm59          Created container: driver
-51m         Normal    Pulled             pod/p3-s3-1000-e2-r3-scm59          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-51m         Normal    Scheduled          pod/p3-s3-1000-e2-r3-scm59          Successfully assigned steam-ft/p3-s3-1000-e2-r3-scm59 to steam-worker-3
-51m         Normal    Created            pod/p3-s3-1000-e2-r3-scm59          Created container: producer
-51m         Normal    Killing            pod/p3-s3-1000-e2-r2-72rz8-exec-2   Stopping container spark-kubernetes-executor
-51m         Normal    Killing            pod/p3-s3-1000-e2-r2-72rz8-exec-1   Stopping container spark-kubernetes-executor
-51m         Normal    Scheduled          pod/p3-s3-1000-e2-r3-scm59-exec-1   Successfully assigned steam-ft/p3-s3-1000-e2-r3-scm59-exec-1 to steam-worker-2
-51m         Normal    Created            pod/p3-s3-1000-e2-r3-scm59-exec-1   Created container: spark-kubernetes-executor
-51m         Normal    Started            pod/p3-s3-1000-e2-r3-scm59-exec-1   Started container spark-kubernetes-executor
-51m         Normal    Scheduled          pod/p3-s3-1000-e2-r3-scm59-exec-2   Successfully assigned steam-ft/p3-s3-1000-e2-r3-scm59-exec-2 to steam-worker-1
-51m         Normal    Pulled             pod/p3-s3-1000-e2-r3-scm59-exec-2   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-51m         Normal    Created            pod/p3-s3-1000-e2-r3-scm59-exec-2   Created container: spark-kubernetes-executor
-51m         Normal    Started            pod/p3-s3-1000-e2-r3-scm59-exec-2   Started container spark-kubernetes-executor
-51m         Normal    Pulled             pod/p3-s3-1000-e2-r3-scm59-exec-1   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-48m         Normal    Killing            pod/p3-s3-1000-e2-r3-scm59          Stopping container driver
-48m         Normal    Killing            pod/p3-s3-1000-e2-r3-scm59          Stopping container producer
-47m         Normal    Killing            pod/p3-s3-1000-e2-r3-scm59-exec-1   Stopping container spark-kubernetes-executor
-5m16s       Normal    Scheduled          pod/phase3-ft1-watch-mpdzv          Successfully assigned steam-ft/phase3-ft1-watch-mpdzv to steam-worker-3
-5m16s       Normal    SuccessfulCreate   job/phase3-ft1-watch                Created pod: phase3-ft1-watch-mpdzv
-5m16s       Normal    Started            pod/phase3-ft1-watch-mpdzv          Started container observer
-5m16s       Normal    Created            pod/phase3-ft1-watch-mpdzv          Created container: observer
-5m16s       Normal    Pulled             pod/phase3-ft1-watch-mpdzv          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
-4m57s       Normal    Killing            pod/kafka-1                         Stopping container kafka
-4m50s       Normal    Pulled             pod/kafka-1                         Container image "busybox:1.37.0" already present on machine
-4m50s       Normal    Started            pod/kafka-1                         Started container volume-permissions
-4m50s       Normal    Created            pod/kafka-1                         Created container: volume-permissions
-4m50s       Normal    Scheduled          pod/kafka-1                         Successfully assigned steam-ft/kafka-1 to steam-server
-4m50s       Normal    SuccessfulCreate   statefulset/kafka                   create Pod kafka-1 in StatefulSet kafka successful
-4m49s       Normal    Started            pod/kafka-1                         Started container kafka
-4m49s       Normal    Created            pod/kafka-1                         Created container: kafka
-4m49s       Normal    Pulled             pod/kafka-1                         Container image "apache/kafka:3.9.1" already present on machine
-0s          Normal    Completed          job/phase3-ft1-watch                Job completed
+LAST SEEN   TYPE      REASON                 OBJECT                                      MESSAGE
+4d2h        Normal    Pulled                 pod/phase3-ft1-watch-mpdzv                  Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Started                pod/phase3-ft1-watch-mpdzv                  Started container observer
+4d2h        Normal    Created                pod/phase3-ft1-watch-mpdzv                  Created container: observer
+4d2h        Normal    Scheduled              pod/phase3-ft1-watch-mpdzv                  Successfully assigned steam-ft/phase3-ft1-watch-mpdzv to steam-worker-3
+4d2h        Normal    SuccessfulCreate       job/phase3-ft1-watch                        Created pod: phase3-ft1-watch-mpdzv
+4d2h        Normal    Killing                pod/kafka-1                                 Stopping container kafka
+4d2h        Normal    Created                pod/kafka-1                                 Created container: volume-permissions
+4d2h        Normal    Started                pod/kafka-1                                 Started container volume-permissions
+4d2h        Normal    SuccessfulCreate       statefulset/kafka                           create Pod kafka-1 in StatefulSet kafka successful
+4d2h        Normal    Pulled                 pod/kafka-1                                 Container image "busybox:1.37.0" already present on machine
+4d2h        Normal    Scheduled              pod/kafka-1                                 Successfully assigned steam-ft/kafka-1 to steam-server
+4d2h        Normal    Pulled                 pod/kafka-1                                 Container image "apache/kafka:3.9.1" already present on machine
+4d2h        Normal    Started                pod/kafka-1                                 Started container kafka
+4d2h        Normal    Created                pod/kafka-1                                 Created container: kafka
+4d2h        Normal    Completed              job/phase3-ft1-watch                        Job completed
+4d2h        Normal    SuccessfulCreate       job/phase3-ft2-watch                        Created pod: phase3-ft2-watch-lrzkv
+4d2h        Normal    Scheduled              pod/phase3-ft2-watch-lrzkv                  Successfully assigned steam-ft/phase3-ft2-watch-lrzkv to steam-worker-3
+4d2h        Normal    Pulled                 pod/phase3-ft2-watch-lrzkv                  Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Created                pod/phase3-ft2-watch-lrzkv                  Created container: observer
+4d2h        Normal    Started                pod/phase3-ft2-watch-lrzkv                  Started container observer
+4d2h        Normal    Killing                pod/datanode-0                              Stopping container datanode
+4d2h        Normal    Started                pod/datanode-0                              Started container datanode
+4d2h        Normal    SuccessfulCreate       statefulset/datanode                        create Pod datanode-0 in StatefulSet datanode successful
+4d2h        Normal    Created                pod/datanode-0                              Created container: datanode
+4d2h        Normal    Pulled                 pod/datanode-0                              Container image "apache/hadoop:3.4.1" already present on machine
+4d2h        Normal    Scheduled              pod/datanode-0                              Successfully assigned steam-ft/datanode-0 to steam-worker-1
+4d2h        Normal    Completed              job/phase3-ft2-watch                        Job completed
+4d2h        Normal    SuccessfulCreate       job/p3-ft3a-batch-e2                        Created pod: p3-ft3a-batch-e2-ds6f7
+4d2h        Normal    Created                pod/p3-ft3a-batch-e2-ds6f7                  Created container: driver
+4d2h        Normal    Scheduled              pod/p3-ft3a-batch-e2-ds6f7                  Successfully assigned steam-ft/p3-ft3a-batch-e2-ds6f7 to steam-worker-3
+4d2h        Normal    Pulled                 pod/p3-ft3a-batch-e2-ds6f7                  Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Started                pod/p3-ft3a-batch-e2-ds6f7                  Started container driver
+4d2h        Normal    Scheduled              pod/p3-ft3a-batch-e2-ds6f7-exec-1           Successfully assigned steam-ft/p3-ft3a-batch-e2-ds6f7-exec-1 to steam-worker-2
+4d2h        Normal    Scheduled              pod/p3-ft3a-batch-e2-ds6f7-exec-2           Successfully assigned steam-ft/p3-ft3a-batch-e2-ds6f7-exec-2 to steam-worker-1
+4d2h        Normal    Created                pod/p3-ft3a-batch-e2-ds6f7-exec-1           Created container: spark-kubernetes-executor
+4d2h        Normal    Created                pod/p3-ft3a-batch-e2-ds6f7-exec-2           Created container: spark-kubernetes-executor
+4d2h        Normal    Pulled                 pod/p3-ft3a-batch-e2-ds6f7-exec-2           Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Started                pod/p3-ft3a-batch-e2-ds6f7-exec-2           Started container spark-kubernetes-executor
+4d2h        Normal    Started                pod/p3-ft3a-batch-e2-ds6f7-exec-1           Started container spark-kubernetes-executor
+4d2h        Normal    Pulled                 pod/p3-ft3a-batch-e2-ds6f7-exec-1           Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Killing                pod/p3-ft3a-batch-e2-ds6f7-exec-1           Stopping container spark-kubernetes-executor
+4d2h        Normal    Started                pod/p3-ft3a-batch-e2-ds6f7-exec-3           Started container spark-kubernetes-executor
+4d2h        Normal    Scheduled              pod/p3-ft3a-batch-e2-ds6f7-exec-3           Successfully assigned steam-ft/p3-ft3a-batch-e2-ds6f7-exec-3 to steam-worker-2
+4d2h        Normal    Pulled                 pod/p3-ft3a-batch-e2-ds6f7-exec-3           Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Created                pod/p3-ft3a-batch-e2-ds6f7-exec-3           Created container: spark-kubernetes-executor
+4d2h        Normal    Completed              job/p3-ft3a-batch-e2                        Job completed
+4d2h        Normal    Scheduled              pod/p3-ft3a-compare-j549r                   Successfully assigned steam-ft/p3-ft3a-compare-j549r to steam-worker-3
+4d2h        Normal    SuccessfulCreate       job/p3-ft3a-compare                         Created pod: p3-ft3a-compare-j549r
+4d2h        Normal    Pulled                 pod/p3-ft3a-compare-j549r                   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Created                pod/p3-ft3a-compare-j549r                   Created container: driver
+4d2h        Normal    Started                pod/p3-ft3a-compare-j549r                   Started container driver
+4d2h        Normal    Scheduled              pod/p3-ft3a-compare-j549r-exec-1            Successfully assigned steam-ft/p3-ft3a-compare-j549r-exec-1 to steam-worker-2
+4d2h        Normal    Scheduled              pod/p3-ft3a-compare-j549r-exec-2            Successfully assigned steam-ft/p3-ft3a-compare-j549r-exec-2 to steam-worker-1
+4d2h        Normal    Started                pod/p3-ft3a-compare-j549r-exec-2            Started container spark-kubernetes-executor
+4d2h        Normal    Created                pod/p3-ft3a-compare-j549r-exec-2            Created container: spark-kubernetes-executor
+4d2h        Normal    Pulled                 pod/p3-ft3a-compare-j549r-exec-2            Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Pulled                 pod/p3-ft3a-compare-j549r-exec-1            Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Created                pod/p3-ft3a-compare-j549r-exec-1            Created container: spark-kubernetes-executor
+4d2h        Normal    Started                pod/p3-ft3a-compare-j549r-exec-1            Started container spark-kubernetes-executor
+4d2h        Normal    Completed              job/p3-ft3a-compare                         Job completed
+4d2h        Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-4rtlh          Started container driver
+4d2h        Normal    ScalingReplicaSet      deployment/p3-ft3b-s1-e1                    Scaled up replica set p3-ft3b-s1-e1-67689c5644 from 0 to 1
+4d2h        Normal    SuccessfulCreate       replicaset/p3-ft3b-s1-e1-67689c5644         Created pod: p3-ft3b-s1-e1-67689c5644-4rtlh
+4d2h        Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-4rtlh          Created container: driver
+4d2h        Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-4rtlh          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-4rtlh          Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-4rtlh to steam-worker-3
+4d2h        Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-4rtlh-exec-1   Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-4rtlh-exec-1 to steam-worker-2
+4d2h        Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-4rtlh-exec-1   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-4rtlh-exec-1   Created container: spark-kubernetes-executor
+4d2h        Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-4rtlh-exec-1   Started container spark-kubernetes-executor
+4d2h        Normal    SuccessfulCreate       replicaset/p3-ft3b-s1-e1-67689c5644         Created pod: p3-ft3b-s1-e1-67689c5644-sk8xj
+4d2h        Normal    Killing                pod/p3-ft3b-s1-e1-67689c5644-4rtlh          Stopping container driver
+4d2h        Warning   FailedScheduling       pod/p3-ft3b-s1-e1-67689c5644-sk8xj          0/4 nodes are available: 1 Insufficient memory, 3 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
+4d2h        Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-sk8xj          Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-sk8xj to steam-worker-3
+4d2h        Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-sk8xj          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-sk8xj          Created container: driver
+4d2h        Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-sk8xj          Started container driver
+4d2h        Normal    Killing                pod/p3-ft3b-s1-e1-67689c5644-sk8xj          Stopping container driver
+4d2h        Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-sk8xj-exec-1   Created container: spark-kubernetes-executor
+4d2h        Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-sk8xj-exec-1   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d2h        Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-sk8xj-exec-1   Started container spark-kubernetes-executor
+4d2h        Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-sk8xj-exec-1   Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-sk8xj-exec-1 to steam-worker-2
+4d1h        Normal    Created                pod/phase3-ft5-watch-j28sv                  Created container: observer
+4d1h        Normal    Pulled                 pod/phase3-ft5-watch-j28sv                  Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+4d1h        Normal    Scheduled              pod/phase3-ft5-watch-j28sv                  Successfully assigned steam-ft/phase3-ft5-watch-j28sv to steam-worker-3
+4d1h        Normal    Started                pod/phase3-ft5-watch-j28sv                  Started container observer
+4d1h        Normal    SuccessfulCreate       job/phase3-ft5-watch                        Created pod: phase3-ft5-watch-j28sv
+4d1h        Warning   NodeNotReady           pod/datanode-0                              Node is not ready
+4d1h        Warning   NodeNotReady           pod/kafka-2                                 Node is not ready
+4d1h        Normal    SandboxChanged         pod/kafka-2                                 Pod sandbox changed, it will be killed and re-created.
+4d1h        Normal    SandboxChanged         pod/datanode-0                              Pod sandbox changed, it will be killed and re-created.
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-100-e2-cm794-exec-2            Cancelling deletion of Pod steam-ft/p3-batch-100-e2-cm794-exec-2
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-500-e4-fllqf-exec-1            Cancelling deletion of Pod steam-ft/p3-batch-500-e4-fllqf-exec-1
+4d1h        Normal    TaintManagerEviction   pod/datanode-0                              Cancelling deletion of Pod steam-ft/datanode-0
+4d1h        Normal    TaintManagerEviction   pod/p3-b9-1000-e2-r2-retry-stpcc-exec-2     Cancelling deletion of Pod steam-ft/p3-b9-1000-e2-r2-retry-stpcc-exec-2
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-1000-e4-lplfp-exec-14          Cancelling deletion of Pod steam-ft/p3-batch-1000-e4-lplfp-exec-14
+4d1h        Normal    TaintManagerEviction   pod/p3-pilot-batch-e2-zx6kg-exec-2          Cancelling deletion of Pod steam-ft/p3-pilot-batch-e2-zx6kg-exec-2
+4d1h        Normal    TaintManagerEviction   pod/p3-b9-1000-e2-r3-retry-x2rns-exec-2     Cancelling deletion of Pod steam-ft/p3-b9-1000-e2-r3-retry-x2rns-exec-2
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-500-e1-72w4d-exec-4            Cancelling deletion of Pod steam-ft/p3-batch-500-e1-72w4d-exec-4
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-1000-e4-lplfp-exec-11          Cancelling deletion of Pod steam-ft/p3-batch-1000-e4-lplfp-exec-11
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-500-e2-tg6mq-exec-5            Cancelling deletion of Pod steam-ft/p3-batch-500-e2-tg6mq-exec-5
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-1000-e4-lplfp-exec-10          Cancelling deletion of Pod steam-ft/p3-batch-1000-e4-lplfp-exec-10
+4d1h        Normal    TaintManagerEviction   pod/p3-ft3a-compare-j549r-exec-2            Cancelling deletion of Pod steam-ft/p3-ft3a-compare-j549r-exec-2
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-500-e2-tg6mq-exec-6            Cancelling deletion of Pod steam-ft/p3-batch-500-e2-tg6mq-exec-6
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-100-e2-cm794-exec-4            Cancelling deletion of Pod steam-ft/p3-batch-100-e2-cm794-exec-4
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-1000-e2-bc2xw-exec-9           Cancelling deletion of Pod steam-ft/p3-batch-1000-e2-bc2xw-exec-9
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-1000-e2-bc2xw-exec-6           Cancelling deletion of Pod steam-ft/p3-batch-1000-e2-bc2xw-exec-6
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-100-e2-cm794-exec-6            Cancelling deletion of Pod steam-ft/p3-batch-100-e2-cm794-exec-6
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-500-e4-fllqf-exec-2            Cancelling deletion of Pod steam-ft/p3-batch-500-e4-fllqf-exec-2
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-1000-e2-bc2xw-exec-12          Cancelling deletion of Pod steam-ft/p3-batch-1000-e2-bc2xw-exec-12
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-100-e4-p6hdk-exec-11           Cancelling deletion of Pod steam-ft/p3-batch-100-e4-p6hdk-exec-11
+4d1h        Normal    TaintManagerEviction   pod/p3-ft3a-batch-e2-ds6f7-exec-2           Cancelling deletion of Pod steam-ft/p3-ft3a-batch-e2-ds6f7-exec-2
+4d1h        Normal    TaintManagerEviction   pod/p3-probe-e4-twgbw-exec-2                Cancelling deletion of Pod steam-ft/p3-probe-e4-twgbw-exec-2
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-100-e4-p6hdk-exec-2            Cancelling deletion of Pod steam-ft/p3-batch-100-e4-p6hdk-exec-2
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-1000-e1-8wgkb-exec-4           Cancelling deletion of Pod steam-ft/p3-batch-1000-e1-8wgkb-exec-4
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-500-e4-fllqf-exec-5            Cancelling deletion of Pod steam-ft/p3-batch-500-e4-fllqf-exec-5
+4d1h        Normal    TaintManagerEviction   pod/kafka-2                                 Cancelling deletion of Pod steam-ft/kafka-2
+4d1h        Normal    TaintManagerEviction   pod/p3-batch-100-e4-p6hdk-exec-6            Cancelling deletion of Pod steam-ft/p3-batch-100-e4-p6hdk-exec-6
+4d1h        Normal    Completed              job/phase3-ft5-watch                        Job completed
+4d1h        Normal    SandboxChanged         pod/kafka-2                                 Pod sandbox changed, it will be killed and re-created.
+4d1h        Normal    SandboxChanged         pod/datanode-0                              Pod sandbox changed, it will be killed and re-created.
+4d1h        Normal    Pulled                 pod/datanode-0                              Container image "apache/hadoop:3.4.1" already present on machine
+4d1h        Normal    Pulled                 pod/kafka-2                                 Container image "busybox:1.37.0" already present on machine
+4d1h        Normal    Created                pod/datanode-0                              Created container: datanode
+4d1h        Normal    Created                pod/kafka-2                                 Created container: kafka
+4d1h        Normal    Started                pod/datanode-0                              Started container datanode
+4d1h        Normal    Created                pod/kafka-2                                 Created container: volume-permissions
+4d1h        Normal    Pulled                 pod/kafka-2                                 Container image "apache/kafka:3.9.1" already present on machine
+4d1h        Normal    Started                pod/kafka-2                                 Started container kafka
+4d1h        Normal    Started                pod/kafka-2                                 Started container volume-permissions
+4d1h        Warning   Unhealthy              pod/datanode-0                              Startup probe failed: curl: (7) Failed connect to localhost:9864; Connection refused
+4d1h        Warning   Unhealthy              pod/kafka-2                                 Startup probe failed: command timed out: "bash -ec /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null" timed out after 10s
+4d1h        Warning   Unhealthy              pod/kafka-1                                 Readiness probe failed: command timed out: "bash -ec /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null" timed out after 10s
+4d1h        Warning   NodeNotReady           pod/kafka-0                                 Node is not ready
+18m         Normal    SandboxChanged         pod/datanode-1                              Pod sandbox changed, it will be killed and re-created.
+18m         Normal    SandboxChanged         pod/elasticsearch-0                         Pod sandbox changed, it will be killed and re-created.
+18m         Normal    SandboxChanged         pod/kafka-1                                 Pod sandbox changed, it will be killed and re-created.
+18m         Normal    SandboxChanged         pod/namenode-0                              Pod sandbox changed, it will be killed and re-created.
+18m         Normal    Pulled                 pod/datanode-1                              Container image "apache/hadoop:3.4.1" already present on machine
+18m         Normal    Pulled                 pod/kafka-1                                 Container image "busybox:1.37.0" already present on machine
+18m         Normal    TaintManagerEviction   pod/p3-batch-500-e1-72w4d                   Cancelling deletion of Pod steam-ft/p3-batch-500-e1-72w4d
+18m         Normal    TaintManagerEviction   pod/p3-batch-100-e2-cm794-exec-6            Cancelling deletion of Pod steam-ft/p3-batch-100-e2-cm794-exec-6
+18m         Normal    TaintManagerEviction   pod/p3-batch-1000-e4-lplfp-exec-11          Cancelling deletion of Pod steam-ft/p3-batch-1000-e4-lplfp-exec-11
+18m         Normal    TaintManagerEviction   pod/p3-batch-500-e1-72w4d-exec-4            Cancelling deletion of Pod steam-ft/p3-batch-500-e1-72w4d-exec-4
+18m         Normal    TaintManagerEviction   pod/kafka-2                                 Cancelling deletion of Pod steam-ft/kafka-2
+18m         Normal    TaintManagerEviction   pod/p3-b9-1000-e2-r2-retry-stpcc-exec-2     Cancelling deletion of Pod steam-ft/p3-b9-1000-e2-r2-retry-stpcc-exec-2
+18m         Normal    TaintManagerEviction   pod/p3-batch-1000-e4-lplfp-exec-10          Cancelling deletion of Pod steam-ft/p3-batch-1000-e4-lplfp-exec-10
+18m         Normal    TaintManagerEviction   pod/p3-batch-500-e2-tg6mq-exec-5            Cancelling deletion of Pod steam-ft/p3-batch-500-e2-tg6mq-exec-5
+18m         Normal    TaintManagerEviction   pod/p3-b9-1000-e2-r3-retry-x2rns-exec-2     Cancelling deletion of Pod steam-ft/p3-b9-1000-e2-r3-retry-x2rns-exec-2
+18m         Normal    TaintManagerEviction   pod/p3-batch-1000-e2-bc2xw-exec-9           Cancelling deletion of Pod steam-ft/p3-batch-1000-e2-bc2xw-exec-9
+18m         Normal    TaintManagerEviction   pod/p3-batch-500-e2-tg6mq-exec-6            Cancelling deletion of Pod steam-ft/p3-batch-500-e2-tg6mq-exec-6
+18m         Normal    TaintManagerEviction   pod/p3-probe-e4-twgbw                       Cancelling deletion of Pod steam-ft/p3-probe-e4-twgbw
+18m         Normal    TaintManagerEviction   pod/p3-batch-1000-e2-bc2xw-exec-6           Cancelling deletion of Pod steam-ft/p3-batch-1000-e2-bc2xw-exec-6
+18m         Normal    TaintManagerEviction   pod/p3-batch-500-e4-fllqf-exec-1            Cancelling deletion of Pod steam-ft/p3-batch-500-e4-fllqf-exec-1
+18m         Normal    TaintManagerEviction   pod/p3-probe-e4-twgbw-exec-2                Cancelling deletion of Pod steam-ft/p3-probe-e4-twgbw-exec-2
+18m         Normal    TaintManagerEviction   pod/p3-batch-1000-e2-bc2xw-exec-12          Cancelling deletion of Pod steam-ft/p3-batch-1000-e2-bc2xw-exec-12
+18m         Normal    TaintManagerEviction   pod/p3-batch-500-e4-fllqf-exec-2            Cancelling deletion of Pod steam-ft/p3-batch-500-e4-fllqf-exec-2
+18m         Normal    TaintManagerEviction   pod/p3-batch-1000-e1-8wgkb-exec-4           Cancelling deletion of Pod steam-ft/p3-batch-1000-e1-8wgkb-exec-4
+18m         Normal    TaintManagerEviction   pod/p3-batch-100-e4-p6hdk                   Cancelling deletion of Pod steam-ft/p3-batch-100-e4-p6hdk
+18m         Normal    TaintManagerEviction   pod/p3-batch-500-e4-fllqf-exec-5            Cancelling deletion of Pod steam-ft/p3-batch-500-e4-fllqf-exec-5
+18m         Normal    TaintManagerEviction   pod/p3-pilot-batch-e2-zx6kg-exec-2          Cancelling deletion of Pod steam-ft/p3-pilot-batch-e2-zx6kg-exec-2
+18m         Normal    TaintManagerEviction   pod/p3-batch-500-e4-fllqf                   Cancelling deletion of Pod steam-ft/p3-batch-500-e4-fllqf
+18m         Normal    TaintManagerEviction   pod/p3-batch-100-e4-p6hdk-exec-6            Cancelling deletion of Pod steam-ft/p3-batch-100-e4-p6hdk-exec-6
+18m         Normal    Started                pod/kafka-1                                 Started container volume-permissions
+18m         Normal    Created                pod/kafka-1                                 Created container: volume-permissions
+18m         Normal    TaintManagerEviction   pod/p3-batch-100-e4-p6hdk-exec-3            Cancelling deletion of Pod steam-ft/p3-batch-100-e4-p6hdk-exec-3
+18m         Normal    TaintManagerEviction   pod/p3-batch-100-e4-p6hdk-exec-2            Cancelling deletion of Pod steam-ft/p3-batch-100-e4-p6hdk-exec-2
+18m         Normal    Pulled                 pod/namenode-0                              Container image "apache/hadoop:3.4.1" already present on machine
+18m         Normal    TaintManagerEviction   pod/p3-b9-1000-e2-r3-retry-x2rns            Cancelling deletion of Pod steam-ft/p3-b9-1000-e2-r3-retry-x2rns
+18m         Normal    TaintManagerEviction   pod/p3-ft3a-compare-j549r-exec-2            Cancelling deletion of Pod steam-ft/p3-ft3a-compare-j549r-exec-2
+18m         Normal    TaintManagerEviction   pod/p3-batch-100-e2-cm794-exec-2            Cancelling deletion of Pod steam-ft/p3-batch-100-e2-cm794-exec-2
+18m         Normal    TaintManagerEviction   pod/p3-batch-100-e4-p6hdk-exec-11           Cancelling deletion of Pod steam-ft/p3-batch-100-e4-p6hdk-exec-11
+18m         Normal    TaintManagerEviction   pod/p3-ft3a-batch-e2-ds6f7-exec-2           Cancelling deletion of Pod steam-ft/p3-ft3a-batch-e2-ds6f7-exec-2
+18m         Normal    TaintManagerEviction   pod/datanode-0                              Cancelling deletion of Pod steam-ft/datanode-0
+18m         Normal    TaintManagerEviction   pod/phase3-ft5-watch-j28sv                  Cancelling deletion of Pod steam-ft/phase3-ft5-watch-j28sv
+18m         Normal    TaintManagerEviction   pod/p3-batch-100-e2-cm794-exec-4            Cancelling deletion of Pod steam-ft/p3-batch-100-e2-cm794-exec-4
+18m         Normal    Started                pod/namenode-0                              Started container namenode
+18m         Normal    Created                pod/namenode-0                              Created container: namenode
+18m         Normal    Created                pod/datanode-1                              Created container: datanode
+18m         Normal    Started                pod/datanode-1                              Started container datanode
+18m         Normal    Started                pod/elasticsearch-0                         Started container volume-permissions
+18m         Normal    Created                pod/elasticsearch-0                         Created container: volume-permissions
+18m         Normal    Pulled                 pod/elasticsearch-0                         Container image "busybox:1.37.0" already present on machine
+18m         Normal    TaintManagerEviction   pod/p3-batch-1000-e4-lplfp-exec-14          Cancelling deletion of Pod steam-ft/p3-batch-1000-e4-lplfp-exec-14
+17m         Normal    Created                pod/namenode-0                              Created container: namenode
+17m         Normal    Pulled                 pod/namenode-0                              Container image "apache/hadoop:3.4.1" already present on machine
+17m         Normal    Started                pod/namenode-0                              Started container namenode
+18m         Warning   Unhealthy              pod/elasticsearch-0                         Readiness probe failed: curl: (7) Failed to connect to localhost port 9200 after 0 ms: Couldn't connect to server
+18m         Warning   Unhealthy              pod/elasticsearch-0                         Startup probe failed: curl: (7) Failed to connect to localhost port 9200 after 0 ms: Couldn't connect to server
+18m         Warning   Unhealthy              pod/namenode-0                              Startup probe failed: -ls: java.net.UnknownHostException: namenode...
+18m         Warning   BackOff                pod/namenode-0                              Back-off restarting failed container namenode in pod namenode-0_steam-ft(f0e2a95b-cde6-47b5-8a3b-509cda822c54)
+17m         Normal    Created                pod/kafka-0                                 Created container: volume-permissions
+17m         Normal    Started                pod/kafka-0                                 Started container volume-permissions
+17m         Normal    Pulled                 pod/kafka-0                                 Container image "busybox:1.37.0" already present on machine
+17m         Normal    SandboxChanged         pod/kafka-0                                 Pod sandbox changed, it will be killed and re-created.
+17m         Normal    Pulled                 pod/kafka-0                                 Container image "apache/kafka:3.9.1" already present on machine
+17m         Normal    Created                pod/kafka-0                                 Created container: kafka
+17m         Normal    Started                pod/kafka-0                                 Started container kafka
+17m         Normal    SandboxChanged         pod/datanode-0                              Pod sandbox changed, it will be killed and re-created.
+17m         Normal    SandboxChanged         pod/kafka-2                                 Pod sandbox changed, it will be killed and re-created.
+17m         Normal    Pulled                 pod/kafka-2                                 Container image "busybox:1.37.0" already present on machine
+17m         Normal    Started                pod/kafka-2                                 Started container kafka
+17m         Normal    Pulled                 pod/datanode-0                              Container image "apache/hadoop:3.4.1" already present on machine
+17m         Normal    Created                pod/datanode-0                              Created container: datanode
+17m         Normal    Started                pod/datanode-0                              Started container datanode
+17m         Normal    Created                pod/kafka-2                                 Created container: volume-permissions
+17m         Normal    Started                pod/kafka-2                                 Started container volume-permissions
+17m         Normal    Pulled                 pod/kafka-2                                 Container image "apache/kafka:3.9.1" already present on machine
+17m         Normal    Created                pod/kafka-2                                 Created container: kafka
+17m         Normal    TaintManagerEviction   pod/kafka-2                                 Cancelling deletion of Pod steam-ft/kafka-2
+17m         Normal    TaintManagerEviction   pod/p3-batch-100-e2-cm794-exec-2            Cancelling deletion of Pod steam-ft/p3-batch-100-e2-cm794-exec-2
+17m         Normal    TaintManagerEviction   pod/p3-ft3a-compare-j549r-exec-2            Cancelling deletion of Pod steam-ft/p3-ft3a-compare-j549r-exec-2
+17m         Normal    TaintManagerEviction   pod/p3-ft3a-batch-e2-ds6f7-exec-2           Cancelling deletion of Pod steam-ft/p3-ft3a-batch-e2-ds6f7-exec-2
+17m         Normal    TaintManagerEviction   pod/p3-batch-500-e4-fllqf-exec-5            Cancelling deletion of Pod steam-ft/p3-batch-500-e4-fllqf-exec-5
+17m         Normal    TaintManagerEviction   pod/p3-batch-500-e4-fllqf-exec-2            Cancelling deletion of Pod steam-ft/p3-batch-500-e4-fllqf-exec-2
+17m         Normal    TaintManagerEviction   pod/p3-batch-500-e4-fllqf-exec-1            Cancelling deletion of Pod steam-ft/p3-batch-500-e4-fllqf-exec-1
+17m         Normal    TaintManagerEviction   pod/p3-batch-500-e2-tg6mq-exec-6            Cancelling deletion of Pod steam-ft/p3-batch-500-e2-tg6mq-exec-6
+17m         Normal    TaintManagerEviction   pod/p3-batch-500-e2-tg6mq-exec-5            Cancelling deletion of Pod steam-ft/p3-batch-500-e2-tg6mq-exec-5
+17m         Normal    TaintManagerEviction   pod/p3-batch-500-e1-72w4d-exec-4            Cancelling deletion of Pod steam-ft/p3-batch-500-e1-72w4d-exec-4
+17m         Normal    TaintManagerEviction   pod/p3-batch-1000-e4-lplfp-exec-14          Cancelling deletion of Pod steam-ft/p3-batch-1000-e4-lplfp-exec-14
+17m         Normal    TaintManagerEviction   pod/p3-batch-1000-e4-lplfp-exec-10          Cancelling deletion of Pod steam-ft/p3-batch-1000-e4-lplfp-exec-10
+17m         Normal    TaintManagerEviction   pod/p3-pilot-batch-e2-zx6kg-exec-2          Cancelling deletion of Pod steam-ft/p3-pilot-batch-e2-zx6kg-exec-2
+17m         Normal    TaintManagerEviction   pod/p3-b9-1000-e2-r2-retry-stpcc-exec-2     Cancelling deletion of Pod steam-ft/p3-b9-1000-e2-r2-retry-stpcc-exec-2
+17m         Normal    TaintManagerEviction   pod/p3-batch-1000-e2-bc2xw-exec-9           Cancelling deletion of Pod steam-ft/p3-batch-1000-e2-bc2xw-exec-9
+17m         Normal    TaintManagerEviction   pod/p3-b9-1000-e2-r3-retry-x2rns-exec-2     Cancelling deletion of Pod steam-ft/p3-b9-1000-e2-r3-retry-x2rns-exec-2
+17m         Normal    TaintManagerEviction   pod/p3-batch-1000-e2-bc2xw-exec-6           Cancelling deletion of Pod steam-ft/p3-batch-1000-e2-bc2xw-exec-6
+17m         Normal    TaintManagerEviction   pod/p3-batch-1000-e4-lplfp-exec-11          Cancelling deletion of Pod steam-ft/p3-batch-1000-e4-lplfp-exec-11
+17m         Normal    TaintManagerEviction   pod/p3-batch-100-e2-cm794-exec-4            Cancelling deletion of Pod steam-ft/p3-batch-100-e2-cm794-exec-4
+17m         Normal    TaintManagerEviction   pod/p3-probe-e4-twgbw-exec-2                Cancelling deletion of Pod steam-ft/p3-probe-e4-twgbw-exec-2
+17m         Normal    TaintManagerEviction   pod/p3-batch-100-e2-cm794-exec-6            Cancelling deletion of Pod steam-ft/p3-batch-100-e2-cm794-exec-6
+17m         Normal    TaintManagerEviction   pod/p3-batch-100-e4-p6hdk-exec-11           Cancelling deletion of Pod steam-ft/p3-batch-100-e4-p6hdk-exec-11
+17m         Normal    TaintManagerEviction   pod/p3-batch-1000-e2-bc2xw-exec-12          Cancelling deletion of Pod steam-ft/p3-batch-1000-e2-bc2xw-exec-12
+17m         Normal    TaintManagerEviction   pod/p3-batch-100-e4-p6hdk-exec-2            Cancelling deletion of Pod steam-ft/p3-batch-100-e4-p6hdk-exec-2
+17m         Normal    TaintManagerEviction   pod/p3-batch-100-e4-p6hdk-exec-6            Cancelling deletion of Pod steam-ft/p3-batch-100-e4-p6hdk-exec-6
+17m         Normal    TaintManagerEviction   pod/p3-batch-1000-e1-8wgkb-exec-4           Cancelling deletion of Pod steam-ft/p3-batch-1000-e1-8wgkb-exec-4
+17m         Normal    TaintManagerEviction   pod/datanode-0                              Cancelling deletion of Pod steam-ft/datanode-0
+17m         Warning   Unhealthy              pod/kafka-0                                 Startup probe failed: command timed out: "bash -ec /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null" timed out after 10s
+17m         Warning   Unhealthy              pod/kafka-1                                 Startup probe failed: command timed out: "bash -ec /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null" timed out after 10s
+16m         Warning   Unhealthy              pod/kafka-2                                 Startup probe failed: command timed out: "bash -ec /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null" timed out after 10s
+16m         Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-vcjzk          Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-vcjzk to steam-worker-3
+16m         Normal    SuccessfulCreate       replicaset/p3-ft3b-s1-e1-67689c5644         Created pod: p3-ft3b-s1-e1-67689c5644-vcjzk
+16m         Normal    ScalingReplicaSet      deployment/p3-ft3b-s1-e1                    Scaled up replica set p3-ft3b-s1-e1-67689c5644 from 0 to 1
+16m         Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-vcjzk          Created container: driver
+16m         Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-vcjzk          Started container driver
+16m         Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-vcjzk          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+16m         Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-vcjzk-exec-1   Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-vcjzk-exec-1 to steam-worker-2
+16m         Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-vcjzk-exec-1   Started container spark-kubernetes-executor
+16m         Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-vcjzk-exec-1   Created container: spark-kubernetes-executor
+16m         Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-vcjzk-exec-1   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+15m         Normal    SuccessfulCreate       replicaset/p3-ft3b-s1-e1-67689c5644         Created pod: p3-ft3b-s1-e1-67689c5644-96zj5
+15m         Warning   FailedScheduling       pod/p3-ft3b-s1-e1-67689c5644-96zj5          0/4 nodes are available: 1 Insufficient memory, 3 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
+15m         Normal    Killing                pod/p3-ft3b-s1-e1-67689c5644-vcjzk          Stopping container driver
+15m         Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-96zj5          Created container: driver
+15m         Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-96zj5          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+15m         Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-96zj5          Started container driver
+15m         Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-96zj5          Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-96zj5 to steam-worker-3
+15m         Normal    Killing                pod/p3-ft3b-s1-e1-67689c5644-vcjzk-exec-1   Stopping container spark-kubernetes-executor
+15m         Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-96zj5-exec-1   Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-96zj5-exec-1 to steam-worker-2
+15m         Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-96zj5-exec-1   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+15m         Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-96zj5-exec-1   Created container: spark-kubernetes-executor
+15m         Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-96zj5-exec-1   Started container spark-kubernetes-executor
+14m         Normal    Killing                pod/p3-ft3b-s1-e1-67689c5644-96zj5          Stopping container driver
+14m         Normal    Killing                pod/p3-ft3b-s1-e1-67689c5644-96zj5-exec-1   Stopping container spark-kubernetes-executor
+11m         Normal    SuccessfulCreate       replicaset/p3-ft3b-s1-e1-67689c5644         Created pod: p3-ft3b-s1-e1-67689c5644-4chc6
+11m         Normal    ScalingReplicaSet      deployment/p3-ft3b-s1-e1                    Scaled up replica set p3-ft3b-s1-e1-67689c5644 from 0 to 1
+11m         Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-4chc6          Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-4chc6 to steam-worker-3
+11m         Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-4chc6          Started container driver
+11m         Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-4chc6          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+11m         Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-4chc6          Created container: driver
+11m         Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-4chc6-exec-1   Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-4chc6-exec-1 to steam-worker-2
+11m         Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-4chc6-exec-1   Created container: spark-kubernetes-executor
+11m         Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-4chc6-exec-1   Started container spark-kubernetes-executor
+11m         Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-4chc6-exec-1   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+10m         Normal    SuccessfulCreate       replicaset/p3-ft3b-s1-e1-67689c5644         Created pod: p3-ft3b-s1-e1-67689c5644-nb642
+10m         Warning   FailedScheduling       pod/p3-ft3b-s1-e1-67689c5644-nb642          0/4 nodes are available: 1 Insufficient memory, 3 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/4 nodes are available: 1 No preemption victims found for incoming pod, 3 Preemption is not helpful for scheduling.
+10m         Normal    Killing                pod/p3-ft3b-s1-e1-67689c5644-4chc6          Stopping container driver
+10m         Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-nb642          Created container: driver
+10m         Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-nb642          Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+10m         Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-nb642          Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-nb642 to steam-worker-3
+10m         Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-nb642          Started container driver
+10m         Normal    Killing                pod/p3-ft3b-s1-e1-67689c5644-4chc6-exec-1   Stopping container spark-kubernetes-executor
+10m         Normal    Scheduled              pod/p3-ft3b-s1-e1-67689c5644-nb642-exec-1   Successfully assigned steam-ft/p3-ft3b-s1-e1-67689c5644-nb642-exec-1 to steam-worker-2
+10m         Normal    Created                pod/p3-ft3b-s1-e1-67689c5644-nb642-exec-1   Created container: spark-kubernetes-executor
+10m         Normal    Pulled                 pod/p3-ft3b-s1-e1-67689c5644-nb642-exec-1   Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+10m         Normal    Started                pod/p3-ft3b-s1-e1-67689c5644-nb642-exec-1   Started container spark-kubernetes-executor
+9m36s       Normal    Killing                pod/p3-ft3b-s1-e1-67689c5644-nb642          Stopping container driver
+9m6s        Normal    Killing                pod/p3-ft3b-s1-e1-67689c5644-nb642-exec-1   Stopping container spark-kubernetes-executor
+5m16s       Normal    Pulled                 pod/phase3-ft1-watch-zwdc9                  Container image "localhost/steam-spark:k3s-20261124-1d45953" already present on machine
+5m16s       Normal    Created                pod/phase3-ft1-watch-zwdc9                  Created container: observer
+5m16s       Normal    Started                pod/phase3-ft1-watch-zwdc9                  Started container observer
+5m15s       Normal    Scheduled              pod/phase3-ft1-watch-zwdc9                  Successfully assigned steam-ft/phase3-ft1-watch-zwdc9 to steam-worker-3
+5m16s       Normal    SuccessfulCreate       job/phase3-ft1-watch                        Created pod: phase3-ft1-watch-zwdc9
+4m56s       Normal    Killing                pod/kafka-0                                 Stopping container kafka
+4m53s       Warning   Unhealthy              pod/kafka-0                                 Readiness probe failed: [2026-11-29 12:59:28,914] WARN [AdminClient clientId=adminclient-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+4m51s       Normal    Scheduled              pod/kafka-0                                 Successfully assigned steam-ft/kafka-0 to steam-worker-2
+4m52s       Normal    SuccessfulCreate       statefulset/kafka                           create Pod kafka-0 in StatefulSet kafka successful
+4m51s       Normal    Pulled                 pod/kafka-0                                 Container image "busybox:1.37.0" already present on machine
+4m51s       Normal    Created                pod/kafka-0                                 Created container: volume-permissions
+4m51s       Normal    Started                pod/kafka-0                                 Started container volume-permissions
+4m51s       Normal    Pulled                 pod/kafka-0                                 Container image "apache/kafka:3.9.1" already present on machine
+4m51s       Normal    Created                pod/kafka-0                                 Created container: kafka
+4m51s       Normal    Started                pod/kafka-0                                 Started container kafka
+1s          Normal    Completed              job/phase3-ft1-watch                        Job completed

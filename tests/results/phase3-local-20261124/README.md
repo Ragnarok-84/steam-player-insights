@@ -12,9 +12,9 @@ Batch B2–B9 đo ở 100, 500 và 1.000 game với 1, 2 và 4 executor, mỗi c
 
 | Bài | Kết quả quan sát | Bằng chứng |
 |---|---|---|
-| FT1 | Đọc lại đủ 293 bản tin Kafka đã xác nhận sau khi mất broker. | [Log observer](ft1/observer.log) |
+| FT1 | Đọc lại đủ 292 bản tin Kafka đã xác nhận sau khi mất broker. | [Log observer](ft1/observer.log) |
 | FT2 | HDFS có 3 lỗi đọc khi thay DataNode, sau đó trở lại đủ 2 bản sao. Kafka giữ đủ 293 bản tin đã xác nhận. | [Log observer](ft2/observer.log) · [HDFS fsck](ft2/fsck-after.log) |
-| FT3 | Spark tạo executor thay thế và đối chiếu ID review không thiếu hay trùng. S1 phục hồi từ checkpoint sau khi thay driver và cập nhật tổng từ 10 lên 25 sự kiện. | [Executor và đối chiếu ID](ft3a) · [Driver và checkpoint](ft3b) |
+| FT3 | Spark tạo executor thay thế và đối chiếu ID review không thiếu hay trùng. S1 đợi driver cũ mất hẳn rồi nhận thêm 15 sự kiện; driver mới phục hồi từ checkpoint với `batch_id` nối tiếp (`0..2` -> `3`) và cập nhật tổng ES từ 10 lên 25 sự kiện. | [Executor và đối chiếu ID](ft3a) · [Driver và checkpoint](ft3b) |
 | FT5 | Worker-1 chuyển `NotReady`, sau đó phục hồi khi cập nhật địa chỉ IP mới mà Hyper-V cấp. Kafka giữ đủ 137 bản tin đã xác nhận. HDFS ghi nhận 34 lỗi đọc trong giai đoạn sự cố, rồi trở lại đủ 2 bản sao. | [Nhật ký nguồn VM](ft5/vm-power.txt) · [Log observer](ft5/observer.log) · [Cập nhật IP](ft5/node-ip-recovery.txt) |
 | FT4 | Elasticsearch riêng vẫn đọc được đủ 1.200 tài liệu khi mất một data node. Cụm trở lại `green` với 3 node, 2 data node và đủ 2 shard hoạt động. Spark đã dừng trong suốt bài kiểm thử. | [Mốc sự kiện](ft4/actions.txt) · [Trạng thái sau phục hồi](ft4/recovered-health.json) |
 

@@ -1,20 +1,84 @@
-Topic: steam.alerts	TopicId: 7tpsTPqwSmWyHmfSxO-kPA	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,retention.ms=86400000
-	Topic: steam.alerts	Partition: 0	Leader: 1	Replicas: 1,2,3	Isr: 1,3	Elr: 	LastKnownElr: 
-	Topic: steam.alerts	Partition: 1	Leader: 3	Replicas: 2,3,1	Isr: 3,1	Elr: 	LastKnownElr: 
-	Topic: steam.alerts	Partition: 2	Leader: 3	Replicas: 3,1,2	Isr: 3,1	Elr: 	LastKnownElr: 
-Topic: ft-watch-b1008ae242514608ad4e85bd24a94e6d	TopicId: 1YQBOvI0TnyC4Mge6nMxIQ	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,retention.ms=86400000
-	Topic: ft-watch-b1008ae242514608ad4e85bd24a94e6d	Partition: 0	Leader: 3	Replicas: 2,3,1	Isr: 3,1	Elr: 	LastKnownElr: 
-	Topic: ft-watch-b1008ae242514608ad4e85bd24a94e6d	Partition: 1	Leader: 3	Replicas: 3,1,2	Isr: 3,1	Elr: 	LastKnownElr: 
-	Topic: ft-watch-b1008ae242514608ad4e85bd24a94e6d	Partition: 2	Leader: 1	Replicas: 1,2,3	Isr: 1,3	Elr: 	LastKnownElr: 
-Topic: steam.games.meta	TopicId: lYXrNHg3SqSV6nWz-r1Odg	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=compact
-	Topic: steam.games.meta	Partition: 0	Leader: 1	Replicas: 1,2,3	Isr: 1,3	Elr: 	LastKnownElr: 
-	Topic: steam.games.meta	Partition: 1	Leader: 3	Replicas: 2,3,1	Isr: 3,1	Elr: 	LastKnownElr: 
-	Topic: steam.games.meta	Partition: 2	Leader: 3	Replicas: 3,1,2	Isr: 3,1	Elr: 	LastKnownElr: 
-Topic: steam.players.ccu	TopicId: RNLr9O0wQOyK9Ap9eEKjqA	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,retention.ms=86400000
-	Topic: steam.players.ccu	Partition: 0	Leader: 1	Replicas: 1,2,3	Isr: 1,3	Elr: 	LastKnownElr: 
-	Topic: steam.players.ccu	Partition: 1	Leader: 3	Replicas: 2,3,1	Isr: 3,1	Elr: 	LastKnownElr: 
-	Topic: steam.players.ccu	Partition: 2	Leader: 3	Replicas: 3,1,2	Isr: 3,1	Elr: 	LastKnownElr: 
+[2026-11-29 12:59:32,301] WARN [AdminClient clientId=adminclient-1] Connection to node -1 (kafka/10.42.3.207:9092) could not be established. Node may not be available. (org.apache.kafka.clients.NetworkClient)
+Topic: ft-watch-bbd35a69cbfd4ec9a32002fd559b94bc	TopicId: 3nQDPSlcRdGBzzgzKNrexg	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,retention.ms=86400000
+	Topic: ft-watch-bbd35a69cbfd4ec9a32002fd559b94bc	Partition: 0	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: ft-watch-bbd35a69cbfd4ec9a32002fd559b94bc	Partition: 1	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: ft-watch-bbd35a69cbfd4ec9a32002fd559b94bc	Partition: 2	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
 Topic: steam.reviews.raw	TopicId: 5yGk-Zx8SE6IG6Xrn2QGcA	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,retention.ms=86400000
-	Topic: steam.reviews.raw	Partition: 0	Leader: 3	Replicas: 2,3,1	Isr: 3,1	Elr: 	LastKnownElr: 
-	Topic: steam.reviews.raw	Partition: 1	Leader: 3	Replicas: 3,1,2	Isr: 3,1	Elr: 	LastKnownElr: 
-	Topic: steam.reviews.raw	Partition: 2	Leader: 1	Replicas: 1,2,3	Isr: 1,3	Elr: 	LastKnownElr: 
+	Topic: steam.reviews.raw	Partition: 0	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: steam.reviews.raw	Partition: 1	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: steam.reviews.raw	Partition: 2	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+Topic: ft-watch-eb30c81fda4f41a286dbeeff7f3ed57a	TopicId: aqeEMNySR3SEo5C8Mszfog	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,retention.ms=86400000
+	Topic: ft-watch-eb30c81fda4f41a286dbeeff7f3ed57a	Partition: 0	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: ft-watch-eb30c81fda4f41a286dbeeff7f3ed57a	Partition: 1	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: ft-watch-eb30c81fda4f41a286dbeeff7f3ed57a	Partition: 2	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+Topic: steam.alerts	TopicId: 7tpsTPqwSmWyHmfSxO-kPA	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,retention.ms=86400000
+	Topic: steam.alerts	Partition: 0	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: steam.alerts	Partition: 1	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: steam.alerts	Partition: 2	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+Topic: ft-watch-b1008ae242514608ad4e85bd24a94e6d	TopicId: 1YQBOvI0TnyC4Mge6nMxIQ	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,retention.ms=86400000
+	Topic: ft-watch-b1008ae242514608ad4e85bd24a94e6d	Partition: 0	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: ft-watch-b1008ae242514608ad4e85bd24a94e6d	Partition: 1	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: ft-watch-b1008ae242514608ad4e85bd24a94e6d	Partition: 2	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+Topic: ft-watch-120e6366b37b473eaaae7361708b5384	TopicId: djWuqCzKQAmkW8GyQ3GjqQ	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,retention.ms=86400000
+	Topic: ft-watch-120e6366b37b473eaaae7361708b5384	Partition: 0	Leader: 3	Replicas: 3,1,2	Isr: 3,2	Elr: 	LastKnownElr: 
+	Topic: ft-watch-120e6366b37b473eaaae7361708b5384	Partition: 1	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: ft-watch-120e6366b37b473eaaae7361708b5384	Partition: 2	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+Topic: steam.games.meta	TopicId: lYXrNHg3SqSV6nWz-r1Odg	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=compact
+	Topic: steam.games.meta	Partition: 0	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: steam.games.meta	Partition: 1	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: steam.games.meta	Partition: 2	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+Topic: steam.players.ccu	TopicId: RNLr9O0wQOyK9Ap9eEKjqA	PartitionCount: 3	ReplicationFactor: 3	Configs: min.insync.replicas=2,retention.ms=86400000
+	Topic: steam.players.ccu	Partition: 0	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: steam.players.ccu	Partition: 1	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: steam.players.ccu	Partition: 2	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+Topic: __consumer_offsets	TopicId: eRy6pOpHQNKjE6Qk_zAz4Q	PartitionCount: 50	ReplicationFactor: 3	Configs: compression.type=producer,min.insync.replicas=2,cleanup.policy=compact,segment.bytes=104857600
+	Topic: __consumer_offsets	Partition: 0	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 1	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 2	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 3	Leader: 3	Replicas: 1,3,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 4	Leader: 3	Replicas: 3,2,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 5	Leader: 2	Replicas: 2,1,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 6	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 7	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 8	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 9	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 10	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 11	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 12	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 13	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 14	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 15	Leader: 3	Replicas: 1,3,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 16	Leader: 3	Replicas: 3,2,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 17	Leader: 2	Replicas: 2,1,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 18	Leader: 2	Replicas: 2,1,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 19	Leader: 3	Replicas: 1,3,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 20	Leader: 3	Replicas: 3,2,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 21	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 22	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 23	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 24	Leader: 2	Replicas: 2,1,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 25	Leader: 3	Replicas: 1,3,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 26	Leader: 3	Replicas: 3,2,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 27	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 28	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 29	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 30	Leader: 3	Replicas: 1,3,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 31	Leader: 3	Replicas: 3,2,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 32	Leader: 2	Replicas: 2,1,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 33	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 34	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 35	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 36	Leader: 2	Replicas: 2,1,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 37	Leader: 3	Replicas: 1,3,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 38	Leader: 3	Replicas: 3,2,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 39	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 40	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 41	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 42	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 43	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 44	Leader: 3	Replicas: 3,1,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 45	Leader: 3	Replicas: 1,3,2	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 46	Leader: 3	Replicas: 3,2,1	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 47	Leader: 2	Replicas: 2,1,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 48	Leader: 2	Replicas: 1,2,3	Isr: 2,3	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 49	Leader: 2	Replicas: 2,3,1	Isr: 2,3	Elr: 	LastKnownElr: 

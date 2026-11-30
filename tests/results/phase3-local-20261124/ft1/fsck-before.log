@@ -1,9 +1,9 @@
 Replication 2 set: /steam/ft-probe/marker.txt
 Waiting for /steam/ft-probe/marker.txt ... done
-FSCK started by root (auth:SIMPLE) from /10.42.0.11 for path /steam/ft-probe/marker.txt at Wed Nov 25 10:41:02 UTC 2026
+FSCK started by root (auth:SIMPLE) from /10.42.0.5 for path /steam/ft-probe/marker.txt at Sun Nov 29 12:59:05 UTC 2026
 
 /steam/ft-probe/marker.txt 15 bytes, replicated: replication=2, 1 block(s):  OK
-0. BP-1340960822-10.42.0.11-1795515735549:blk_1073788502_47678 len=15 Live_repl=2  [DatanodeInfoWithStorage[10.42.1.10:9866,DS-3c4a3fcb-f700-4afd-87f0-70b6644670aa,DISK], DatanodeInfoWithStorage[10.42.0.13:9866,DS-8374e1d7-44ce-4cae-94b3-21b6991c177f,DISK]]
+0. BP-1340960822-10.42.0.11-1795515735549:blk_1073789301_48477 len=15 Live_repl=2  [DatanodeInfoWithStorage[10.42.0.6:9866,DS-8374e1d7-44ce-4cae-94b3-21b6991c177f,DISK], DatanodeInfoWithStorage[10.42.1.116:9866,DS-3c4a3fcb-f700-4afd-87f0-70b6644670aa,DISK]]
 
 
 Status: HEALTHY
@@ -40,7 +40,7 @@ Erasure Coded Block Groups:
  Corrupt block groups:		0
  Missing internal blocks:	0
  Blocks queued for replication:	0
-FSCK ended at Wed Nov 25 10:41:02 UTC 2026 in 11 milliseconds
+FSCK ended at Sun Nov 29 12:59:05 UTC 2026 in 2 milliseconds
 
 
 The filesystem under path '/steam/ft-probe/marker.txt' is HEALTHY

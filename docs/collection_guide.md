@@ -129,6 +129,8 @@ python pipeline.py --profile local batch --raw data/raw --lake data/lake
 
 ## 6. Thu định kỳ
 
+> Từ 01/12/2026 nhóm đã dừng thu thập; dữ liệu cuối cùng là bản thu đến 26/11 ([decisions.md mục 10](decisions.md#10-đóng-băng-dữ-liệu-2026-12-01)). Phần dưới giữ lại để tham khảo.
+
 Dùng **cùng** `--state-dir` cho mọi lượt. Chạy tuần tự, tránh chồng tiến trình. Vòng lặp chạy sẵn cả ba lịch dưới đây nằm ở README mục 4.3 (A6). Vòng lặp chỉ chạy khi máy bật: máy tắt hoặc ngủ thì CCU của khoảng đó bị mất, không lấy lại được, nên cần một máy bật 24/7, VM hoặc CronJob trên cụm.
 
 ```bash

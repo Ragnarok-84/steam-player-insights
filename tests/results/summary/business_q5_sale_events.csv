@@ -1,0 +1,139 @@
+appid,event_dt,event_type,discount_percent,reviews_before,reviews_after,positive_before,positive_after,positive_delta,name,group,review_uplift,discount_band
+4789650,2026-11-22,sale_start,50,0,10,,100.0,,Cowboy Busy: Mowdown,stratified,11.0,26–50%
+858760,2026-11-17,sale_start,50,0,7,,100.0,,Scalak,stratified,8.0,26–50%
+1086940,2026-11-23,sale_start,30,721,5543,94.87,99.4,4.53,Baldur's Gate 3,top_ccu,7.678670360110804,26–50%
+641990,2026-11-21,sale_start,90,16,110,87.5,80.0,-7.5,The Escapists 2,stratified,6.529411764705882,>75%
+2075800,2026-11-20,sale_start,20,151,910,86.09,93.63,7.54,STAR WARS Zero Company™,stratified,5.993421052631579,≤25%
+1174180,2026-11-23,sale_start,75,2428,12533,91.85,98.52,6.67,Red Dead Redemption 2,top_ccu,5.160148209139564,51–75%
+1418760,2026-11-24,sale_start,50,0,4,,100.0,,Claire's Quest: GOLD,stratified,5.0,26–50%
+1158310,2026-11-19,sale_start,70,313,1424,69.01,79.85,10.84,Crusader Kings III,stratified,4.538216560509555,51–75%
+3378960,2026-11-20,sale_start,67,4,20,75.0,70.0,-5.0,Lost Soul Aside™,stratified,4.2,51–75%
+1599600,2026-11-22,sale_start,75,35,144,91.43,97.92,6.49,PlateUp!,stratified,4.027777777777778,51–75%
+3320410,2026-11-24,sale_start,69,0,3,,100.0,,Thot on Trial,stratified,4.0,51–75%
+2916430,2026-11-19,sale_start,35,12,51,75.0,78.43,3.43,Fast Food Simulator,stratified,4.0,26–50%
+1172620,2026-11-20,sale_start,65,161,597,77.02,87.6,10.58,Sea of Thieves: 2026 Edition,stratified,3.691358024691358,51–75%
+3167020,2026-11-23,sale_start,25,73,245,83.56,92.65,9.09,Escape From Duckov,stratified,3.324324324324324,≤25%
+2843190,2026-11-22,sale_start,60,3,12,100.0,75.0,-25.0,Camper Van: Make it Home,stratified,3.25,51–75%
+394510,2026-11-20,sale_start,80,19,62,84.21,90.32,6.11,HELLDIVERS™ Dive Harder Edition,stratified,3.15,>75%
+28000,2026-11-19,sale_start,85,9,30,66.67,80.0,13.33,Kane & Lynch 2: Dog Days,stratified,3.1,>75%
+39160,2026-11-19,sale_start,80,1,5,100.0,80.0,-20.0,Dungeon Siege III,stratified,3.0,>75%
+2314650,2026-11-20,sale_start,66,0,2,,100.0,,Gray Haven : Witch's Garden,stratified,3.0,51–75%
+2413190,2026-11-17,sale_start,20,1,5,100.0,80.0,-20.0,Emergency Cleanup Co.,stratified,3.0,≤25%
+1808500,2026-11-20,sale_start,50,1190,3313,65.46,86.42,20.96,ARC Raiders,top_ccu,2.7825356842989084,26–50%
+1340990,2026-11-17,sale_start,50,17,46,70.59,65.22,-5.37,Rise of the Ronin,stratified,2.611111111111111,26–50%
+1259420,2026-11-19,sale_start,67,143,374,92.31,87.97,-4.34,Days Gone,stratified,2.6041666666666665,51–75%
+1331550,2026-11-24,sale_start,20,84,217,95.24,99.08,3.84,Big Ambitions,stratified,2.5647058823529414,≤25%
+502800,2026-11-17,sale_start,70,1,4,100.0,75.0,-25.0,SENRAN KAGURA ESTIVAL VERSUS,stratified,2.5,51–75%
+1668540,2026-11-20,sale_start,50,1,4,100.0,75.0,-25.0,The Legend of Heroes: Trails into Reverie,stratified,2.5,26–50%
+4080220,2026-11-20,sale_start,50,987,2348,33.94,55.92,21.98,EA SPORTS FC™ 27,top_ccu,2.3775303643724697,26–50%
+1817190,2026-11-20,sale_start,60,86,202,82.56,95.05,12.49,Marvel’s Spider-Man: Miles Morales,stratified,2.3333333333333335,51–75%
+233270,2026-11-19,sale_start,75,15,36,93.33,77.78,-15.55,Far Cry 3 - Blood Dragon,stratified,2.3125,51–75%
+34830,2026-11-21,sale_start,90,9,22,33.33,59.09,25.76,Sniper: Ghost Warrior,stratified,2.3,>75%
+1544020,2026-11-19,sale_start,85,34,79,58.82,69.62,10.8,The Callisto Protocol™,stratified,2.2857142857142856,>75%
+206420,2026-11-20,sale_start,85,13,31,69.23,64.52,-4.71,Saints Row IV: Re-Elected,stratified,2.2857142857142856,>75%
+699130,2026-11-23,sale_start,75,78,179,67.95,96.65,28.7,World War Z,stratified,2.278481012658228,51–75%
+1845910,2026-11-20,sale_start,75,32,74,56.25,55.41,-0.84,Dragon Age™: The Veilguard,stratified,2.272727272727273,51–75%
+250900,2026-11-17,sale_start,20,1155,2623,93.85,67.4,-26.45,The Binding of Isaac: Rebirth,top_ccu,2.2698961937716264,≤25%
+1462040,2026-11-19,sale_start,82,249,564,71.49,76.77,5.28,FINAL FANTASY VII REMAKE INTERGRADE,stratified,2.26,>75%
+2807960,2026-11-20,sale_start,67,1075,2385,43.63,67.63,24.0,Battlefield™ 6,top_ccu,2.217472118959108,51–75%
+1222700,2026-11-19,sale_start,80,90,200,86.67,88.0,1.33,A Way Out,stratified,2.208791208791209,>75%
+688140,2026-11-23,sale_start,90,0,1,,100.0,,Tempest 4000,stratified,2.0,>75%
+2419900,2026-11-22,sale_start,80,0,1,,0.0,,Apartament 1406: Horror,stratified,2.0,>75%
+461730,2026-11-22,sale_start,51,0,1,,100.0,,Blaite,stratified,2.0,51–75%
+2203590,2026-11-25,sale_start,50,0,1,,0.0,,Tune in to the show Part 1,stratified,2.0,26–50%
+1218210,2026-11-21,sale_start,70,8,17,100.0,100.0,0.0,Coromon,stratified,2.0,51–75%
+3751260,2026-11-24,sale_start,20,683,1366,94.29,98.02,3.73,The Blood of Dawnwalker,stratified,1.9985380116959064,≤25%
+2868840,2026-11-17,sale_start,20,2198,4265,82.98,92.03,9.05,Slay the Spire 2,top_ccu,1.9399727148703956,≤25%
+1358700,2026-11-19,sale_start,70,13,26,46.15,61.54,15.39,STRANGER OF PARADISE FINAL FANTASY ORIGIN,stratified,1.9285714285714286,51–75%
+3059520,2026-11-20,sale_start,40,213,395,84.98,95.19,10.21,F1® 25,stratified,1.8504672897196262,26–50%
+2651280,2026-11-20,sale_start,33,161,296,83.23,85.81,2.58,Marvel's Spider-Man 2,stratified,1.8333333333333333,26–50%
+447040,2026-11-18,sale_start,85,232,425,78.45,76.47,-1.98,Watch_Dogs® 2,stratified,1.8283261802575108,>75%
+332310,2026-11-24,sale_start,90,4,8,100.0,50.0,-50.0,LEGO® Worlds,stratified,1.8,>75%
+359510,2026-11-22,sale_start,80,12,21,91.67,95.24,3.57,Tangle Tower,stratified,1.6923076923076923,>75%
+3772810,2026-11-24,sale_start,30,2,4,100.0,100.0,0.0,Desktop Defender,stratified,1.6666666666666667,26–50%
+1126290,2026-11-19,sale_start,73,2,4,100.0,0.0,-100.0,Lost,stratified,1.6666666666666667,51–75%
+2531310,2026-11-20,sale_start,33,283,448,89.75,85.27,-4.48,The Last of Us™ Part II Remastered,stratified,1.5809859154929577,26–50%
+553850,2026-11-20,sale_start,25,2643,4087,19.98,66.31,46.33,HELLDIVERS™ 2,top_ccu,1.546142208774584,≤25%
+359840,2026-11-26,sale_start,90,1,2,100.0,100.0,0.0,Shift Happens,stratified,1.5,>75%
+1334000,2026-11-22,sale_start,95,1,2,0.0,100.0,100.0,Wordle,stratified,1.5,>75%
+1041840,2026-11-24,sale_start,87,1,2,0.0,100.0,100.0,Fight Angel Special Edition,stratified,1.5,>75%
+3240220,2026-11-24,sale_start,56,4188,6258,92.43,97.01,4.58,Grand Theft Auto V Enhanced,top_ccu,1.4941513487705897,51–75%
+1113560,2026-11-18,sale_start,60,28,42,96.43,85.71,-10.72,NieR Replicant™ ver.1.22474487139...,stratified,1.4827586206896552,51–75%
+368070,2026-11-21,sale_start,90,16,24,75.0,70.83,-4.17,Sniper Ghost Warrior 3,stratified,1.4705882352941178,>75%
+936790,2026-11-18,sale_start,70,14,21,92.86,85.71,-7.15,Life is Strange: True Colors,stratified,1.4666666666666666,51–75%
+637650,2026-11-18,sale_start,70,61,88,77.05,81.82,4.77,FINAL FANTASY XV WINDOWS EDITION,stratified,1.435483870967742,51–75%
+292120,2026-11-19,sale_start,60,23,33,78.26,75.76,-2.5,FINAL FANTASY® XIII,stratified,1.4166666666666667,51–75%
+1237950,2026-11-19,sale_start,80,100,139,93.0,87.77,-5.23,STAR WARS™ Battlefront™ II,stratified,1.386138613861386,>75%
+916440,2026-11-18,sale_start,75,36,50,88.89,74.0,-14.89,Anno 1800,stratified,1.3783783783783783,51–75%
+535930,2026-11-17,sale_start,75,11,15,90.91,100.0,9.09,Two Point Hospital,stratified,1.3333333333333333,51–75%
+934700,2026-11-19,sale_start,90,139,185,67.63,72.43,4.8,Dead Island 2,stratified,1.3285714285714285,>75%
+2106840,2026-11-19,sale_start,50,20,26,90.0,100.0,10.0,PARANORMASIGHT: The Seven Mysteries of Honjo,stratified,1.2857142857142858,26–50%
+1222730,2026-11-19,sale_start,90,14,18,35.71,27.78,-7.93,STAR WARS™: Squadrons,stratified,1.2666666666666666,>75%
+1097840,2026-11-20,sale_start,75,19,24,73.68,75.0,1.32,Gears 5,stratified,1.25,51–75%
+1392860,2026-11-20,sale_start,42,47,58,31.91,50.0,18.09,Little Nightmares III,stratified,1.2291666666666667,26–50%
+799600,2026-11-24,sale_start,35,19,23,84.21,86.96,2.75,Cosmoteer: Starship Architect & Commander,stratified,1.2,26–50%
+41050,2026-11-23,sale_start,80,4,5,75.0,100.0,25.0,Serious Sam Classic: The First Encounter,stratified,1.2,>75%
+701160,2026-11-23,sale_start,80,90,102,85.56,93.14,7.58,Kingdom Two Crowns,stratified,1.1318681318681318,>75%
+42910,2026-11-24,sale_start,75,7,8,28.57,75.0,46.43,Magicka,stratified,1.125,51–75%
+1649080,2026-11-17,sale_start,85,15,17,86.67,82.35,-4.32,Two Point Campus,stratified,1.125,>75%
+1325200,2026-11-17,sale_start,60,44,49,70.45,77.55,7.1,Nioh 2 – The Complete Edition,stratified,1.1111111111111112,51–75%
+238010,2026-11-20,sale_start,85,22,24,95.45,83.33,-12.12,Deus Ex: Human Revolution - Director's Cut,stratified,1.0869565217391304,>75%
+3527760,2026-11-22,sale_start,68,24,26,79.17,92.31,13.14,RoboCop: Rogue City - Unfinished Business,stratified,1.08,51–75%
+239160,2026-11-20,sale_start,85,19,19,94.74,73.68,-21.06,Thief,stratified,1.0,>75%
+1538730,2026-11-22,sale_start,70,1,1,0.0,100.0,100.0,Pirates: Golden tits: Chapter 1,stratified,1.0,51–75%
+3835980,2026-11-22,sale_start,40,1,1,100.0,100.0,0.0,Lythia: Sigil of Lust,stratified,1.0,26–50%
+898750,2026-11-23,sale_start,70,3,3,100.0,66.67,-33.33,Super Robot Wars 30,stratified,1.0,51–75%
+313340,2026-11-23,sale_start,20,1,1,100.0,100.0,0.0,Mountain,stratified,1.0,≤25%
+1286880,2026-11-17,sale_start,93,7,7,57.14,57.14,0.0,Ship Graveyard Simulator,stratified,1.0,>75%
+630060,2026-11-21,sale_start,51,1,1,100.0,100.0,0.0,寇莎梅特：困世迷情 Consummate:Missing World,stratified,1.0,51–75%
+1212830,2026-11-19,sale_start,60,1,1,0.0,0.0,0.0,Seek Girl Ⅳ,stratified,1.0,51–75%
+365450,2026-11-23,sale_start,85,10,9,90.0,88.89,-1.11,Hacknet,stratified,0.9090909090909091,>75%
+1902960,2026-11-22,sale_start,50,12,10,75.0,70.0,-5.0,Lost Records: Bloom & Rage,stratified,0.8461538461538461,26–50%
+107100,2026-11-25,sale_start,80,5,4,80.0,100.0,20.0,Bastion,stratified,0.8333333333333334,>75%
+248820,2026-11-24,sale_start,80,5,4,80.0,75.0,-5.0,Risk of Rain (2013),stratified,0.8333333333333334,>75%
+2384580,2026-11-17,sale_start,30,55,44,89.09,86.36,-2.73,DYNASTY WARRIORS: ORIGINS,stratified,0.8035714285714286,26–50%
+277430,2026-11-21,sale_start,73,3,2,100.0,100.0,0.0,Halo: Spartan Assault,stratified,0.75,51–75%
+1145360,2026-11-24,sale_start,75,203,149,93.6,97.32,3.72,Hades,stratified,0.7352941176470589,51–75%
+2367820,2026-11-22,sale_start,50,6,4,83.33,100.0,16.67,despelote,stratified,0.7142857142857143,26–50%
+960990,2026-11-23,sale_start,90,129,90,77.52,83.33,5.81,Beyond: Two Souls,stratified,0.7,>75%
+924970,2026-11-23,sale_start,90,44,30,70.45,76.67,6.22,Back 4 Blood,stratified,0.6888888888888889,>75%
+1944790,2026-11-24,sale_start,40,2,1,100.0,100.0,0.0,Train Sim World® 3,stratified,0.6666666666666666,26–50%
+1187510,2026-11-23,sale_start,50,2,1,100.0,100.0,0.0,Rock Simulator,stratified,0.6666666666666666,26–50%
+427680,2026-11-25,sale_start,70,2,1,50.0,0.0,-50.0,Zwei: The Arges Adventure,stratified,0.6666666666666666,51–75%
+1259380,2026-11-20,sale_start,80,2,1,100.0,0.0,-100.0,Submarine Titans,stratified,0.6666666666666666,>75%
+1475810,2026-11-24,sale_start,67,26,16,80.77,87.5,6.73,Ghostwire: Tokyo,stratified,0.6296296296296297,51–75%
+489830,2026-11-24,sale_start,67,753,470,91.9,94.68,2.78,The Elder Scrolls V: Skyrim Special Edition,top_ccu,0.6246684350132626,51–75%
+22320,2026-11-24,sale_start,75,28,17,100.0,94.12,-5.88,The Elder Scrolls III: Morrowind® Game of the Year Edition,stratified,0.6206896551724138,51–75%
+1314000,2026-11-22,sale_start,80,11,6,54.55,100.0,45.45,Achilles: Legends Untold,stratified,0.5833333333333334,>75%
+2933130,2026-11-22,sale_start,65,30,17,70.0,76.47,6.47,The Lord of the Rings: Return to Moria™,stratified,0.5806451612903226,51–75%
+581320,2026-11-24,sale_start,80,55,29,72.73,79.31,6.58,Insurgency: Sandstorm,stratified,0.5357142857142857,>75%
+2657560,2026-11-26,sale_start,40,1,0,0.0,,,Sponge Break,stratified,0.5,26–50%
+2111170,2026-11-17,sale_start,50,3,1,100.0,0.0,-100.0,STORY OF SEASONS: A Wonderful Life,stratified,0.5,26–50%
+1009290,2026-11-19,sale_start,75,1,0,100.0,,,SWORD ART ONLINE Alicization Lycoris,stratified,0.5,51–75%
+389470,2026-11-24,sale_start,85,1,0,100.0,,,Call of Cthulhu: Shadow of the Comet,stratified,0.5,>75%
+236090,2026-11-21,sale_start,80,7,3,100.0,100.0,0.0,Dust: An Elysian Tail,stratified,0.5,>75%
+258970,2026-11-24,sale_start,85,5,2,80.0,50.0,-30.0,Gauntlet™ Slayer Edition,stratified,0.5,>75%
+1233710,2026-11-23,sale_start,40,1,0,100.0,,,Elf Breeding Farm,stratified,0.5,26–50%
+1622900,2026-11-24,sale_start,75,1,0,0.0,,,Star Trek: Infinite,stratified,0.5,51–75%
+1213220,2026-11-23,sale_start,50,1,0,100.0,,,IRON GUARD,stratified,0.5,26–50%
+1113680,2026-11-23,sale_start,60,1,0,100.0,,,Hentai Girl Division,stratified,0.5,51–75%
+4289030,2026-11-24,sale_start,40,1,0,0.0,,,Edgar Allan Poe's Interactive Horror: 1995 Edition,stratified,0.5,26–50%
+1421490,2026-11-24,sale_start,80,3,1,100.0,100.0,0.0,Rise of the Triad: Ludicrous Edition,stratified,0.5,>75%
+2026520,2026-11-24,sale_start,30,1,0,100.0,,,东方异乡录 ~the Apocryphal Gensoukyou,stratified,0.5,26–50%
+675010,2026-11-24,sale_start,80,57,27,94.74,88.89,-5.85,MudRunner,stratified,0.4827586206896552,>75%
+365590,2026-11-24,sale_start,80,35,15,65.71,93.33,27.62,Tom Clancy’s The Division™,stratified,0.4444444444444444,>75%
+268050,2026-11-24,sale_start,75,45,19,80.0,68.42,-11.58,The Evil Within,stratified,0.43478260869565216,51–75%
+535520,2026-11-24,sale_start,50,4,1,75.0,100.0,25.0,Nidhogg 2,stratified,0.4,26–50%
+690830,2026-11-25,sale_start,40,62,23,95.16,100.0,4.84,Foundation,stratified,0.38095238095238093,26–50%
+752590,2026-11-24,sale_start,75,149,51,91.95,88.24,-3.71,A Plague Tale: Innocence,stratified,0.3466666666666667,51–75%
+656350,2026-11-23,sale_start,65,2,0,100.0,,,UnderMine,stratified,0.3333333333333333,51–75%
+251730,2026-11-24,sale_start,80,6,1,66.67,0.0,-66.67,Legend of Grimrock 2,stratified,0.2857142857142857,>75%
+237930,2026-11-25,sale_start,80,11,2,90.91,100.0,9.09,Transistor,stratified,0.25,>75%
+436670,2026-11-25,sale_start,25,7,1,100.0,100.0,0.0,The Legend of Heroes: Trails in the Sky the 3rd,stratified,0.25,≤25%
+265330,2026-11-26,sale_start,84,5,0,60.0,,,Gomo,stratified,0.16666666666666666,>75%
+1722860,2026-11-25,sale_start,40,6,0,83.33,,,Munchkin Digital,stratified,0.14285714285714285,26–50%
+2407270,2026-11-26,sale_start,35,89,9,93.26,66.67,-26.59,AI LIMIT,stratified,0.1111111111111111,26–50%
+1018010,2026-11-25,sale_start,60,10,0,60.0,,,Castlevania Anniversary Collection,stratified,0.09090909090909091,51–75%
+4000,2026-11-26,sale_start,50,1407,103,96.8,98.06,1.26,Garry's Mod,top_ccu,0.07386363636363637,26–50%
+3228590,2026-11-26,sale_start,50,62,3,91.94,66.67,-25.27,Deadzone: Rogue,stratified,0.06349206349206349,26–50%
+2417610,2026-11-26,sale_start,40,49,2,77.55,50.0,-27.55,METAL GEAR SOLID Δ: SNAKE EATER,stratified,0.06,26–50%

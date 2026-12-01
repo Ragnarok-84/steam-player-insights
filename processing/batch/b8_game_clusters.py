@@ -2,6 +2,7 @@ import argparse
 from pyspark.sql.functions import col, coalesce, lit, count, sum as spark_sum, first
 from pyspark.ml.feature import VectorAssembler, StandardScaler
 from pyspark.ml.clustering import KMeans
+from pyspark.ml.evaluation import ClusteringEvaluator
 from processing.common.spark_utils import get_spark_session, path_exists, write_table, CLEAN_PATH, CURATED_PATH
 from processing.common.es_writer import es_enabled, write_es
 
@@ -33,10 +34,16 @@ def cluster_games(spark, clean_root: str, curated_root: str, k: int, es: bool):
     if n < k:
         print(f"Only {n} games with >= 20 reviews; need at least k={k}. Skip clustering.")
         return
+    # K-Means|| khởi tạo theo partition: cùng seed nhưng khác số core/partition vẫn ra cụm khác.
+    # Vài nghìn game nên gom về 1 partition, sắp theo appid để kết quả lặp lại được giữa các máy.
+    features = features.orderBy("appid").coalesce(1)
     vec = VectorAssembler(inputCols=cols, outputCol="raw_features").transform(features)
-    scaled = StandardScaler(inputCol="raw_features", outputCol="features", withMean=True).fit(vec).transform(vec)
+    scaled = StandardScaler(inputCol="raw_features", outputCol="features", withMean=True).fit(vec).transform(vec).cache()
     model = KMeans(k=k, seed=42, featuresCol="features", predictionCol="cluster").fit(scaled)
-    result = model.transform(scaled).drop("raw_features", "features")
+    predictions = model.transform(scaled)
+    silhouette = ClusteringEvaluator(featuresCol="features", predictionCol="cluster").evaluate(predictions)
+    print(f"B8: {n} games, k={k}, silhouette={silhouette:.4f}")
+    result = predictions.drop("raw_features", "features")
     write_table(spark, result, f"{curated_root}/game_clusters", "game_clusters")
 
     profile = result.groupBy("cluster").agg(count("*").alias("games"),

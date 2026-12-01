@@ -1,5 +1,7 @@
 # BÁO CÁO TIẾN ĐỘ DỰ ÁN STEAM PLAYER INSIGHTS
 
+> Bản lưu trạng thái ngày 12/11/2026, không cập nhật thêm. Trạng thái mới nhất và phân công: [PLAN.md](PLAN.md). Số liệu cuối kỳ lấy từ `tests/results/common/` và notebook, không chép từ file này.
+
 **Đề tài:** Hệ thống phân tích trải nghiệm người chơi đối với game trên Steam.
 **Môn học:** Lưu trữ và xử lý dữ liệu lớn.
 **Hướng thực hiện:** Direction 1: xây dựng và cài đặt kiến trúc dữ liệu lớn.

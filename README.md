@@ -89,6 +89,8 @@ steam-player-insights/
 | Curated | `/steam/curated/*` (bảng Hive `steam_analytics.*`) · `data/lake/curated` | Parquet |
 | Serving | Elasticsearch, 15 index (xem `storage/elasticsearch/indices_mapping.json`) | |
 
+**Dữ liệu đã đóng băng ngày 01/12/2026:** 1.000 game, thu từ 12/11 đến 26/11; nhóm không thu thêm ([decisions.md mục 10](docs/decisions.md#10-đóng-băng-dữ-liệu-2026-12-01)). Các lệnh crawl ở mục 4.3 giữ lại để tham khảo.
+
 Raw dùng chung layout với output của crawler local, nên dữ liệu đã thu thập (giải nén vào `data/raw`) chạy được ngay, không cần Kafka. Cách lấy dữ liệu (tự crawl hoặc tải từ Drive): [mục 4.3](#43-lấy-dữ-liệu-tự-crawl-hoặc-tải-từ-google-drive).
 
 ---
@@ -660,7 +662,7 @@ Kiểm thử offline observer/benchmark k3s: `python -m pytest tests/infrastruct
 | FT1–FT5 | `./tests/fault_tolerance/chaos_test_scenarios.sh ft1` … `ft5 <node>` | **Xoá pod / drain node thật**; chỉ chạy trên cụm thử nghiệm |
 | FT6 | `python tests/fault_tolerance/ft6_crawler_rate_limit.py` | Mock API trả 429; chạy local |
 
-Kết quả CSV nằm ở `tests/results/`. Biểu đồ vẽ trong `notebooks/03_scalability_fault_tolerance_analysis.ipynb`. File CSV bị gitignore; muốn đưa vào báo cáo thì dùng `git add -f`.
+Số đo dùng cho báo cáo nằm ở `tests/results/common/` theo mẫu chung ([tests/results/README.md](tests/results/README.md)); CSV trong `tests/results/` được commit. Bằng chứng chạy trên cụm: [Phase 3](tests/results/phase3-local-20261124/README.md). Biểu đồ vẽ trong `notebooks/03_scalability_fault_tolerance_analysis.ipynb`.
 
 ---
 
@@ -675,7 +677,7 @@ Kết quả CSV nằm ở `tests/results/`. Biểu đồ vẽ trong `notebooks/0
 - Unit test, SC1–SC4 (bản rút gọn), FT6.
 - Manifest K8s hợp lệ schema (kubeconform, kể cả CRD).
 
-**Chưa chạy trên cụm K8s thật:** `deploy_all.sh`, FT1–FT5, và SC ở quy mô cụm. Lần triển khai đầu cần theo dõi log.
+**Đã chạy trên cụm k3s thật** (4 VM Ubuntu trên Hyper-V, 23–29/11/2026): batch B2–B9 và streaming S1–S3 ở 100/500/1000 game × {1,2,4} executor × 3 lần; FT1–FT5 đạt, không mất dữ liệu. Xem [Phase 3](tests/results/phase3-local-20261124/README.md) và [k8s/phase3](k8s/phase3/README.md). SC4 (Elasticsearch) chỉ đo ở local. `deploy_all.sh` (bộ triển khai đầy đủ mục 5.2) chưa chạy trọn trên cụm.
 
 **Giới hạn:**
 - Chỉ phân tích văn bản review tiếng Anh; ngôn ngữ khác chỉ dùng nhãn `voted_up`.

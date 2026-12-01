@@ -989,6 +989,8 @@ Các lệnh demo nằm ở README mục 4.11.
 
 **Nhiệm vụ còn lại**
 
+> Danh sách T1–T15 dưới đây là bản ngày 12/11, không cập nhật thêm. T2 và T13 đã bỏ khi đóng băng dữ liệu (01/12). Việc còn lại và phân công hiện tại: [PLAN.md](PLAN.md).
+
 **Tính từ:** 12/11/2026 (sau checkpoint tiến độ)
 
 **Mức ưu tiên:** P0 \= bắt buộc, thiếu là mất điểm lớn · P1 \= cần để nghiệm thu đầy đủ · P2 \= hoàn thiện bàn giao

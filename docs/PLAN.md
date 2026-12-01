@@ -1,86 +1,106 @@
 # Kế hoạch hoàn thành repo Steam Player Insights
 
-Cập nhật: 2026-11-12. Đối chiếu với thiết kế gốc `BigData.pdf`. Kế hoạch gốc ngày 2026-10-09 (đối chiếu code với thiết kế, giai đoạn 1–7) đã hoàn thành phần code; bản đầy đủ xem trong lịch sử git của file này.
+Cập nhật: 2026-12-01 (thứ Ba). **Hạn chót cả nhóm: Chủ nhật 06/12/2026, 21:00.** Bản trước (12/11) xem trong lịch sử git của file này.
 
-## 1. Trạng thái (2026-11-12)
+## 1. Trạng thái (2026-12-01)
 
-| Giai đoạn | Trạng thái | Đã kiểm chứng | Còn lại |
-| --- | --- | --- | --- |
-| 0 Thu thập | Xong, đã làm lại 12/11 | Crawl thật 100 game, 92.019 review, 0 trùng; FT6 đạt | Vòng thu liên tục; mở rộng danh sách; CronJob `store`/`histogram` |
-| 1 Batch (B1–B8) | Xong | B2–B8 trên dữ liệu thật, ghi ES; B1 Kafka → raw local | Chạy trên cụm, lịch hằng ngày |
-| 2 Speed + hợp nhất | Xong local | S1–S3 với Kafka, review/CCU thật và tình huống bơm; `merge_views` giữ realtime hôm nay | Đo độ trễ end-to-end; chạy trên cụm |
-| 3 Truy vấn / phân tích bổ sung | Xong code | K-Means, review đáng ngờ, vòng phản hồi mới; B9 Logistic Regression vs VADER trên 100 game (19/11, `decisions.md` mục 9) | Hive Metastore chưa triển khai (cấu hình thu gọn); B9 ở 3 quy mô và trên cụm |
-| 4 Dashboard | D1–D4 xong | 18/19 panel trả dữ liệu thật (panel còn lại trống đúng) | Ảnh chụp; Grafana D5 chỉ trên cụm |
-| 5 K8s | Có manifest + script | kubeconform 32/32 (26/10); **chưa chạy trên cụm thật** | Build image mới, CronJob crawler mới, dựng cụm 4 VM |
-| 6 Kiểm thử | Unit + đo một máy | Unit 53/53; FT6 đạt; SC1/SC2 batch đủ ma trận 100/500/1000 game × {1,2,4} × 3 ở local (20/11, `reports/batch_benchmark_scale_20261120.md`); SC3/SC4 chạy thử một máy | SC1–SC4 và FT1–FT5 trên cụm |
-| 7 Bàn giao | Tài liệu cập nhật | README 4.3, 4.11; `collection_guide.md`; báo cáo tiến độ | Notebook trên dữ liệu mới, báo cáo cuối, slide, video |
+| Giai đoạn | Trạng thái | Bằng chứng |
+| --- | --- | --- |
+| 0 Thu thập | **Xong, đã đóng băng dữ liệu** (mục 2) | `data/target_apps.json` 1.000 game; `tests/results/common/crawl_*` |
+| 1 Batch B2–B9 | Xong, chạy được ở local và trên k3s | `docs/reports/batch_benchmark_scale_20261120.md`; `tests/results/phase3-local-20261124/p3-batch-*` |
+| 2 Speed S1–S3 + `merge_views` | Xong, có đo độ trễ end-to-end | `docs/reports/streaming_es_benchmark_scale_20261123.md`; `p3-s{1,2,3}-*` (81/81 lượt hợp lệ trên k3s) |
+| 3 Phân tích bổ sung | Code xong (K-Means, review đáng ngờ, B9) | `decisions.md` mục 9 |
+| 4 Dashboard D1–D4 | Xong; ảnh chụp ở 3 quy mô | `docs/screenshots/scale/` |
+| 5 K8s | **Đã chạy trên cụm thật**: 4 VM Ubuntu trên Hyper-V, k3s `v1.34.12+k3s1` | `tests/results/phase2-local-20261123/`, `tests/results/phase3-local-20261124/environment/` |
+| 6 Kiểm thử | SC1–SC3 đủ ma trận 100/500/1000 × {1,2,4} × 3 lần ở local và k3s; SC4 ở local; FT1–FT5 đạt, 0 mất dữ liệu; FT6 đạt | `tests/results/common/`, `tests/results/phase3-local-20261124/README.md` |
+| 7 Bàn giao | **Chưa xong**: notebook chưa chạy, chưa trả lời 5 câu hỏi, chưa có báo cáo cuối, slide, video | Mục 3 |
 
-## 2. Thay đổi từ 26/10 đến 12/11
+Kết quả kiểm thử chịu lỗi trên k3s (`fault_100_k3s_20261129_D.csv`):
 
-### 2.1. Thu thập dữ liệu (làm lại)
+| Bài | Phục hồi (s) | Mất dữ liệu |
+| --- | ---: | ---: |
+| FT1 mất Kafka broker | 31 | 0 |
+| FT2 mất HDFS DataNode | 51 | 0 |
+| FT3a mất Spark executor | 5,0 | 0 |
+| FT3b mất Spark driver (checkpoint) | 66,3 | 0 |
+| FT4 mất ES data node | 63 | 0 |
+| FT5 tắt nguồn worker | 323,6 | 0 |
 
-- **Chỉ dùng API chính thức của Steam.** Đã xoá `steamspy_crawler.py`, `historical_backfill.py`, `public_datasets.py`, `kaggle_replay_producer.py`, `cursor_manager.py`. Bộ dữ liệu cũ trộn nguồn không dùng nữa.
-- **Chọn game** (`build_targets.py`): nhóm `top_ccu` (bảng most-played) và nhóm `stratified` (lọc game đã phát hành, ≥ 20 review, chia đều 4 tầng số review). Danh sách chỉ mở rộng, không xáo lại.
-- **Nguồn mới:**
-  - `store` (`GetItems`): tag kèm trọng số, tổng review, early access.
-  - `histogram`: số review theo ngày của Steam.
-  - Thêm trường review: `refunded`, `comment_count`, `last_played`, giờ chơi trên Deck.
-  - Thêm trường appdetails: DLC, achievement, số ngôn ngữ.
-- **Crawl review tăng dần, không trùng** (`common/review_state.py`), kiểm thử với 13.000 kịch bản ngẫu nhiên.
-- **Vòng phản hồi** (`update_targets_from_trending.py`): thêm game đang lên trên bảng most-played, chỉ thêm không xoá. Bản cũ dùng B6 nên không bao giờ phát hiện được game mới.
+## 2. Chốt dữ liệu (2026-12-01)
 
-### 2.2. Xử lý, serving và demo
+Nhóm thống nhất **không thu thêm dữ liệu**. Chi tiết và lý do: `decisions.md` mục 10.
 
-- **B2:** tách tag và số review/ngày; đánh dấu ngày đang đếm dở; loại sự kiện `source=demo_injection`.
-- **B6:**
-  - Trending đếm review bằng histogram.
-  - Xếp hạng tại ngày đủ dữ liệu; game dưới 10 review/tuần xếp cuối.
-  - "Bắt đầu sale" phải quan sát được bước chuyển.
-- **B7:** baseline review từ histogram. Cửa sổ dưới 30 review thì tỷ lệ tích cực lấy theo tỷ lệ trọn đời của Steam.
-- **`es_writer`:** ghi thời gian theo UTC (trước đây lệch theo múi giờ máy, D3/D4 trống).
-- **`merge_views`:** cutoff là thời điểm chính xác, không vượt 00:00 UTC hôm nay (trước đây xoá nhầm realtime cả ngày).
-- **Demo:**
-  - `crawlers/demo_inject.py` (`pipeline.py inject`) bơm tình huống có nhãn.
-  - `scripts/demo.sh` thêm `stream-start|stream-stop|stream-status|reset-kafka`.
-  - Sửa Kafka trong `compose.demo.yaml` không khởi động được.
+- **Bộ phân tích** (`steam_1000g_20261126`): toàn bộ `data/raw` hiện có, 1.000 game, ngày thu 12/11–26/11 (11 ngày có dữ liệu, không liên tục). Gồm 1.484.774 bản ghi review raw (trước khử trùng), 171.673 snapshot CCU, 29.265 bản ghi metadata. Dùng cho notebook 01, 02 và 5 câu hỏi nghiệp vụ.
+- **Bộ benchmark** (`steam_1000g_20261118`, tập con 100/500/1000 game): giữ nguyên, không đo lại. Dùng cho notebook 03 và phần SC/FT.
+- **Bỏ:** vòng thu liên tục ≥ 14 ngày (T2), vòng phản hồi (T13), CronJob crawler trên cụm. Ghi thành hạn chế trong báo cáo.
+- Không chạy lại crawler vào `data/raw`. Ai cần thử crawler thì dùng `--state-dir` và thư mục riêng.
 
 ## 3. Việc còn lại
 
-### 3.1. Dữ liệu (làm ngay)
+| # | Việc | Người | Hạn | Xong khi |
+| --- | --- | --- | --- | --- |
+| V1 | Đóng gói bộ phân tích, tải lên Drive, ghi manifest (số bản ghi, độ phủ theo nguồn/nhóm game, khoảng ngày) | A | T4 02/12 | Cả nhóm tải được cùng một gói; `docs/reports/dataset_freeze_20261126.md` |
+| V2 | Chạy B2–B9 trên bộ phân tích (`python pipeline.py batch --compact`), kiểm tra số dòng các bảng curated | B | T4 02/12 | `data/lake/curated` mới; số dòng ghi vào báo cáo dữ liệu |
+| V3 | Notebook 01 (EDA) và 02 (cảm xúc, khía cạnh) chạy hết, lưu output trong `.ipynb` | B | T5 03/12 | Mọi cell có output, có hình |
+| V4 | Notebook 03: biểu đồ SC1–SC4, FT1–FT5 từ `tests/results/common/` | D | T5 03/12 | Biểu đồ thời gian theo quy mô, speedup theo executor, bảng FT |
+| V5 | Nạp ES từ bộ phân tích, chụp lại D1–D4 (bộ ảnh cho slide) | C | T5 03/12 | `docs/screenshots/final/d1..d4.png` |
+| V6 | Trả lời 5 câu hỏi nghiệp vụ (mục 4) | B, C, lead | T6 04/12 | Mỗi câu có số liệu, khoảng thời gian, cỡ mẫu, hạn chế; gộp vào `docs/reports/business_questions.md` |
+| V7 | Viết phần báo cáo cuối kỳ theo mục 5 | Mỗi người phần của mình | T6 04/12 | Bản nháp từng phần đã push |
+| V8 | Ghép báo cáo cuối kỳ, sửa thống nhất số liệu | lead | T7 05/12 | Bản đầy đủ, mọi số liệu dẫn được về CSV/notebook |
+| V9 | Slide | lead + mỗi người 2–4 slide phần mình | T7 05/12 | Bản đủ, đã chạy thử thuyết trình |
+| V10 | Video demo hệ thống (README mục 4.11), dùng dự phòng khi demo trực tiếp lúc bảo vệ bị lỗi | C | T7 05/12 | Video 5–8 phút: crawl → Kafka → Spark → ES → Kibana, bơm sự kiện và thấy cảnh báo |
+| V11 | ~~Video kiểm thử chịu lỗi~~ **Đã quay xong.** Còn: thêm link video vào `tests/results/phase3-local-20261124/README.md` | D | T4 02/12 | Link mở được trong nhóm |
+| V12 | Người ngoài phần mình làm lại theo README từ đầu (bộ dữ liệu Drive → batch → dashboard) | A làm theo phần của C, C làm theo phần của B | T7 05/12 | Lỗi tài liệu đã sửa |
+| V13 | Rà lần cuối, merge vào `main`, gắn tag `final` | lead | CN 06/12 | Repo, báo cáo, slide, video sẵn sàng nộp |
 
-1. **Bật vòng thu liên tục** (README mục 4.3, A6) trên một máy bật 24/7: CCU khoảng 10 phút một lần, review khoảng 30 phút, giá/tag/histogram hằng ngày. Mục tiêu ≥ 14 ngày để B6 tính xu hướng CCU và S3 có baseline đủ 24 khung giờ.
-2. **Sau buổi báo cáo tiến độ, mở rộng danh sách:** `build_targets --limit 1000 --top-ccu 50 --seed 43`. Lượt đầu mất khoảng 4–6 giờ.
-3. **Gần ngày bảo vệ:** bật vòng phản hồi (`update_targets_from_trending --top 5` mỗi ngày).
-4. Chỉ một nơi crawl tại một thời điểm; khi chuyển máy hoặc lên cụm thì mang theo `data/crawler_state`.
-5. **Trước khi mở rộng: xử lý file nhỏ.** Raw hiện có 1.020 file review cho 92 nghìn review; `clean/reviews` có 10.737 file Parquet. Cần gộp raw theo ngày và cho B2 `repartition` theo `dt` trước khi ghi.
+## 4. Năm câu hỏi nghiệp vụ
 
-### 3.2. Lên cụm (giai đoạn 5)
+Dùng bộ phân tích. Mỗi câu ghi: con số chính, khoảng thời gian, số game và số review dùng, hạn chế.
 
-1. Build lại image Spark và crawler, tăng tag (hiện `k3s-20261026`, chưa có thay đổi 12/11), sửa tag trong mọi manifest.
-2. Thêm CronJob cho `collect_local --sources store metadata histogram` (hằng ngày) và vòng phản hồi.
-3. Dựng 4 VM GCP theo `infra/k3s/README.md`; chạy toàn trình: crawler → Kafka → B1 → HDFS → B2–B8 → ES, cùng S1–S3.
-4. Lưu `kubectl get nodes`, `kubectl get pods -A -o wide`, số document ES, ảnh D1–D4.
+| Câu hỏi | Người | Dữ liệu | Lưu ý khi kết luận |
+| --- | --- | --- | --- |
+| 1. Hài lòng thay đổi theo thời gian | B | `game_daily_stats`, `game_period_stats`, histogram | Review game lớn chỉ phủ gần đây; dùng histogram cho số đếm |
+| 2. Khía cạnh bị phàn nàn | B | `aspect_stats`, `keywords`, B9 top từ âm | Chỉ review tiếng Anh; đọc mẫu review để kiểm tra từ điển |
+| 3. Giờ chơi và đánh giá, "đáng tiền" | B | `playtime_buckets`, `game_retention` | "Chê sớm" là chỉ báo gián tiếp |
+| 4. Bất thường (review bombing, CCU tăng/giảm đột ngột) | C | `review_baseline`, `ccu_baseline`, cảnh báo S2/S3 | Tách sự kiện bơm (`demo_injection`) và sự kiện thật; baseline CCU chỉ có 11 ngày |
+| 5. Game tăng trưởng, tác động giảm giá | lead | `trending`, `event_impact`, `game_clusters` | **Chỉ 11 ngày CCU, không liên tục**: trending CCU là xu hướng ngắn hạn; giảm giá chỉ kết luận khi quan sát được bước chuyển trong 12/11–26/11. Xem lại cụm K-Means chỉ có 1 game |
 
-### 3.3. Kiểm thử (giai đoạn 6)
+## 5. Báo cáo cuối kỳ: dàn ý và người viết
 
-1. **SC1/SC2** trên cụm với dữ liệu đủ lớn. Chạy thử một máy ở 11.637 review chưa thấy hiệu quả mở rộng vì thời gian khởi động Spark chiếm phần lớn.
-2. **SC3:** tăng partition/executor; bổ sung đo độ trễ end-to-end (thời điểm nhập → thời điểm ghi ES).
-3. **SC4:** ES 2 node so với 3 node, đo thời gian về green.
-4. **FT1–FT5** theo `infra/k3s/FAULT_TEST.md`; lưu CSV, log trước/trong/sau lỗi, video.
+| Chương | Nội dung | Người |
+| --- | --- | --- |
+| 1 | Bài toán, 5 câu hỏi, yêu cầu môn học | lead |
+| 2 | Kiến trúc Lambda, công nghệ, cấu hình thu gọn so với thiết kế (`decisions.md` mục 2) | lead |
+| 3 | Thu thập dữ liệu: nguồn Steam API, chọn game, crawl tăng dần, chi phí crawl theo quy mô, chốt dữ liệu | A |
+| 4 | Batch layer B2–B9, xử lý file nhỏ, B9 so với VADER, SC1/SC2 | B |
+| 5 | Speed layer S1–S3, `merge_views`, Elasticsearch, dashboard, SC3/SC4 | C |
+| 6 | Triển khai k3s trên Hyper-V, FT1–FT6, tài nguyên | D |
+| 7 | Kết quả 5 câu hỏi nghiệp vụ | B, C, lead (theo mục 4) |
+| 8 | Hạn chế, hướng phát triển | lead (mỗi người gửi 2–3 ý) |
 
-### 3.4. Phân tích và bàn giao (giai đoạn 7)
+Quy ước: số liệu lấy từ CSV trong `tests/results/common/` hoặc output notebook, ghi nguồn. Báo cáo dùng trung vị của 3 lần đo. Không chép số từ báo cáo tiến độ 12/11.
 
-1. Chạy 3 notebook trên bộ dữ liệu mới, lưu output.
-2. Trả lời 5 câu hỏi nghiệp vụ bằng số liệu, kèm cỡ mẫu và hạn chế.
-3. Ảnh dashboard, báo cáo cuối kỳ, slide, video demo (kịch bản ở README mục 4.11).
+## 6. Lịch theo ngày
 
-## 4. Phân công gợi ý
+| Ngày | Việc | Mốc kiểm tra cuối ngày |
+| --- | --- | --- |
+| T3 01/12 | Chốt dữ liệu, sửa tài liệu, phân công (file này) | Cả nhóm đọc và pull |
+| T4 02/12 | V1, V2 | Gói dữ liệu trên Drive; lake mới |
+| T5 03/12 | V3, V4, V5 | 3 notebook có output; ảnh D1–D4 |
+| T6 04/12 | V6, V7 | Bản nháp 5 câu hỏi và từng chương |
+| T7 05/12 | V8–V12; **họp nhóm tối, chạy thử thuyết trình** | Báo cáo, slide, video đủ bản |
+| CN 06/12 | V13, sửa theo góp ý | 21:00 tag `final` |
 
-| Người | Phụ trách |
-| --- | --- |
-| A | Vòng thu liên tục, mở rộng danh sách, chất lượng dữ liệu |
-| B | Batch, notebook, trả lời câu hỏi nghiệp vụ |
-| C | Streaming, đo độ trễ, dashboard |
-| D | Cụm k3s, image, CronJob, FT/SC |
+Ai trễ mốc thì báo trong nhóm trước 21:00 ngày đó để chia lại việc.
 
-Cả nhóm cùng làm bàn giao.
+## 7. Phân công
+
+| Vai trò | Người | Việc |
+| --- | --- | --- |
+| A — Dữ liệu | Hai Long | V1, V12, chương 3 |
+| B — Batch & phân tích | Mạnh Hùng | V2, V3, câu 1–3, chương 4 |
+| C — Streaming, ES, dashboard | Mai Kiên | V5, V10, câu 4, chương 5 |
+| D — Hạ tầng & kiểm thử | Nhật Trung | V4, V11, chương 6 |
+| Trưởng nhóm | Nguyễn Quang Kiên | Câu 5, chương 1, 2, 7, 8; V8, V9, V13; review PR |
+
+Mỗi người làm trên nhánh riêng, mở PR vào `main`; trưởng nhóm merge. Trước PR có CSV thì chạy `python tests/results_log.py check`.

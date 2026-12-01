@@ -1,0 +1,16 @@
+trending_rank,name,reviews_7d,reviews_prev_7d,review_growth_rate,positive_ratio_7d,avg_ccu_7d,avg_ccu_prev_7d,ccu_growth_rate,trending_score,review_source,group
+1,MECCHA CHAMELEON,13400,266,4937.59,97.77,2105.1428571428573,2065.0,1.94,10.287,steam_histogram,stratified
+2,Valheim,16322,663,2361.84,98.07,30661.14285714286,39112.5,-21.61,4.819,crawled,stratified
+3,Subnautica 2,7440,341,2081.82,98.78,2351.5714285714284,2377.5,-1.09,4.258,steam_histogram,stratified
+4,shapez 2 - Factory,567,31,1729.03,99.82,532.1428571428571,564.0,-5.65,3.507,steam_histogram,stratified
+5,The Escapists 2,93,7,1228.57,77.42,1883.2857142857142,236.0,698.0,3.483,crawled,stratified
+6,ReStory: Chill Electronics Repairs,3690,211,1648.82,99.62,962.4285714285714,1133.5,-15.09,3.324,steam_histogram,stratified
+7,Bongo Waifu,303,22,1277.27,95.71,1876.7142857142858,1959.5,-4.22,2.556,steam_histogram,stratified
+8,Myth of Empires: Throne,42,25,68.0,69.05,699.5714285714286,43.0,1526.91,2.25,steam_histogram,stratified
+9,Big Ambitions,273,24,1037.5,98.17,617.1428571428571,792.5,-22.13,2.024,steam_histogram,stratified
+10,SULFUR,1415,127,1014.17,97.74,1269.7142857142858,1353.0,-6.16,1.998,steam_histogram,stratified
+11,nophenia,367,34,979.41,99.73,18.571428571428573,16.0,16.07,1.957,steam_histogram,stratified
+12,City Lights Love Bites Season 1 - The Reset,99,10,890.0,93.94,97.85714285714286,70.0,39.8,1.804,steam_histogram,stratified
+13,Lost Soul Aside™,17,0,,58.82,35.42857142857143,2.6666666666666665,1228.57,1.77,steam_histogram,stratified
+14,Intertwined - Season 1,10,1,900.0,100.0,27.142857142857142,32.5,-16.48,1.742,steam_histogram,stratified
+15,METAL GEAR SOLID: Peace Walker - Master Collection Version,144,15,860.0,97.22,115.57142857142857,123.5,-6.42,1.672,steam_histogram,stratified

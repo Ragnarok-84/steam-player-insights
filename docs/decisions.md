@@ -2,7 +2,7 @@
 
 Ghi lại các lựa chọn nhóm đã chốt, kèm lý do, để thành viên mới không phải hỏi lại. Khi đổi một quyết định, sửa mục tương ứng và ghi ngày đổi. Bản thiết kế gốc: `BigData.pdf`. Phân tích tài nguyên: [van_de_va_giai_phap_ha_tang.md](van_de_va_giai_phap_ha_tang.md). Tiến độ: [BAO_CAO_TIEN_DO.md](BAO_CAO_TIEN_DO.md), [PLAN.md](PLAN.md).
 
-Cập nhật lần cuối: 2026-11-12.
+Cập nhật lần cuối: 2026-12-01.
 
 ## 1. Môi trường làm việc
 
@@ -24,6 +24,9 @@ Cập nhật lần cuối: 2026-11-12.
 | Crawl, backfill | Python | < 0,5 GB |
 
 ### 1.2. Cụm phân tán trên Google Cloud, chạy theo buổi
+
+> **Đã thay (2026-11-23):** cụm thực tế chạy trên **4 VM Ubuntu 24.04 trong Hyper-V trên một máy Windows** (i5-12400F, 32 GB RAM; cấp 16 GiB cho 4 VM: server 2 vCPU/4 GiB, worker-1 2/3, worker-2 4/5, worker-3 4/4), k3s `v1.34.12+k3s1`. Phase 2 và Phase 3 (SC1–SC3 trên k3s, FT1–FT5; SC4 đo ở local) đều chạy trên cụm này; không dùng GCP, chi phí cloud bằng 0. Báo cáo phải ghi rõ: các node là VM chung một host vật lý, nên FT5 (tắt nguồn worker) mô phỏng mất node chứ không phải mất máy vật lý. Cấu hình và bằng chứng: `tests/results/phase3-local-20261124/README.md`. Phần dưới đây giữ lại làm phương án ban đầu.
+
 
 **Chốt:** cụm Kubernetes nhiều node dùng cho tích hợp, kiểm thử chịu lỗi (FT) và mở rộng (SC) chạy trên **Google Cloud Compute Engine**, cài **k3s** và nối các VM bằng **Tailscale**. Không dùng GKE.
 
@@ -47,10 +50,10 @@ Theo [van_de_va_giai_phap_ha_tang.md](van_de_va_giai_phap_ha_tang.md). Đây là
 | --- | --- | --- | --- |
 | Kafka | 3 broker, RF=3, min ISR=2 | Giữ nguyên (KRaft) | Cần cho FT1 có ý nghĩa |
 | HDFS | 1 NameNode + 3 DataNode, replication 3 | 1 NameNode + 2 DataNode, replication 2 | Tiết kiệm RAM/đĩa |
-| Elasticsearch | 3 node, 1 replica | 1 node, 0 replica | Chưa kiểm thử FT4/SC4 |
+| Elasticsearch | 3 node, 1 replica | Pipeline: 1 node, 0 replica. FT4: cụm ES riêng 3 node (2 data + 1 voting-only), 1 replica | FT4 đạt (green sau 63 s, 0 mất dữ liệu); SC4 đo ở local |
 | Hive Metastore | Có | Chưa triển khai | Truy vấn ad-hoc bằng Spark SQL trên Parquet (`createOrReplaceTempView`); job tự đăng ký bảng nếu sau này có Metastore |
-| Prometheus/Grafana | Có | Chưa triển khai | Tạm dùng `kubectl top` và Kafka consumer lag |
-| Quy mô | 1.000–2.000 game, 20–30 GB | Demo: 100 game (từ 12/11). Sau buổi báo cáo tiến độ mở rộng khoảng 1.000 game (tối đa 2.000) | Danh sách chỉ mở rộng, crawl tăng dần; cần ≥ 14 ngày dữ liệu cho B6/B7 |
+| Prometheus/Grafana | Có | Không triển khai | Thay bằng `kubectl top` (Metrics Server) ghi CSV `resource_*` và consumer lag trong SC3; dashboard D5 chỉ có file JSON |
+| Quy mô | 1.000–2.000 game, 20–30 GB | 1.000 game, raw khoảng 300 MB nén; dữ liệu đã đóng băng (mục 10) | Chỉ 11 ngày CCU, chưa đạt 14 ngày cho B6/B7 |
 
 ## 3. Quy ước code và vận hành
 
@@ -59,7 +62,7 @@ Theo [van_de_va_giai_phap_ha_tang.md](van_de_va_giai_phap_ha_tang.md). Đây là
 - **Tham số job:** `--raw`, `--clean`, `--curated` là **thư mục gốc**, không trỏ tới thư mục con của từng nguồn.
 - **Chạy lại an toàn:** B1 lưu offset; B2–B8 tính lại từ dữ liệu nguồn và ghi đè. Không cần đổi thư mục đầu ra khi chạy lại.
 - **Ghi Elasticsearch:** dùng Python client (`processing/common/es_writer.py`), không dùng connector JVM. Bật bằng `WRITE_ES=1` hoặc `--es-nodes`. Mapping chuẩn ở `storage/elasticsearch/indices_mapping.json`; mapping demo (`infra/demo/elasticsearch-indices.json`) sinh từ mapping chuẩn với 1 shard / 0 replica.
-- **Image Spark cho k3s:** image chứa bản sao code tại thời điểm build. **Mỗi khi `processing/` hoặc `crawlers/` thay đổi phải build lại và tăng tag** (dạng `k3s-YYYYMMDD`), sửa tag ở mọi manifest. Tag hiện tại: `localhost/steam-spark-demo:k3s-20261026` — **cũ hơn code ngày 12/11, phải build lại trước khi lên cụm**.
+- **Image Spark cho k3s:** image chứa bản sao code tại thời điểm build. **Mỗi khi `processing/` hoặc `crawlers/` thay đổi phải build lại và tăng tag** (dạng `k3s-YYYYMMDD`), sửa tag ở mọi manifest. Tag dùng cho Phase 3: `localhost/steam-spark:k3s-20261124-1d45953` (build từ commit `1d45953`).
 - **Thời gian:** mọi mốc lưu trữ và ghi ES theo UTC. Baseline CCU theo khung giờ UTC.
 - **Sự kiện demo:** chỉ bơm qua `pipeline.py inject` (`source=demo_injection`). B2 loại các bản ghi này. Không dùng `replay --retime` để demo realtime, vì nó dồn review cũ vào hiện tại và làm game nhỏ trông như bị bombing; chỉ dùng để thử tải (SC3).
 - **Phân tích văn bản:** chỉ phân tích nội dung review tiếng Anh (VADER, từ điển khía cạnh, TF-IDF); ngôn ngữ khác chỉ dùng nhãn `voted_up`.
@@ -72,6 +75,8 @@ Theo [van_de_va_giai_phap_ha_tang.md](van_de_va_giai_phap_ha_tang.md). Đây là
 4. **Bàn giao:** notebook, `docs/architecture.md`, trả lời 5 câu hỏi §1.3 bằng số liệu, báo cáo, slide, video.
 
 ## 5. Chưa chốt, cần hỏi giảng viên
+
+Nếu đã có câu trả lời, ghi ngày và câu trả lời vào từng mục. Mục 2 và 5 đã có câu trả lời thực tế: cụm chạy trên VM Hyper-V; FT4 dùng cụm ES 3 node riêng.
 
 Theo mục 6 của [van_de_va_giai_phap_ha_tang.md](van_de_va_giai_phap_ha_tang.md):
 
@@ -92,7 +97,7 @@ Theo mục 6 của [van_de_va_giai_phap_ha_tang.md](van_de_va_giai_phap_ha_tang.
 **Chốt:**
 1. **Báo cáo tiến độ:** demo với 100 game cố định; vòng phản hồi tắt.
 2. **Sau báo cáo:** thu liên tục và mở rộng danh sách (khoảng 1.000 game).
-3. **Gần ngày bảo vệ:** bật vòng phản hồi, mỗi ngày thêm tối đa 5 game đang lên trên bảng most-played.
+3. **Gần ngày bảo vệ:** bật vòng phản hồi, mỗi ngày thêm tối đa 5 game đang lên trên bảng most-played. *Đã bỏ ngày 2026-12-01, xem mục 10.*
 
 Chỉ một nơi crawl tại một thời điểm; chuyển nơi crawl thì mang theo `data/crawler_state`.
 
@@ -149,3 +154,17 @@ Chỉ một nơi crawl tại một thời điểm; chuyển nơi crawl thì mang
 - Đường cong học trong một quy mô (chia ngẫu nhiên, 10% → 100% tập train): AUC 0,810 → 0,862 → 0,875 → 0,887; tăng chậm dần sau khoảng 10 nghìn review.
 - Top từ âm: `boring`, `slop`, `worst`, `garbage`, `refund`, `crashing`, `unplayable`, khớp với nhóm từ khoá tiêu cực của B5.
 - Đây chưa phải số nộp: số so sánh 100/500/1000 game phải đo trên 3 tập con cắt từ cùng snapshot 1000 game.
+
+## 10. Đóng băng dữ liệu (2026-12-01)
+
+**Chốt:** nhóm dừng thu thập. Mọi kết quả cuối kỳ dùng dữ liệu đã có:
+
+| Bộ | Dùng cho | Nội dung |
+| --- | --- | --- |
+| `steam_1000g_20261126` (bộ phân tích) | Notebook 01, 02; 5 câu hỏi nghiệp vụ; ảnh dashboard cuối | `data/raw` hiện có: 1.000 game, ngày thu 12/11–26/11 (11 ngày có dữ liệu, không liên tục); 1.484.774 bản ghi review raw trước khử trùng, 171.673 snapshot CCU, 29.265 bản ghi metadata |
+| `steam_1000g_20261118` và tập con 100/500/1000 (bộ benchmark) | SC1–SC4, FT1–FT5, notebook 03 | Như `tests/results/scale_subsets_20261118.json`; không đo lại |
+
+- **Bỏ:** vòng thu liên tục ≥ 14 ngày, vòng phản hồi `update_targets_from_trending`, CronJob crawler trên cụm. Code vẫn giữ và có unit test.
+- **Lý do:** còn 5 ngày đến hạn bàn giao (06/12). Thu thêm không kịp đủ 14 ngày liên tục, và phải chạy lại batch, ES, notebook, kéo theo đổi số liệu ở mọi phần.
+- **Hệ quả phải ghi trong báo cáo:** xu hướng CCU (B6) và baseline CCU theo 24 khung giờ (B7/S3) dựa trên 11 ngày không liên tục, nên chỉ là ngắn hạn; tác động giảm giá chỉ kết luận với game có bước chuyển giá trong khoảng thu; không có game nhóm `feedback`.
+- Không chạy crawler vào `data/raw` nữa. Thử crawler thì dùng `--state-dir` và thư mục đầu ra riêng.

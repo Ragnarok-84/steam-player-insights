@@ -1,0 +1,122 @@
+{
+  "dataset": {
+    "games": 1000,
+    "reviews_clean": 1418449,
+    "reviews_english": 523400,
+    "review_created_min": "2010-10-16",
+    "review_created_max": "2026-11-26",
+    "positive_ratio_pct": 81.56
+  },
+  "q1": {
+    "window": "2026-10-27 → 2026-11-26",
+    "games_with_50_recent_reviews": 307,
+    "median_delta_pts": -0.26,
+    "games_drop_10pts": 24,
+    "games_rise_10pts": 21,
+    "last12m_positive_pct_min": 81.35,
+    "last12m_positive_pct_max": 84.25,
+    "by_group_positive_pct": {
+      "stratified": 83.35,
+      "top_ccu": 78.67
+    }
+  },
+  "q2": {
+    "english_reviews": 523400,
+    "top_aspects_by_negative_mentions": {
+      "gameplay": 38526,
+      "story": 18265,
+      "bug": 16915
+    },
+    "highest_negative_ratio_pct": {
+      "cheating": 73.1,
+      "bug": 47.7,
+      "server": 44.8
+    },
+    "b9_top_negative_terms": [
+      "boring",
+      "unplayable",
+      "abandoned",
+      "abandonware",
+      "worst",
+      "massacred",
+      "dogshit",
+      "waste",
+      "refund",
+      "ruined"
+    ]
+  },
+  "q3": {
+    "games_with_50_reviews": 882,
+    "positive_pct_by_bucket": {
+      "<2h": 64.46,
+      "2-10h": 82.49,
+      "10-50h": 85.82,
+      "50-200h": 85.56,
+      ">200h": 78.73
+    },
+    "reviews_by_bucket": {
+      "<2h": 169139,
+      "2-10h": 358764,
+      "10-50h": 455827,
+      "50-200h": 270801,
+      ">200h": 163918
+    },
+    "spearman_playtime_vs_positive": 0.113,
+    "median_early_negative_ratio": 4.555,
+    "games_early_negative_over_20pct": 96,
+    "early_negative_ratio_unit": "% review là review chê khi chơi < 2h"
+  },
+  "q4": {
+    "review_window": "2026-11-12 → 2026-11-26",
+    "review_hours_checked": 49671,
+    "review_alert_hours": 453,
+    "review_alert_games": 27,
+    "ccu_snapshots_checked": 73179,
+    "ccu_zero_snapshots_excluded": 106,
+    "ccu_games_checked": 278,
+    "ccu_alert_snapshots": 1301,
+    "ccu_alert_games": 138,
+    "ccu_up_alerts": 718,
+    "ccu_down_alerts": 583,
+    "suspicious_review_pct": 32.37,
+    "suspicious_reasons": {
+      "single_review_account": 248178,
+      "duplicate_text": 230988,
+      "low_playtime": 28064,
+      "free_copy": 26591
+    }
+  },
+  "q5": {
+    "ranking_date": "2026-11-25",
+    "top5": [
+      "MECCHA CHAMELEON",
+      "Valheim",
+      "Subnautica 2",
+      "shapez 2 - Factory",
+      "The Escapists 2"
+    ],
+    "top15_review_source": {
+      "steam_histogram": 13,
+      "crawled": 2
+    },
+    "sale_events": 138,
+    "sale_games": 138,
+    "median_discount_pct": 70.0,
+    "median_review_uplift": 1.28,
+    "share_events_more_reviews_after": 58.0,
+    "median_positive_delta_pts": 0.63,
+    "events_with_positive_delta": 116,
+    "spearman_discount_vs_uplift": -0.034
+  },
+  "clusters": {
+    "k": 6,
+    "games_per_cluster": {
+      "3": 354,
+      "4": 304,
+      "0": 120,
+      "1": 93,
+      "2": 92,
+      "5": 36
+    }
+  }
+}

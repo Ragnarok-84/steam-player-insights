@@ -26,6 +26,7 @@ data:
   SPARK_SHUFFLE_PARTITIONS: "24"
   # Ngưỡng cảnh báo speed layer (sửa ở đây rồi restart Deployment S2/S3)
   S2_SIGMA: "3"
+  S2_MIN_NEGATIVE: "10"
   S2_POSITIVE_DROP_POINTS: "20"
   S3_CHANGE_THRESHOLD: "0.5"
 ---

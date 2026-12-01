@@ -1,0 +1,7 @@
+job,data_loss,recovery_s,mô tả
+ft1,0.0,31.0,"Kafka broker kafka-0 deleted; pod ready 20s, ISR restored 31s; 292/292 acked records read"
+ft2,0.0,51.0,"HDFS datanode-0 deleted; pod ready 43s, 2 replicas restored 51s; 3 webhdfs read errors during failover, 293/293 acked records intact"
+ft3a,0.0,4.985,Spark executor deleted during B2; replacement ready in 4.985s; 0 missing/duplicate review IDs
+ft3b,0.0,66.26,S1 streaming driver pod deleted and waited until gone before sending 15 events; new driver resumed from HDFS checkpoint at batch_id 3 and updated ES count from 10 to 25 in 66.26s
+ft4,0.0,63.0,"Isolated ES data node ft4-es-0 deleted; 1200/1200 docs readable during outage, cluster green at 63s"
+ft5,0.0,323.583,"Hyper-V VM steam-worker-1 shutdown and restarted; k3s node Ready after IP update in 323.583s (131.371s from VM restart); 137/137 Kafka acked, 34 HDFS read errors during outage, 2 replicas restored"

@@ -108,9 +108,9 @@ def apply_overview(panels, ctx_query, time_range):
         }
 
     trend = panels["d1_reviews_time"]
-    trend["title"] = "01  /  Nhịp độ review theo ngày"
+    trend["title"] = "01  /  Số review đã thu thập, theo ngày tạo"
     trend.pop("mark")
-    trend["encoding"]["x"].update({"title": None, "axis": {"format": "%d/%m", "tickCount": 8, "grid": False}})
+    trend["encoding"]["x"].update({"title": None, "axis": {"format": "%d/%m/%Y", "tickCount": 8, "grid": False}})
     trend["encoding"]["y"].update({"title": "Số review", "axis": {"format": "~s"}})
     trend["encoding"]["tooltip"] = [
         {"field": "key", "type": "temporal", "title": "Ngày", "format": "%d/%m/%Y"},
@@ -123,7 +123,7 @@ def apply_overview(panels, ctx_query, time_range):
                   "point": {"filled": True, "fill": "white", "stroke": BLUE, "strokeWidth": 2, "size": 35}}},
     ]
     for pid, field, color, title in [
-        ("d1_genre_positive", "positive_pct", TEAL, "02  /  Mức hài lòng theo thể loại"),
+        ("d1_genre_positive", "positive_pct", TEAL, "02  /  Mức hài lòng theo thể loại (dữ liệu tháng)"),
         ("d1_top_ccu", "peak.value", BLUE, "03  /  Top 10 game · CCU đỉnh"),
     ]:
         spec = panels[pid]

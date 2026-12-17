@@ -1,0 +1,1338 @@
+% =====================================================================
+%  Báo cáo bài tập lớn - Steam Player Insights
+%  Biên dịch bằng XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX)
+%    xelatex main.tex && xelatex main.tex
+%  Các chỗ cần điền (tên đầy đủ, MSSV, giảng viên) được đánh dấu \fillme{...}
+%  Logo: đặt file figures/logo_soict.png nếu có (không bắt buộc).
+%  Bản trước: main_v2_backup.tex
+% =====================================================================
+\documentclass[12pt,a4paper]{report}
+
+\usepackage{fontspec}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.8cm,bottom=2.5cm,headheight=30pt]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{indentfirst}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------------
+% Ngôn ngữ
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\appendixname}{Phụ lục}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh sách hình vẽ}
+\renewcommand{\listtablename}{Danh sách bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\renewcommand{\lstlistingname}{Listing}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fillme}[1]{\textcolor{red}{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0.45em}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------------------------------------------------------------------
+% Header / footer
+\newcommand{\soictlogo}[1]{\IfFileExists{figures/logo_soict.png}{\includegraphics[height=#1]{figures/logo_soict.png}}{\textbf{\textcolor{red!70!black}{SOICT}}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\soictlogo{0.8cm}}
+\fancyhead[R]{\small Đại học Bách Khoa Hà Nội\\Trường Công nghệ Thông tin và Truyền thông}
+\fancyfoot[L]{\small Báo cáo bài tập lớn}
+\fancyfoot[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\soictlogo{0.8cm}}
+  \fancyhead[R]{\small Đại học Bách Khoa Hà Nội\\Trường Công nghệ Thông tin và Truyền thông}
+  \fancyfoot[L]{\small Báo cáo bài tập lớn}
+  \fancyfoot[R]{\small \thepage}}
+
+% ---------------------------------------------------------------------
+% Listing
+\definecolor{codebg}{gray}{0.95}
+\definecolor{codecomment}{rgb}{0.35,0.5,0.35}
+\definecolor{codestring}{rgb}{0.7,0.1,0.1}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{gray!60},
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt,
+  breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, tabsize=4,
+  keywordstyle=\color{blue!70!black}, commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  captionpos=b, aboveskip=8pt, belowskip=8pt
+}
+
+\begin{document}
+
+% =====================================================================
+% BÌA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+{\large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI\par}
+{Trường Công nghệ Thông tin và Truyền thông\par}
+\vspace{2pt}\rule{0.6\textwidth}{0.4pt}
+\vspace{1.2cm}
+
+\IfFileExists{figures/logo_soict.png}{\includegraphics[height=4cm]{figures/logo_soict.png}}{\vspace{3cm}}
+\vspace{1.5cm}
+
+{\LARGE\bfseries BÁO CÁO BÀI TẬP LỚN\par}
+\vspace{0.3cm}
+{\large Môn: Lưu trữ và xử lý dữ liệu lớn\par}
+\vspace{1cm}
+{\Large\bfseries HỆ THỐNG PHÂN TÍCH TRẢI NGHIỆM NGƯỜI CHƠI\\[4pt]
+GAME TRÊN STEAM THEO KIẾN TRÚC LAMBDA\par}
+\vspace{0.2cm}
+{\large (Steam Player Insights)\par}
+\vspace{1.4cm}
+
+\begin{tabular}{lll}
+\toprule
+\textbf{Thành viên} & \textbf{MSSV} & \textbf{Vai trò}\\\midrule
+Nguyễn Quang Kiên & \fillme{MSSV} & Trưởng nhóm\\
+\fillme{(Họ)} Hải Long & \fillme{MSSV} & Thu thập dữ liệu\\
+\fillme{(Họ)} Mạnh Hùng & \fillme{MSSV} & Batch layer, phân tích\\
+\fillme{(Họ)} Mai Kiên & \fillme{MSSV} & Streaming, ES, dashboard\\
+\fillme{(Họ)} Nhật Trung & \fillme{MSSV} & Hạ tầng, kiểm thử\\
+\bottomrule
+\end{tabular}
+
+\vspace{1.4cm}
+{\bfseries GVHD: \fillme{(học hàm, họ tên giảng viên)}\par}
+\vfill
+{Hà Nội, tháng 12 năm 2026\par}
+\end{titlepage}
+
+% =====================================================================
+% TÓM TẮT
+% =====================================================================
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+
+Đề tài xây dựng một hệ thống dữ liệu lớn hoàn chỉnh để phân tích trải nghiệm người chơi game trên Steam, từ thu thập, lưu trữ, xử lý, truy vấn đến trực quan hóa. Hai tín hiệu chính là \textit{review} của người chơi và \textit{số người chơi đồng thời} (CCU). Khai thác chúng đặt ra hai yêu cầu trái ngược: cần tổng hợp chính xác trên toàn bộ lịch sử, đồng thời phải phát hiện được các biến cố như \textit{review bombing} hay CCU tụt mạnh ngay khi chúng xảy ra. Vì vậy nhóm chọn \textbf{Kiến trúc Lambda}: lớp batch (PySpark trên HDFS) tính lại toàn bộ dữ liệu để có kết quả chính xác, lớp speed (Spark Structured Streaming) xử lý phần dữ liệu mới theo cửa sổ thời gian, và lớp serving (Elasticsearch) hợp nhất hai phần theo một mốc thời gian để không cửa sổ nào bị tính hai lần.
+
+Dữ liệu được thu trực tiếp từ bảy endpoint chính thức của Steam cho 1.000 game được chọn theo phương pháp phân tầng, gồm 1.484.774 bản ghi review thô (1.418.449 review sau làm sạch), 171.673 snapshot CCU và 29.265 bản ghi metadata. Toàn bộ hệ thống được triển khai trên một cụm Kubernetes (k3s) bốn máy ảo, với Kafka ba broker, HDFS hai DataNode và executor Spark là các pod phân bố trên nhiều node.
+
+Kết quả đánh giá cho thấy lớp batch đạt speedup 2,81$\times$ với 4 executor ở quy mô 1.000 game, và thời gian tăng chậm hơn khối lượng dữ liệu (dữ liệu tăng 4,8 lần, thời gian tăng 2,4 lần). Lớp speed theo kịp tải 5.000 bản ghi/giây từ 2 executor với độ trễ p95 dưới 15 giây. Cả sáu kịch bản chịu lỗi, từ mất một broker Kafka đến tắt nguồn một máy worker, đều không làm mất bản ghi nào đã được xác nhận. Về phân tích, hệ thống chỉ ra rằng gian lận (73\%), lỗi (48\%) và server (45\%) là những khía cạnh mà khi được nhắc tới thì gần như chỉ để phàn nàn; review viết khi mới chơi dưới 2 giờ chỉ có 64,5\% tích cực; và giảm giá làm số review tăng 1,28 lần nhưng mức giảm sâu hay nông không liên quan tới mức tăng.
+
+\vspace{0.5em}
+\noindent\textbf{Từ khóa:} dữ liệu lớn, Kiến trúc Lambda, Apache Kafka, HDFS, Apache Spark, Spark Structured Streaming, Elasticsearch, Kubernetes, Steam, phân tích review.
+
+% =====================================================================
+% LỜI CẢM ƠN
+% =====================================================================
+\chapter*{Lời cảm ơn}
+\addcontentsline{toc}{chapter}{Lời cảm ơn}
+
+Chúng em xin chân thành cảm ơn \fillme{(giảng viên)} đã hướng dẫn và góp ý trong suốt quá trình thực hiện đồ án. Dù đã cố gắng, báo cáo chắc chắn còn thiếu sót; chúng em mong nhận được góp ý để hoàn thiện đề tài.
+
+\tableofcontents
+
+% =====================================================================
+\chapter{Giới thiệu đề tài}
+\label{chap:intro}
+% =====================================================================
+
+\section{Đặt vấn đề}
+\label{sec:problem}
+
+Steam là nền tảng phân phối game PC lớn nhất thế giới. Mỗi ngày người chơi để lại rất nhiều \textbf{review}: một lựa chọn thích hoặc không thích, kèm lời nhận xét và số giờ đã chơi tại thời điểm viết. Song song, Steam công bố \textbf{CCU} (concurrent users), tức số người đang chơi một game tại một thời điểm. Hai nguồn này phản ánh khá trực tiếp trải nghiệm người chơi: với nhà phát triển, đó là phản hồi sớm nhất sau mỗi bản cập nhật; với nhà phát hành, đó là thước đo sức khỏe của sản phẩm; với người chơi, đó là căn cứ để quyết định có nên mua một game hay không.
+
+Tuy nhiên, khai thác hai nguồn dữ liệu này gặp ba khó khăn thực tế:
+\begin{itemize}
+  \item \textbf{Dữ liệu rời rạc theo từng game.} Steam chỉ cho xem review theo từng trang của từng game. Không có cái nhìn tổng hợp theo thể loại, khoảng giá hay theo thời gian, nên không thể trả lời các câu hỏi kiểu ``người chơi game online thường phàn nàn điều gì''.
+  \item \textbf{CCU không có lịch sử.} API chỉ trả về con số tại thời điểm gọi. Muốn có chuỗi thời gian để so sánh, hệ thống phải tự thu định kỳ và tự lưu lại.
+  \item \textbf{Biến cố cần được phát hiện sớm.} \textit{Review bombing} (nhiều người cùng chê trong thời gian ngắn) hay số người chơi tụt mạnh chỉ có giá trị nếu được phát hiện trong vài phút, không phải vào ngày hôm sau.
+\end{itemize}
+
+Ba khó khăn trên dẫn tới hai yêu cầu trái ngược nhau. Một mặt, hệ thống cần tổng hợp chính xác trên \textit{toàn bộ lịch sử}: khối lượng lớn, nhưng chấp nhận chờ. Mặt khác, nó cần phản ứng nhanh với \textit{dữ liệu vừa đến}: khối lượng nhỏ, nhưng cần ngay. Từ đó, bài toán của đề tài là \textit{xây dựng hệ thống thu thập, lưu trữ, xử lý và phân tích trải nghiệm người chơi game trên Steam theo Kiến trúc Lambda}, đáp ứng đồng thời cả hai yêu cầu, và triển khai được trên một môi trường phân tán thật.
+
+\section{Mục tiêu và phạm vi}
+
+Đồ án thuộc \textbf{Hướng 1} của môn Lưu trữ và xử lý dữ liệu lớn: xây dựng và cài đặt một kiến trúc dữ liệu lớn đầy đủ. Mục tiêu cụ thể gồm:
+\begin{enumerate}
+  \item Thu thập dữ liệu có kiểm soát nguồn gốc, trực tiếp từ API chính thức của Steam.
+  \item Xây dựng pipeline Lambda đầy đủ: hàng đợi sự kiện, lưu trữ phân tầng, xử lý batch và streaming, lớp phục vụ, truy vấn và dashboard.
+  \item Triển khai trên cụm Kubernetes nhiều máy, đánh giá khả năng mở rộng và khả năng chịu lỗi bằng số đo.
+  \item Khai thác dữ liệu để trả lời năm câu hỏi nghiệp vụ trong Bảng~\ref{tab:questions}.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\caption{Năm câu hỏi nghiệp vụ và thành phần trả lời}
+\label{tab:questions}
+\begin{tabularx}{\textwidth}{c L p{4.6cm}}
+\toprule
+\# & Câu hỏi & Thành phần trả lời\\\midrule
+1 & Mức độ hài lòng với một game thay đổi thế nào theo thời gian? & B3, B5; dashboard D1, D2\\
+2 & Người chơi phàn nàn về khía cạnh nào (lỗi, giá, server, gian lận\ldots)? & B5 (từ điển khía cạnh, TF-IDF)\\
+3 & Giờ chơi liên quan thế nào tới đánh giá? Game có ``đáng tiền'' không? & B4\\
+4 & Có bất thường không (review bombing, CCU tăng/giảm đột ngột)? & S2, S3, B7; D3, D4\\
+5 & Game nào đang tăng trưởng? Giảm giá có tác động gì? & B6; D4\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Người dùng mục tiêu là nhà phát triển và phát hành game (theo dõi phản hồi, phát hiện sự cố), người làm phân tích thị trường (xu hướng, tác động của giảm giá) và người chơi (game nào ``đáng tiền''). Về phạm vi, hệ thống theo dõi 1.000 game, dữ liệu được thu trong giai đoạn 12/11--26/11/2026, và nghiệm thu trên cụm k3s bốn máy ảo. Theo yêu cầu môn học, phân tích không tập trung vào mô hình học máy: nhóm dùng thống kê, từ điển và luật ngưỡng, còn K-Means và Logistic Regression chỉ đóng vai trò mô tả và đối chiếu. Các giới hạn về dữ liệu, hạ tầng và phương pháp được tổng hợp ở Mục~\ref{sec:limits}.
+
+\section{Định hướng giải pháp}
+
+Hướng giải quyết của đề tài dựa trên hai nhận xét về bản chất của bài toán:
+\begin{itemize}
+  \item \textbf{Hai nhu cầu có nhịp khác nhau nhưng chung một nguồn.} Tổng hợp lịch sử và phát hiện biến cố đều dùng cùng dòng review và CCU, chỉ khác ở độ trễ chấp nhận được. Vì vậy có thể tách thành hai nhánh xử lý đọc từ cùng một hàng đợi: nhánh batch tính lại toàn bộ từ dữ liệu gốc bất biến, nhánh speed chỉ lo phần dữ liệu mới mà batch chưa kịp tính.
+  \item \textbf{Phần lớn phép tính độc lập theo từng review hoặc từng game.} Chấm điểm cảm xúc, đếm khía cạnh hay gom theo cửa sổ thời gian đều chia nhỏ được tự nhiên. Đây là dạng công việc phù hợp với xử lý song song trên Spark, nên có thể mở rộng ngang bằng cách thêm executor.
+\end{itemize}
+Từ hai nhận xét này, hệ thống được tổ chức như sau: crawler đẩy dữ liệu vào Kafka; lớp batch ghi dữ liệu gốc lên HDFS, làm sạch và tính các bảng phân tích; lớp speed gom dữ liệu mới theo cửa sổ và phát cảnh báo; lớp serving hợp nhất hai kết quả trên Elasticsearch để phục vụ bốn dashboard Kibana.
+
+\section{Đối chiếu yêu cầu môn học}
+
+Bảng~\ref{tab:reqmap} đối chiếu từng yêu cầu của đề bài với phần đáp ứng trong hệ thống, giúp người đọc tìm nhanh nội dung tương ứng trong báo cáo.
+
+\begin{table}[H]
+\centering\small
+\caption{Đối chiếu yêu cầu môn học}
+\label{tab:reqmap}
+\begin{tabularx}{\textwidth}{p{4.2cm} L p{1.9cm}}
+\toprule
+Yêu cầu & Đáp ứng & Mục\\\midrule
+Thu thập dữ liệu & Crawler Python cho 7 endpoint Steam, đẩy vào Kafka 3 broker & \ref{chap:data}, \ref{sec:ingest}\\
+Lưu trữ & HDFS ba tầng raw/clean/curated (Parquet), Elasticsearch 15 index & \ref{sec:volume}, \ref{sec:storage}\\
+Xử lý (batch + streaming) & 9 job batch PySpark, 3 job Spark Structured Streaming, hợp nhất view & \ref{sec:batch}--\ref{sec:serving}\\
+Truy vấn & Spark SQL trên Parquet, Elasticsearch (full-text, aggregation) & \ref{sec:serving}\\
+Dashboard tổng quan & Kibana D1--D4 & \ref{sec:dash}\\
+Phân tích tìm tri thức ẩn, giải quyết vấn đề thực tế & Trả lời 5 câu hỏi nghiệp vụ, đề xuất ứng dụng & \ref{sec:findings}, \ref{sec:practical}\\
+Môi trường k8s hoặc cloud (không Docker) & Toàn bộ hệ thống nghiệm thu chạy trên k3s; Docker Compose chỉ dùng khi phát triển trên một máy & \ref{chap:deploy}\\
+Mô phỏng môi trường phân tán & Cụm 4 VM, Kafka/HDFS/Spark executor đặt trên nhiều node & \ref{sec:cluster}\\
+Kiểm thử khả năng mở rộng & SC1--SC4: 3 quy mô $\times$ 3 mức executor $\times$ 3 lần & \ref{sec:sc-batch}--\ref{sec:sc4}\\
+Kiểm thử chịu lỗi & FT1--FT6, đo thời gian phục hồi và số bản ghi mất & \ref{sec:ft}\\
+Không tập trung vào mô hình học máy & Thống kê, từ điển, luật ngưỡng; mô hình phân loại chỉ là phần phụ & \ref{sec:methods}, Phụ lục~\ref{app:b9}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Bố cục báo cáo}
+
+Phần còn lại của báo cáo gồm các chương sau. Chương~\ref{chap:data} mô tả nguồn dữ liệu, cách chọn game, cách thu thập và các thách thức về chất lượng dữ liệu. Chương~\ref{chap:arch} trình bày kiến trúc Lambda và vai trò của từng thành phần. Chương~\ref{chap:deploy} mô tả việc triển khai trên cụm Kubernetes. Chương~\ref{chap:analysis} trình bày phương pháp phân tích, dashboard và câu trả lời cho năm câu hỏi nghiệp vụ. Chương~\ref{chap:eval} đánh giá khả năng mở rộng và khả năng chịu lỗi. Chương~\ref{chap:lessons} tổng kết các bài học kinh nghiệm, và Chương~\ref{chap:conclusion} kết luận cùng hướng phát triển.
+
+% =====================================================================
+\chapter{Dữ liệu}
+\label{chap:data}
+% =====================================================================
+
+Chất lượng của mọi phân tích phía sau phụ thuộc trước hết vào dữ liệu đầu vào. Chương này trình bày bốn nội dung: Mục~\ref{sec:sources} giải thích vì sao nhóm chỉ dùng API chính thức của Steam; Mục~\ref{sec:targets} trình bày cách chọn 1.000 game để theo dõi; Mục~\ref{sec:crawl} mô tả cơ chế thu thập và chi phí của nó; Mục~\ref{sec:challenges} và Mục~\ref{sec:volume} phân tích đặc trưng, thách thức và quy mô của dữ liệu thu được.
+
+\section{Nguồn dữ liệu}
+\label{sec:sources}
+
+Nhóm \textbf{chỉ thu thập trực tiếp từ API chính thức của Steam}~\cite{steamapi}, không dùng dataset Kaggle, Hugging Face hay SteamSpy, kể cả để chọn danh sách game. Lựa chọn này xuất phát từ kinh nghiệm của phiên bản đầu: khi trộn nhiều nguồn để có bộ dữ liệu ``đủ lớn'', các chỉ số theo thời gian bị lệch mà không giải thích được (Mục~\ref{sec:l-source}). Cái giá phải trả là hệ thống phải tự thu mọi thứ và chịu giới hạn tốc độ của Steam; đổi lại, mỗi bản ghi đều rõ nguồn gốc và thời điểm thu.
+
+\begin{table}[H]
+\centering\small
+\caption{Các endpoint Steam được sử dụng}
+\label{tab:sources}
+\begin{tabularx}{\textwidth}{p{4.6cm} L p{2.3cm}}
+\toprule
+Endpoint & Dữ liệu lấy được & Số request\\\midrule
+\code{IStoreService/GetAppList} & Danh sách toàn bộ app trên Steam (catalog) & $\sim$5 / lần\\
+\code{ISteamChartsService/GetMostPlayedGames} & Top $\sim$100 game theo số người chơi, hạng tuần trước & 1\\
+\code{IStoreBrowseService/GetItems} & Tổng số review, \% tích cực, ngày phát hành, tag kèm trọng số & 1 / 200 game\\
+\code{store.steampowered.com/api/appdetails} & Giá, giảm giá, thể loại, nhà phát triển/phát hành, nền tảng, Metacritic, số ngôn ngữ & 1 / game\\
+\code{appreviewhistogram/\{appid\}} & Số review tích cực/tiêu cực theo ngày (30 ngày gần nhất) và theo tháng & 1 / game\\
+\code{ISteamUserStats/GetNumberOfCurrentPlayers} & CCU tại thời điểm gọi & 1 / game\\
+\code{IUserReviewsService/GetAppReviews} & Nội dung review, thích/không thích, thời gian tạo/sửa, giờ chơi, ngôn ngữ, vote hữu ích & $\leq$ 10 trang / game / lượt\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Bảy endpoint trong Bảng~\ref{tab:sources} đóng ba vai trò. Nhóm thứ nhất (\code{GetAppList}, \code{GetMostPlayedGames}, \code{GetItems}) dùng để lập danh mục và chọn game. Nhóm thứ hai (\code{appdetails}, \code{appreviewhistogram}) mô tả từng game. Nhóm thứ ba (\code{GetNumberOfCurrentPlayers}, \code{GetAppReviews}) là các tín hiệu từ người chơi. Endpoint histogram đặc biệt quan trọng: Steam đếm sẵn số review tích cực và tiêu cực theo ngày trên \textit{toàn bộ} review của game. Với game lớn, 10 trang review mỗi lượt chỉ phủ được vài ngày gần nhất, nên histogram là nguồn duy nhất đáng tin để đo xu hướng theo ngày.
+
+\section{Chọn game theo dõi}
+\label{sec:targets}
+
+Cách đơn giản nhất là lấy ngẫu nhiên game trên toàn catalog, nhưng thử nghiệm với 30 game cho kết quả rất kém: 13/30 game không có review nào, 11/30 game chưa phát hành, và 5 game chiếm tới 89,7\% số review. Khảo sát rộng hơn trên 400 game cho thấy khoảng 70\% catalog có dưới 20 review và 29\% chưa phát hành. Nói cách khác, hoạt động trên Steam phân phối rất lệch: lấy mẫu ngẫu nhiên sẽ tiêu phần lớn request vào những game không có dữ liệu, trong khi vài game lớn lại áp đảo mọi thống kê.
+
+Vì vậy, script \code{build_targets.py} chọn hai nhóm game bổ trợ cho nhau:
+\begin{itemize}
+  \item \textbf{Nhóm \code{top_ccu}}: các game đứng đầu bảng most-played của Steam. Nhóm này luôn có hoạt động, phục vụ phần realtime và CCU.
+  \item \textbf{Nhóm \code{stratified}}: bỏ game chưa phát hành và game dưới 20 review, xáo catalog bằng seed cố định rồi chia đều cho bốn tầng số review (20--99, 100--999, 1k--9,9k, $\geq$ 10k). Nhờ đó cả game nhỏ lẫn game lớn đều có mặt với tỷ trọng cân bằng.
+\end{itemize}
+
+Danh sách game \textbf{chỉ được mở rộng, không xáo lại}: 100 game đầu nằm trọn trong 500 game, 500 game nằm trọn trong 1.000 game. Tính chất lồng nhau này giúp ba tập con dùng cho đánh giá khả năng mở rộng (Chương~\ref{chap:eval}) so sánh được với nhau, và việc mở rộng từ 100 lên 1.000 game không phải thu lại dữ liệu cũ. Bộ cuối cùng có 1.000 game, gồm 60 game \code{top_ccu} và 940 game \code{stratified}.
+
+\section{Thu thập tăng dần và chi phí}
+\label{sec:crawl}
+
+Mỗi lượt crawl review thực hiện ba bước: lấy các review mới hơn review mới nhất của lượt trước (dừng khi gặp review đã có), lấy nốt phần còn thiếu nếu lượt trước bị ngắt giữa chừng, rồi dùng hạn mức trang còn lại để lấy tiếp các review cũ hơn. Logic này nằm trong \code{crawlers/common/review_state.py} và được kiểm thử với 13.000 kịch bản ngẫu nhiên. Crawler có bộ giới hạn tốc độ khoảng 1 request mỗi 1,5 giây, tự giãn nhịp khi nhận HTTP 429, và chia việc cho nhiều worker theo \texttt{appid \% CRAWLER\_TOTAL\_WORKERS}.
+
+\begin{table}[H]
+\centering\small
+\caption{Chi phí crawl lượt đầu theo quy mô}
+\label{tab:crawl}
+\begin{tabular}{lrrr}
+\toprule
+& 100 game & 500 game & 1.000 game\\\midrule
+Số request & 674 & 4.942 & 9.253\\
+Thời gian & 17,3 phút & 2,09 giờ & 3,90 giờ\\
+Request/giây & 0,648 & 0,657 & 0,659\\
+HTTP 429 & -- & 0 & 0\\
+Lỗi request & 2 & 5 (0,10\%) & 6 (0,06\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:crawl} cho thấy tốc độ gần như không đổi ở mọi quy mô (0,648--0,659 request/giây), nên thời gian thu tăng tuyến tính theo số request. Điều đó có nghĩa là \textbf{nút thắt của khâu thu thập nằm ở giới hạn của Steam}, không nằm ở hệ thống. Việc không gặp HTTP 429 nào ở 500 và 1.000 game cho thấy nhịp đã chọn nằm an toàn dưới ngưỡng của Steam, và tỷ lệ lỗi request không vượt quá 0,10\%.
+
+\section{Đặc trưng và thách thức của dữ liệu}
+\label{sec:challenges}
+
+Sau khi chuẩn hóa, dữ liệu từ bảy endpoint được quy về bốn thực thể:
+\begin{description}[leftmargin=0pt,itemsep=3pt]
+  \item[Review.] Gồm \code{recommendationid}, \code{appid}, \code{voted_up}, văn bản \code{review}, \code{language}, \code{timestamp_created}, \code{timestamp_updated}, \code{playtime_at_review}, số review của tác giả, cờ \code{received_for_free} và \code{votes_up}. Đây là văn bản tự do, đa ngôn ngữ và có thể bị sửa sau khi đăng.
+  \item[CCU snapshot.] Gồm \code{appid}, \code{player_count} và thời điểm thu, khoảng 10 phút một lần, tạo thành chuỗi thời gian do hệ thống tự thu.
+  \item[Metadata game.] Tên, giá gốc và giá giảm, thể loại, nhà phát triển, nền tảng, tag có trọng số, tổng review và \% tích cực trọn đời. Dữ liệu thay đổi chậm nhưng cần lưu lịch sử giá để phân tích tác động của giảm giá.
+  \item[Histogram.] Số review tích cực và tiêu cực theo ngày của từng game, do Steam đếm trên toàn bộ review.
+\end{description}
+
+Dữ liệu thật đặt ra nhiều thách thức về độ tin cậy, mỗi thách thức được xử lý ở một khâu cụ thể:
+\begin{itemize}
+  \item \textbf{Trùng lặp và bản sửa.} Một review có thể bị sửa (cùng \code{recommendationid}, khác \code{timestamp_updated}) hoặc được thu lại ở lượt sau. Job B2 chỉ giữ bản sửa mới nhất theo khóa.
+  \item \textbf{Thiếu dữ liệu và lượt thu lỗi.} Một số bản ghi thiếu \code{appid} hoặc thời gian; một số lượt thu CCU lỗi trả về 0. B2 loại bản ghi thiếu khóa, còn phân tích CCU loại các snapshot bằng 0.
+  \item \textbf{Không đồng nhất.} Bảy endpoint có cấu trúc JSON khác nhau, và \code{appdetails} với \code{store} cùng mô tả một game. Tất cả được quy về bốn thực thể trên, trong đó appdetails và store được gộp làm một.
+  \item \textbf{Đa ngôn ngữ.} Chỉ 523.400 trên 1.418.449 review sau làm sạch là tiếng Anh. Phân tích văn bản vì vậy chỉ áp dụng cho tiếng Anh; các ngôn ngữ khác dùng nhãn thích/không thích.
+  \item \textbf{Review đáng ngờ.} Spam, tài khoản chỉ có một review, nội dung trùng lặp hay game nhận miễn phí. Thay vì xóa, hệ thống gắn cờ \code{is_suspicious} kèm lý do để người phân tích tự quyết định có lọc hay không.
+  \item \textbf{Thiếu lịch sử.} Không có API lịch sử CCU, và 10 trang review chỉ phủ vài ngày ở game lớn. Hệ thống tự thu CCU định kỳ và đếm review theo ngày bằng histogram.
+  \item \textbf{Phân phối lệch.} Khoảng 70\% catalog có dưới 20 review; được giải quyết bằng lấy mẫu phân tầng (Mục~\ref{sec:targets}).
+\end{itemize}
+
+\section{Quy mô và yêu cầu lưu trữ}
+\label{sec:volume}
+
+\textbf{Bộ dữ liệu phân tích} được đóng băng ngày 01/12/2026, thu trong giai đoạn 12/11--26/11, gồm 1.000 game, \textbf{1.484.774 bản ghi review thô}, 171.673 snapshot CCU và 29.265 bản ghi metadata, tổng cộng khoảng 300 MB nén gzip. Sau làm sạch còn 1.418.449 review. Từ cùng snapshot đó, nhóm cắt ra \textbf{bộ benchmark} ba quy mô với 192.239, 619.514 và 932.293 review thô. Bảng~\ref{tab:storage} cho dung lượng ở từng tầng lưu trữ.
+
+\begin{table}[H]
+\centering\small
+\caption{Dung lượng theo tầng lưu trữ trên bộ benchmark (MiB, trước replication)}
+\label{tab:storage}
+\begin{tabular}{lrrr}
+\toprule
+Tầng & 100 game & 500 game & 1.000 game\\\midrule
+Raw (JSONL gzip, đã gộp file) & 35,3 & 125,9 & 193,0\\
+Clean (Parquet snappy) & 79,4 & 285,9 & 439,7\\
+Curated (Parquet, bảng kết quả) & 3,0 & 10,7 & 17,2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tầng clean lớn hơn raw khoảng 2,3 lần vì giữ cùng lúc văn bản gốc, văn bản đã làm sạch và mã băm \code{text_hash} phục vụ phát hiện trùng lặp. Ngược lại, tầng curated chỉ chiếm vài phần trăm: kết quả phục vụ dashboard rất gọn so với dữ liệu chi tiết, nên lớp serving không phải đọc lại dữ liệu gốc. Về dung lượng vật lý, HDFS với replication 2 tốn gấp đôi số trong bảng, còn Kafka giữ ba bản sao của mỗi bản ghi.
+
+Dữ liệu có đủ các đặc trưng 5V của dữ liệu lớn. \textit{Volume}: hàng triệu review, nên kiến trúc không giả định dữ liệu vừa bộ nhớ một máy. \textit{Velocity}: review và CCU phát sinh liên tục; lớp speed theo kịp 5.000 bản ghi/giây. \textit{Variety}: bảy endpoint, gồm văn bản đa ngôn ngữ, chuỗi thời gian và metadata. \textit{Veracity}: bản sửa, spam, lượt thu lỗi như đã phân tích ở trên. \textit{Value}: phát hiện khía cạnh bị chê, bất thường và xu hướng (Chương~\ref{chap:analysis}). Thiết kế gốc nhắm 1.000--2.000 game và 20--30 GB dữ liệu thô; quy mô thực tế được thu gọn để vừa phần cứng của nhóm (Mục~\ref{sec:reduced}).
+
+\section{Khám phá dữ liệu theo ba quy mô}
+\label{sec:eda}
+
+\noindent Để các kết quả ở những chương sau có thể so sánh giữa ba quy mô, nhóm thực hiện khám phá dữ liệu (EDA) riêng cho từng bộ 100, 500 và 1.000 game. Ba bộ được cắt theo đúng cách của bộ benchmark: lấy $N$ game đầu tiên trong danh sách mục tiêu, nên bộ nhỏ nằm trọn trong bộ lớn. Khác với bộ benchmark (đóng băng ngày 18/11), số liệu trong mục này tính trên bộ dữ liệu phân tích sau làm sạch (đóng băng ngày 01/12, Mục~\ref{sec:volume}), vì vậy số review lớn hơn số trong bảng benchmark. Bảng~\ref{tab:eda} tóm tắt các chỉ số chính.
+
+\begin{table}[H]
+\centering\small
+\caption{Tổng quan dữ liệu sau làm sạch theo ba quy mô}
+\label{tab:eda}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Chỉ số} & \textbf{100 game} & \textbf{500 game} & \textbf{1.000 game}\\
+\midrule
+Số review sau làm sạch & 466.803 & 1.026.218 & 1.418.449\\
+Trung vị số review mỗi game & 2.108 & 1.421 & 965\\
+Tỷ trọng review của 10\% game lớn nhất & 62,7\% & 52,8\% & 51,3\%\\
+Tỷ lệ review tiếng Anh & 31,1\% & 35,8\% & 36,9\%\\
+Tỷ lệ review tích cực & 77,35\% & 80,77\% & 81,56\%\\
+Tỷ lệ review bị gắn cờ đáng ngờ & 39,7\% & 34,0\% & 32,4\%\\
+Trung vị độ dài review (ký tự) & 31 & 41 & 44\\
+Trung vị giờ chơi khi viết review & 34,2 giờ & 22,9 giờ & 18,6 giờ\\
+Số snapshot CCU & 26.559 & 92.735 & 171.673\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Thành phần của ba bộ.} Hình~\ref{fig:eda-strata} cho thấy bộ 100 game nghiêng về game lớn: 40\% có từ 10.000 review trở lên, do bộ này chứa 20 game thuộc nhóm có CCU cao nhất. Khi mở rộng lên 500 và 1.000 game, phần thêm vào chủ yếu là game ở các tầng nhỏ hơn, nên tỷ trọng game lớn giảm còn 31\% và 29\%. Đây là nguyên nhân chính khiến nhiều chỉ số trong Bảng~\ref{tab:eda} thay đổi theo quy mô: review trở nên dài hơn, giờ chơi khi viết review ngắn hơn và tỷ lệ tích cực cao hơn.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/eda_strata.pdf}
+\caption{Cơ cấu game theo tầng tổng số review trọn đời trong từng bộ}
+\label{fig:eda-strata}
+\end{figure}
+
+\paragraph{Số review thu được mỗi game.} Hình~\ref{fig:eda-per-game} là phân bố tích lũy của số review thu được trên mỗi game. Các đường có những đoạn dựng đứng quanh 1.000, 2.000 và 3.000 review. Nguyên nhân là crawler chỉ lấy tối đa 10 trang (1.000 review) mỗi game mỗi lượt: với game lớn, số review thu được phụ thuộc vào số lượt crawl đã chạy chứ không phản ánh mức độ phổ biến thật. Game được thêm vào danh sách sớm đã qua nhiều lượt crawl hơn, nên trung vị giảm từ 2.108 review ở bộ 100 game xuống 965 review ở bộ 1.000 game. Vì vậy, các phân tích cần số liệu đếm theo ngày dùng histogram của Steam, không dùng số review crawl được.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/eda_reviews_per_game.pdf}
+\caption{Phân bố tích lũy số review thu được trên mỗi game (trục hoành thang log)}
+\label{fig:eda-per-game}
+\end{figure}
+
+\paragraph{Ngôn ngữ.} Ở cả ba quy mô, tiếng Anh, tiếng Trung giản thể và tiếng Nga chiếm khoảng 70--75\% số review (Hình~\ref{fig:eda-language}). Tiếng Anh chiếm chưa tới 37\% ngay cả ở bộ lớn nhất. Ở bộ 100 game, tiếng Trung và tiếng Nga chiếm tỷ trọng cao hơn, do các game lớn có nhiều người chơi từ hai thị trường này. Điều này củng cố lựa chọn chỉ phân tích văn bản trên review tiếng Anh và dùng nhãn thích/không thích cho các ngôn ngữ còn lại.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/eda_language.pdf}
+\caption{Tỷ lệ review theo ngôn ngữ trong từng bộ}
+\label{fig:eda-language}
+\end{figure}
+
+\paragraph{Nhịp người chơi trong ngày.} Hình~\ref{fig:eda-ccu} chuẩn hóa CCU của từng game theo CCU trung bình của chính game đó, chỉ xét các game có CCU trung bình từ 10 trở lên và dữ liệu từ 18/11. Cả ba bộ có chung một nhịp: CCU thấp nhất vào khoảng 14h và cao nhất vào khoảng 22h giờ Việt Nam, với biên độ khoảng $\pm$25\% so với mức trung bình. Đường của bộ 500 và 1.000 game gần như trùng nhau, trong khi bộ 100 game dao động nhiều hơn vì chỉ có 52 game đủ điều kiện. Nhịp ngày rõ rệt này là lý do baseline CCU được tính riêng cho từng khung giờ (B7/S3) thay vì dùng một ngưỡng chung cho cả ngày.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/eda_ccu_hour.pdf}
+\caption{CCU theo giờ trong ngày, chuẩn hóa theo CCU trung bình của từng game (trung vị giữa các game)}
+\label{fig:eda-ccu}
+
+\end{figure}
+
+\section{Kết luận chương}
+
+Chương này đã trình bày cách nhóm xây dựng một bộ dữ liệu rõ nguồn gốc từ API chính thức của Steam. Vì hoạt động trên Steam phân phối rất lệch, 1.000 game được chọn theo hai nhóm \code{top_ccu} và \code{stratified}, với danh sách lồng nhau để phục vụ đánh giá ở nhiều quy mô. Khâu thu thập bị giới hạn bởi tốc độ của Steam chứ không phải bởi hệ thống. Dữ liệu thu được có đủ các vấn đề thường gặp của dữ liệu thật (trùng lặp, thiếu, đa ngôn ngữ, spam, thiếu lịch sử), và mỗi vấn đề được gán cho một khâu xử lý cụ thể. Chương~\ref{chap:arch} sẽ trình bày kiến trúc đảm nhận các khâu đó.
+
+% =====================================================================
+\chapter{Kiến trúc hệ thống}
+\label{chap:arch}
+% =====================================================================
+
+Chương này trình bày kiến trúc của hệ thống. Mục~\ref{sec:lambda} giải thích lựa chọn Kiến trúc Lambda và đối chiếu với kiến trúc tham chiếu của môn học. Mục~\ref{sec:overview} giới thiệu bức tranh tổng thể. Các mục tiếp theo lần lượt đi qua từng lớp: thu thập và hàng đợi, lưu trữ, batch, speed và serving. Mục~\ref{sec:e2e} tổng hợp luồng dữ liệu đầu cuối.
+
+\section{Lựa chọn Kiến trúc Lambda}
+\label{sec:lambda}
+
+Kiến trúc Lambda~\cite{marz2015,lin2017} dựa trên ba nguyên tắc: dữ liệu gốc được lưu lại ở dạng bất biến; lớp batch định kỳ tính lại toàn bộ từ dữ liệu gốc để có kết quả chính xác; lớp speed bù phần dữ liệu mới mà batch chưa kịp tính; lớp serving gộp hai phần khi trả lời truy vấn. Có thể hình dung lớp batch như sổ kế toán chốt cuối ngày (chính xác nhưng phải chờ), còn lớp speed như bảng tin cập nhật liên tục. Khi sổ của ngày hôm qua đã chốt, phần bảng tin của ngày hôm qua được bỏ đi.
+
+Kiến trúc này khớp với hai yêu cầu trái ngược đã nêu ở Mục~\ref{sec:problem}. Phương án thay thế là Kiến trúc Kappa, chỉ dùng streaming và tính lại bằng cách phát lại log. Kappa đơn giản hơn, nhưng nhiều phép tính của đề tài như TF-IDF theo game, K-Means hay baseline 7 ngày cho phát hiện bất thường vốn tự nhiên hơn ở dạng tính trên toàn bộ dữ liệu. Hơn nữa, lớp batch tính lại từ raw cho phép sửa lỗi logic xử lý mà không phải thu lại dữ liệu.
+
+Đề bài đưa ra một kiến trúc tham chiếu gồm thu thập (Flume/Kafka), lớp batch (HDFS và Hadoop MapReduce), lớp speed (Spark), lớp serving (Elasticsearch), truy vấn (Spark SQL, Hive, Impala), phân tích, trực quan hóa và vòng phản hồi. Bảng~\ref{tab:refmap} cho thấy lựa chọn của nhóm cho từng thành phần và lý do.
+
+\begin{table}[H]
+\centering\small
+\caption{Thành phần tham chiếu và lựa chọn của nhóm}
+\label{tab:refmap}
+\begin{tabularx}{\textwidth}{p{3.2cm} p{3.8cm} L}
+\toprule
+Thành phần tham chiếu & Lựa chọn & Lý do\\\midrule
+Flume/Kafka & Apache Kafka 3 broker (KRaft) & Tách nguồn khỏi hai nhánh xử lý; cùng topic phục vụ cả batch và speed; replication chịu được mất broker\\
+HDFS (All data) & HDFS, tầng raw bất biến & Lưu dữ liệu gốc để tính lại bất kỳ lúc nào\\
+Hadoop MapReduce & PySpark batch B1--B9 trên HDFS & Cùng engine với lớp speed; nhanh hơn MapReduce với các phép biến đổi nhiều bước\\
+Spark (speed layer) & Spark Structured Streaming S1--S3 & Cửa sổ thời gian sự kiện, watermark, checkpoint trên HDFS\\
+Batch view / Real-time view & Index \code{batch_*} và \code{realtime_*} trong ES, \code{merge_views} & Ranh giới thời gian (cutoff) giữa hai view\\
+Elasticsearch & Elasticsearch 8 & Aggregation nhanh cho dashboard, tìm kiếm full-text review\\
+Spark SQL / Hive / Impala & Spark SQL trên Parquet (Hive Metastore tùy chọn) & Truy vấn ad-hoc không cần di chuyển dữ liệu\\
+Tableau/Matlab/Radoop & Kibana (Vega), Jupyter & Kibana đọc trực tiếp ES; dashboard sinh từ code\\
+Spark MLlib & K-Means, Logistic Regression (phụ) & Chỉ để mô tả và đối chiếu, không phải trọng tâm\\
+Decision feedback loop & \code{update_targets_from_trending.py} & Game đang lên được tự thêm vào danh sách thu thập\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Thay đổi đáng kể nhất so với tham chiếu là dùng Spark cho cả lớp batch thay vì MapReduce. Hai lớp dùng chung một engine nên chia sẻ được mã nguồn, chẳng hạn hàm phát hiện bất thường được dùng chung cho streaming và cho unit test.
+
+\section{Kiến trúc tổng quan}
+\label{sec:overview}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw, rounded corners=3pt, align=center, minimum height=0.9cm, inner sep=4pt, fill=white},
+  layer/.style={draw, dashed, rounded corners=6pt, inner sep=8pt},
+  arr/.style={-{Stealth[length=2.5mm]}, thick}
+]
+% Sources
+\node[box, fill=gray!10, text width=3.1cm] (rev) {Steam Reviews API\\\scriptsize IUserReviewsService};
+\node[box, fill=gray!10, text width=3.1cm, right=0.4cm of rev] (ccu) {Steam Web API\\\scriptsize CCU, AppList, MostPlayed};
+\node[box, fill=gray!10, text width=3.1cm, right=0.4cm of ccu] (meta) {Steam Store API\\\scriptsize appdetails, store, histogram};
+% Crawlers
+\node[box, fill=yellow!15, text width=6.2cm, below=0.8cm of ccu] (crawl) {Python crawlers (crawl tăng dần, rate limiter, chia worker)\\\scriptsize replay JSONL $\cdot$ inject sự kiện demo};
+% Kafka
+\node[box, fill=orange!15, text width=11cm, below=0.6cm of crawl] (kafka) {\textbf{Apache Kafka} (KRaft, 3 broker, RF=3, min ISR=2)\\\scriptsize steam.reviews.raw (6p) $\cdot$ steam.players.ccu (3p) $\cdot$ steam.games.meta (3p, compacted) $\cdot$ steam.alerts (1p)};
+% Batch
+\node[box, fill=blue!8, text width=6.2cm, below left=1.2cm and -3.2cm of kafka] (b1) {B1: Kafka $\rightarrow$ HDFS raw (JSONL gzip, \texttt{dt=})};
+\node[box, fill=blue!8, text width=6.2cm, below=0.35cm of b1] (b2) {B2: làm sạch, khử trùng $\rightarrow$ clean (Parquet)};
+\node[box, fill=blue!8, text width=6.2cm, below=0.35cm of b2] (b3) {B5 cảm xúc/khía cạnh $\cdot$ B3 thống kê $\cdot$ B4 giờ chơi\\B6 trending $\cdot$ B7 baseline $\cdot$ B8 K-Means $\cdot$ B9 LogReg};
+\node[box, fill=blue!8, text width=6.2cm, below=0.35cm of b3] (cur) {HDFS curated (Parquet) + ES \texttt{batch\_*}};
+% Speed
+\node[box, fill=green!10, text width=5.2cm, below right=1.2cm and -3.4cm of kafka] (s1) {S1: chỉ số review theo cửa sổ\\\scriptsize 5 phút; 60 phút trượt 5 phút};
+\node[box, fill=green!10, text width=5.2cm, below=0.35cm of s1] (s2) {S2: review bombing\\\scriptsize 60/10 phút, mean + 3$\sigma$};
+\node[box, fill=green!10, text width=5.2cm, below=0.35cm of s2] (s3) {S3: CCU tăng/giảm $>$ 50\%\\\scriptsize so baseline cùng giờ UTC};
+\node[box, fill=green!10, text width=5.2cm, below=0.35cm of s3] (rt) {ES \texttt{realtime\_game\_metrics}, \texttt{alerts}};
+% Layers
+\begin{scope}[on background layer]
+\node[layer, fill=blue!3, fit=(b1)(b2)(b3)(cur), label={[font=\bfseries]above:BATCH LAYER (định kỳ)}] (bl) {};
+\node[layer, fill=green!3, fit=(s1)(s2)(s3)(rt), label={[font=\bfseries]above:SPEED LAYER (liên tục)}] (sl) {};
+\end{scope}
+% Serving
+\node[box, fill=purple!8, text width=11cm, below=1.0cm of $(cur.south)!0.5!(rt.south)$] (merge) {\textbf{Serving}: \texttt{merge\_views} xóa cửa sổ realtime mà batch đã bao phủ (\texttt{window\_end} $\leq$ cutoff)\\Elasticsearch: 15 index $\cdot$ Spark SQL ad-hoc trên Parquet};
+\node[box, fill=purple!15, text width=11cm, below=0.5cm of merge] (viz) {Kibana D1 Tổng quan $\cdot$ D2 Chi tiết game $\cdot$ D3 Thời gian thực $\cdot$ D4 Cảnh báo \& xu hướng $\cdot$ Jupyter};
+% Arrows
+\draw[arr] (rev) -- (crawl); \draw[arr] (ccu) -- (crawl); \draw[arr] (meta) -- (crawl);
+\draw[arr] (crawl) -- (kafka);
+\draw[arr] (kafka.south) ++(-2.5,0) -- (b1.north);
+\draw[arr] (kafka.south) ++(2.5,0) -- (s1.north);
+\draw[arr] (b1) -- (b2); \draw[arr] (b2) -- (b3); \draw[arr] (b3) -- (cur);
+\draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3); \draw[arr] (s3) -- (rt);
+\draw[arr, dashed, blue!60!black] (b3.east) -- node[above, font=\scriptsize, sloped]{baseline B7} (s2.west);
+\draw[arr] (cur.south) -- (merge.north -| cur.south);
+\draw[arr] (rt.south) -- (merge.north -| rt.south);
+\draw[arr] (merge) -- (viz);
+\draw[arr, dashed] (s2.east) -- ++(0.6,0) |- node[pos=0.25, right, font=\scriptsize, align=left]{steam.alerts} (kafka.east);
+\end{tikzpicture}}
+\caption{Kiến trúc Lambda của hệ thống Steam Player Insights}
+\label{fig:arch}
+\end{figure}
+
+Hình~\ref{fig:arch} mô tả toàn bộ hệ thống. Dữ liệu đi từ ba nhóm API của Steam qua các crawler Python vào Kafka. Từ Kafka, dữ liệu rẽ thành hai nhánh độc lập. Nhánh bên trái (batch) ghi dữ liệu gốc lên HDFS, làm sạch rồi tính các bảng phân tích. Nhánh bên phải (speed) gom dữ liệu mới theo cửa sổ thời gian và phát cảnh báo. Hai nhánh gặp nhau ở hai điểm: lớp speed dùng baseline do batch tính (B7) để so sánh, và lớp serving hợp nhất kết quả của cả hai trước khi đưa lên dashboard.
+
+\section{Thu thập và hàng đợi sự kiện}
+\label{sec:ingest}
+
+Mỗi nguồn dữ liệu có một crawler riêng trong thư mục \code{crawlers/}. Khi chạy trên cụm, crawler ghi vào Kafka; khi phát triển trên một máy, nó ghi ra file JSONL gzip theo layout \code{raw/<nguồn>/dt=YYYY-MM-DD/}.
+
+\textbf{Apache Kafka}~\cite{kafka} là điểm tách nguồn dữ liệu khỏi hai nhánh xử lý. Cụm gồm 3 broker chạy chế độ KRaft (mỗi broker kiêm controller, không cần ZooKeeper), với bốn topic:
+\begin{itemize}
+  \item \code{steam.reviews.raw} (6 partition): topic có lượng dữ liệu lớn nhất nên được chia nhiều partition nhất để nhiều consumer đọc song song.
+  \item \code{steam.players.ccu} (3 partition): các snapshot CCU.
+  \item \code{steam.games.meta} (3 partition, compacted): Kafka chỉ giữ bản mới nhất theo khóa. Khóa được tách theo loại bản ghi (\code{appid}, \code{appid:store}, \code{appid:histogram}) để các loại khác nhau của cùng một game không đè lên nhau.
+  \item \code{steam.alerts} (1 partition): cảnh báo do S2, S3 sinh ra, để hệ thống khác có thể đăng ký nhận.
+\end{itemize}
+Mọi topic có replication factor 3, \code{min.insync.replicas=2}, và producer gửi với \code{acks=all}. Với cấu hình này, một bản ghi chỉ được xác nhận khi ít nhất hai bản sao đã ghi xong, nên mất một broker không làm mất dữ liệu đã xác nhận (kiểm chứng ở FT1, Mục~\ref{sec:ft}).
+
+Ngoài crawler, hai công cụ phụ ghi vào Kafka: \code{replay_jsonl_to_kafka.py} phát lại dữ liệu raw để thử tải (dùng cho SC3), và \code{demo_inject.py} bơm các tình huống bất thường có nhãn \code{source=demo_injection} để trình diễn cảnh báo. Nhãn này giúp lớp batch loại sự kiện demo ra khỏi dữ liệu phân tích.
+
+\section{Tầng lưu trữ}
+\label{sec:storage}
+
+\textbf{HDFS}~\cite{hdfs} được chia thành ba tầng với ba vai trò rõ ràng. Tầng \textit{raw} giữ JSONL gzip bất biến, phân vùng theo ngày \code{dt=}; đây là ``nguồn sự thật'' cho phép tính lại mọi kết quả. Tầng \textit{clean} giữ Parquet snappy đã chuẩn hóa và khử trùng. Tầng \textit{curated} giữ các bảng kết quả phân tích. Trên cụm, HDFS gồm 1 NameNode và 2 DataNode với replication 2; ràng buộc anti-affinity buộc hai DataNode nằm trên hai node khác nhau, để mất một máy vẫn còn một bản sao.
+
+Một vấn đề kinh điển của HDFS là quá nhiều file nhỏ. Script \code{scripts/compact_raw.py} gộp raw thành một file cho mỗi nguồn mỗi ngày. Tầng \code{clean/reviews} được phân vùng theo \textbf{tháng} (\code{ym=YYYY-MM}) thay vì theo ngày, vì review trải dài 13 năm và phần lớn ngày cũ chỉ có vài review. Ở 100 game, số file Parquet giảm từ 9.587 xuống 156 và thời gian B2 giảm 67\% (Mục~\ref{sec:l2}); ở 1.000 game, tầng clean chỉ có 198 file.
+
+\textbf{Elasticsearch}~\cite{es} là kho phục vụ, với 15 index định nghĩa trong \code{storage/elasticsearch/indices_mapping.json}: các batch view (\code{batch_game_daily}, \code{batch_trending}, \code{batch_aspect_stats}\ldots), index full-text \code{reviews_search}, \code{game_keywords}, view thời gian thực \code{realtime_game_metrics}, \code{alerts}, và \code{serving_state} lưu mốc hợp nhất.
+
+\section{Batch Layer}
+\label{sec:batch}
+
+Lớp batch gồm chín job PySpark 3.5.7~\cite{spark} chạy theo thứ tự phụ thuộc dữ liệu \textbf{B1 $\rightarrow$ B2 $\rightarrow$ B5 $\rightarrow$ B3 $\rightarrow$ B4 $\rightarrow$ B6 $\rightarrow$ B7 $\rightarrow$ B8 $\rightarrow$ B9 $\rightarrow$ merge}. Thứ tự này có hai điểm cần giải thích: B5 chạy trước B3 vì B3 cần điểm cảm xúc do B5 tính; B9 được đặt cuối cùng để nếu B9 lỗi thì các bảng phục vụ dashboard vẫn đã sẵn sàng. Chức năng của từng job được tóm tắt trong Bảng~\ref{tab:batchjobs}.
+
+\begin{table}[H]
+\centering\small
+\caption{Các job của Batch Layer}
+\label{tab:batchjobs}
+\begin{tabularx}{\textwidth}{l L p{4.8cm}}
+\toprule
+Job & Chức năng & Đầu ra chính\\\midrule
+B1 & Đọc Kafka theo offset, ghi raw JSONL gzip theo ngày & \code{/steam/raw/...}, offset trên HDFS\\
+B2 & Khử trùng, làm sạch, gộp appdetails + store, gắn cờ review đáng ngờ, loại sự kiện demo & \code{clean/reviews} (\code{ym=}), \code{ccu}, \code{games}, \code{games_history}\\
+B5 & Cảm xúc VADER, từ điển 8 khía cạnh, từ khóa TF-IDF theo game & \code{review_sentiment}, \code{aspect_stats}, \code{keywords}\\
+B3 & Thống kê theo ngày/tuần/tháng, thể loại, nhà phát triển, khoảng giá, ngôn ngữ & \code{game_daily_stats}, \code{segment_stats}\ldots\\
+B4 & Nhóm giờ chơi, tỷ lệ chê khi chơi $<$ 2 giờ, điểm ``đáng tiền'' & \code{playtime_buckets}, \code{game_retention}\\
+B6 & Tăng trưởng 7 ngày, xếp hạng trending (z-score), tác động giảm giá & \code{trending}, \code{event_impact}\\
+B7 & Baseline cho S2 (review/giờ 7 ngày) và S3 (CCU theo khung giờ UTC) & \code{review_baseline}, \code{ccu_baseline}\\
+B8 & Phân cụm K-Means game có hồ sơ tương tự & \code{game_clusters}, \code{cluster_profiles}\\
+B9 & Logistic Regression đối chiếu với VADER (phụ, Phụ lục~\ref{app:b9}) & \code{sentiment_model_metrics}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Một yêu cầu quan trọng là \textbf{chạy lại an toàn}. Các job B2--B9 luôn tính lại từ dữ liệu nguồn rồi ghi đè, và ghi Elasticsearch theo id ghép từ khóa (upsert), nên chạy lại bao nhiêu lần cũng cho cùng kết quả. B1 lưu offset Kafka trên HDFS; nếu lỗi xảy ra giữa lúc ghi raw và lúc lưu offset, một số bản ghi có thể được ghi lặp (at-least-once), nhưng B2 sẽ khử trùng chúng. Hệ thống không tuyên bố đạt exactly-once.
+
+\section{Speed Layer}
+\label{sec:speed}
+
+Lớp speed dùng Spark Structured Streaming~\cite{structured} đọc trực tiếp từ Kafka, gom sự kiện theo cửa sổ \textit{thời gian sự kiện} (thời điểm review được viết, không phải thời điểm hệ thống nhận) có watermark để xử lý dữ liệu đến muộn. Kết quả được ghi bằng \code{foreachBatch} vào Elasticsearch theo id cố định, nên xử lý lại một cửa sổ chỉ ghi đè chứ không sinh bản ghi trùng. Checkpoint lưu trên HDFS, và driver chạy dưới dạng Deployment \code{Recreate}, nên khi pod chết, Kubernetes tạo pod mới tiếp tục từ checkpoint (kiểm chứng ở FT3b).
+
+\begin{table}[H]
+\centering\small
+\caption{Các job của Speed Layer}
+\label{tab:speedjobs}
+\begin{tabularx}{\textwidth}{l p{3.6cm} L p{3.2cm}}
+\toprule
+Job & Cửa sổ & Chức năng & Ghi vào\\\midrule
+S1 & 5 phút; 60 phút trượt 5 phút & Số review, \% tích cực & \code{realtime_game_metrics}\\
+S2 & 60 phút trượt 10 phút, watermark 15 phút & Phát hiện review bombing so với baseline B7 & \code{alerts}, Kafka \code{steam.alerts}\\
+S3 & 10 phút & Phát hiện CCU tăng/giảm $>$ 50\% so với baseline cùng giờ UTC & \code{realtime_game_metrics}, \code{alerts}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+S1 cung cấp các chỉ số cơ bản cho dashboard thời gian thực. S2 và S3 là hai bộ phát hiện bất thường: ở mỗi micro-batch, chúng đọc baseline do B7 tính và so sánh với cửa sổ hiện tại. Luật phát hiện cụ thể được trình bày ở Mục~\ref{sec:methods}.
+
+\section{Serving Layer và truy vấn}
+\label{sec:serving}
+
+\paragraph{Hợp nhất batch view và realtime view.} Đây là điểm dễ sai nhất của Kiến trúc Lambda: nếu cùng một khoảng thời gian có mặt ở cả hai view, chỉ số sẽ bị đếm hai lần. Hệ thống giải quyết bằng một mốc thời gian (cutoff). Batch tính trọn đến hết ngày mới nhất trong \code{batch_game_daily}; cutoff bằng ngày đó cộng một, tối đa là 00:00 UTC hôm nay. Script \code{merge_views.py} xóa mọi cửa sổ realtime có \code{window_end} $\leq$ cutoff và lưu cutoff vào \code{serving_state}. Dashboard đọc batch view cho thời gian trước cutoff và realtime view cho thời gian sau cutoff. Vì hai lớp tạo ra \textit{chỉ số theo cửa sổ thời gian} chứ không phải cùng một bản ghi, ranh giới thời gian là cách tách rõ ràng nhất: không cửa sổ nào bị tính hai lần. Trên dữ liệu thật, một lần merge xóa 4.576 cửa sổ của hôm qua và giữ nguyên 2.690 cửa sổ của hôm nay.
+
+\begin{lstlisting}[language=Python,caption={Hợp nhất view (\texttt{merge\_views.py}, rút gọn)}]
+def cutoff_query(cutoff: str):
+    # Moc day du den giay: ES lam tron `lte: "YYYY-MM-DD"` len cuoi ngay
+    return {"range": {"window_end": {"lte": f"{cutoff}T00:00:00Z"}}}
+
+def merge(es, cutoff=None):
+    if cutoff is None:
+        cutoff = batch_cutoff(max_ms)   # max(dt) + 1 ngay, toi da 00:00 UTC hom nay
+    es.delete_by_query(index="realtime_game_metrics", query=cutoff_query(cutoff), ...)
+    es.index(index="serving_state", id="current",
+             document={"batch_cutoff": cutoff, "updated_at": now_utc_iso()})
+\end{lstlisting}
+
+\paragraph{Truy vấn.} Hệ thống có hai đường truy vấn bổ trợ nhau. \textbf{Elasticsearch} phục vụ các aggregation của dashboard và tìm kiếm full-text trên \code{reviews_search}, với độ trễ thấp. \textbf{Spark SQL} phục vụ truy vấn ad-hoc trực tiếp trên Parquet curated (qua \code{createOrReplaceTempView}), không cần di chuyển dữ liệu; job tự đăng ký bảng vào Hive Metastore nếu có. Việc ghi lên ES dùng Python client theo từng partition (\code{processing/common/es_writer.py}).
+
+\section{Luồng dữ liệu đầu cuối}
+\label{sec:e2e}
+
+Tổng hợp lại, dữ liệu đi qua hệ thống theo ba luồng:
+\begin{enumerate}
+  \item \textbf{Luồng lạnh (cold path):} crawler $\rightarrow$ Kafka $\rightarrow$ B1 ghi \code{/steam/raw} $\rightarrow$ B2 ghi \code{/steam/clean} $\rightarrow$ B3--B9 ghi \code{/steam/curated} $\rightarrow$ upsert các index \code{batch_*} $\rightarrow$ \code{merge_views} cập nhật cutoff.
+  \item \textbf{Luồng nóng (hot path):} review và CCU mới vào Kafka (cùng topic, consumer group riêng) $\rightarrow$ S1--S3 gom theo cửa sổ $\rightarrow$ S2, S3 đọc baseline B7 ở mỗi micro-batch $\rightarrow$ upsert \code{realtime_game_metrics}, \code{alerts}, đồng thời gửi cảnh báo vào \code{steam.alerts}.
+  \item \textbf{Vòng phản hồi:} \code{update_targets_from_trending.py} thêm các game đang lên trên bảng most-played vào danh sách theo dõi, và lượt crawl sau tự lấy dữ liệu cho game mới. Tính năng có code và unit test, nhưng đã được tắt khi đóng băng dữ liệu để bộ dữ liệu phân tích không thay đổi.
+\end{enumerate}
+
+\section{Kết luận chương}
+
+Chương này đã trình bày kiến trúc Lambda của hệ thống. Kafka tách nguồn dữ liệu khỏi hai nhánh xử lý và bảo đảm không mất bản ghi đã xác nhận. HDFS ba tầng giữ dữ liệu gốc bất biến để luôn tính lại được. Lớp batch gồm chín job chạy lại an toàn, lớp speed gồm ba job dùng cửa sổ thời gian sự kiện và checkpoint. Lớp serving hợp nhất hai view bằng một mốc thời gian chính xác đến giây, bảo đảm không cửa sổ nào bị tính hai lần. Chương~\ref{chap:deploy} sẽ trình bày cách đưa kiến trúc này lên một cụm máy thật.
+
+% =====================================================================
+\chapter{Triển khai trên môi trường phân tán}
+\label{chap:deploy}
+% =====================================================================
+
+Một kiến trúc dữ liệu lớn chỉ có ý nghĩa khi chạy được trên nhiều máy. Chương này trình bày hai môi trường của dự án (Mục~\ref{sec:envs}), cấu hình cụm k3s và cách các thành phần được phân bố trên đó (Mục~\ref{sec:cluster} và Mục~\ref{sec:k8s}), và những điểm thu gọn so với thiết kế gốc (Mục~\ref{sec:reduced}).
+
+\section{Hai môi trường}
+\label{sec:envs}
+
+Dự án dùng hai môi trường với hai mục đích khác nhau:
+\begin{itemize}
+  \item \textbf{Môi trường phát triển} là một máy WSL2 khoảng 8 GB RAM. Spark chạy local mode; Kafka, Elasticsearch và Kibana chạy bằng Docker Compose (\code{compose.demo.yaml}). Môi trường này chỉ dùng để viết và kiểm tra code nhanh, \textbf{không} dùng để nghiệm thu.
+  \item \textbf{Môi trường nghiệm thu} là cụm Kubernetes k3s trên bốn máy ảo. Mọi số đo khả năng mở rộng và chịu lỗi chính đều lấy từ cụm này; một số số đo chạy ở local (bảng đối chiếu SC1/SC3, SC4, FT6) được ghi rõ ở từng mục.
+\end{itemize}
+Để cùng một mã nguồn chạy được ở cả hai nơi, mọi job được gọi qua một điểm vào chung \code{pipeline.py} với hai profile \code{local} và \code{cluster}. Cấu hình được đọc từ biến môi trường: ở local là file \code{.env}; trên Kubernetes là ConfigMap \code{pipeline-config.yaml} (địa chỉ Kafka, HDFS, ES và các ngưỡng cảnh báo), còn API key của Steam nằm trong Secret.
+
+\section{Cụm k3s và phân bố thành phần}
+\label{sec:cluster}
+
+Cụm gồm bốn VM Ubuntu 24.04 trên một host Hyper-V (Intel Core i5-12400F, 6 nhân/12 luồng, 32 GB RAM), tổng cộng 16 GiB RAM được cấp cho VM. Phiên bản k3s là \code{v1.34.12+k3s1} với runtime containerd. Bảng~\ref{tab:vms} cho cấu hình và vai trò của từng node.
+
+\begin{table}[H]
+\centering\small
+\caption{Cấu hình cụm k3s và vai trò từng node}
+\label{tab:vms}
+\begin{tabular}{lccl}
+\toprule
+VM & vCPU & RAM & Vai trò\\\midrule
+steam-server & 2 & 4 GiB & k3s server, NameNode, Kafka, DataNode\\
+steam-worker-1 & 2 & 3 GiB & Kafka, DataNode, compute\\
+steam-worker-2 & 4 & 5 GiB & Kafka, compute (driver/executor)\\
+steam-worker-3 & 4 & 4 GiB & compute, observer kiểm thử\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tính phân tán được mô phỏng thật ở tầng ứng dụng. Ba broker Kafka nằm trên ba node khác nhau nhờ ràng buộc anti-affinity bắt buộc; hai DataNode HDFS nằm trên hai node; các executor Spark là pod được lập lịch lên các node compute và trao đổi dữ liệu qua mạng. Vì vậy, tắt một VM tương đương với mất một máy trong cụm, và đây chính là kịch bản FT5 ở Chương~\ref{chap:eval}.
+
+\section{Triển khai các thành phần trên Kubernetes}
+\label{sec:k8s}
+
+Mỗi thành phần được ánh xạ vào loại đối tượng Kubernetes phù hợp với tính chất của nó:
+\begin{itemize}
+  \item \textbf{Kafka} là StatefulSet 3 replica, chế độ KRaft với ID cố định 1/2/3, \code{podManagementPolicy: Parallel} để ba broker khởi động cùng lúc và tạo được quorum, dữ liệu lưu trên PVC \code{local-path}.
+  \item \textbf{HDFS} gồm StatefulSet NameNode và DataNode, gắn với các node có nhãn \code{ft-hdfs=true}, replication 2.
+  \item \textbf{Spark batch} chạy dưới dạng Job hoặc CronJob ở client mode: driver là pod của Job, còn executor là các pod do driver tạo qua ServiceAccount và RBAC. Mỗi executor có 1 core, heap 1 GiB và overhead 512 MiB.
+  \item \textbf{Spark streaming} là Deployment \code{Recreate}, checkpoint trên HDFS.
+  \item \textbf{Elasticsearch và Kibana} là StatefulSet và Deployment; kịch bản FT4 dùng một cụm ES ba node riêng.
+  \item \textbf{Crawler} là CronJob, chia worker theo \code{appid}.
+  \item \textbf{Cấu hình} nằm trong ConfigMap và Secret, không nhúng tham số vào image.
+\end{itemize}
+
+Image Spark được build một lần từ \code{containers/Dockerfile.spark}, gắn tag theo commit (\code{k3s-20261124-1d45953}), rồi import cùng một archive (đã đối chiếu SHA256) vào containerd của cả bốn VM; manifest dùng \code{imagePullPolicy: Never}. Cách làm này bảo đảm mọi node chạy đúng cùng một phiên bản mã, nên kết quả đo trên các node so sánh được với nhau. Các lệnh triển khai chi tiết nằm ở Phụ lục~\ref{app:cmd}.
+
+\section{Cấu hình thu gọn so với thiết kế gốc}
+\label{sec:reduced}
+
+Do giới hạn phần cứng (một host 32 GB RAM), một số thành phần được thu gọn so với thiết kế gốc. Bảng~\ref{tab:reduced} liệt kê các điểm thu gọn và hệ quả của chúng.
+
+\begin{table}[H]
+\centering\small
+\caption{Cấu hình đang dùng so với thiết kế gốc}
+\label{tab:reduced}
+\begin{tabularx}{\textwidth}{l p{3.4cm} p{4cm} L}
+\toprule
+Thành phần & Thiết kế gốc & Đang dùng & Hệ quả\\\midrule
+Kafka & 3 broker, RF=3, min ISR=2 & Giữ nguyên & FT1 có ý nghĩa\\
+HDFS & 1 NN + 3 DN, rep.~3 & 1 + 2, rep.~2 & Mất được 1 DataNode; NameNode là điểm lỗi đơn\\
+Elasticsearch & 3 node, 1 replica & Pipeline: 1 node; FT4: cụm riêng 3 node & SC4 đo ở local\\
+Hive Metastore & Có & Không triển khai & Spark SQL trên Parquet\\
+Prometheus/Grafana & Có & Không trên cụm & Metrics Server, consumer lag\\
+Quy mô & 1.000--2.000 game, 20--30 GB & 1.000 game, $\sim$300 MB nén & 11 ngày CCU\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Thành phần quan trọng nhất cho kiểm thử chịu lỗi là Kafka được giữ nguyên. Các thu gọn còn lại không làm thay đổi kiến trúc mà chủ yếu để lại một số điểm lỗi đơn (NameNode, ES của pipeline), được nêu rõ trong phần hạn chế.
+
+\section{Kết luận chương}
+
+Chương này đã trình bày việc triển khai hệ thống trên cụm k3s bốn VM. Một điểm vào chung với hai profile cho phép cùng mã nguồn chạy ở cả môi trường phát triển và môi trường nghiệm thu. Các thành phần có trạng thái được triển khai dưới dạng StatefulSet và trải trên nhiều node bằng anti-affinity, nên mất một máy thật sự làm mất một phần của cụm. Image được gắn với commit và import giống hệt nhau vào mọi node, bảo đảm các phép đo ở Chương~\ref{chap:eval} tái lập được.
+
+% =====================================================================
+\chapter{Phân tích dữ liệu và trực quan hóa}
+\label{chap:analysis}
+% =====================================================================
+
+Chương này trình bày phần giá trị mà hệ thống mang lại. Mục~\ref{sec:methods} mô tả các phương pháp phân tích; Mục~\ref{sec:dash} giới thiệu bốn dashboard; Mục~\ref{sec:findings} trả lời năm câu hỏi nghiệp vụ bằng số liệu; Mục~\ref{sec:practical} chuyển các phát hiện thành đề xuất hành động cụ thể.
+
+\section{Phương pháp xử lý và phân tích}
+\label{sec:methods}
+
+Theo yêu cầu môn học, phương pháp phân tích được giữ đơn giản: thống kê, từ điển, luật ngưỡng, và K-Means để mô tả. Ưu điểm của cách làm này là mọi kết quả đều giải thích được và kiểm tra lại được.
+
+\paragraph{Làm sạch (B2).} B2 lọc bản ghi thiếu khóa và sự kiện demo; với mỗi \code{recommendationid}, giữ bản có \code{timestamp_updated} mới nhất; rồi gắn cờ đáng ngờ kèm lý do (giờ chơi quá thấp, tài khoản chỉ có một review, nhận game miễn phí, nội dung trùng theo SHA-256). Từ 1.484.774 bản ghi raw còn 1.418.449 review, trong đó 32,4\% bị gắn cờ, chủ yếu vì tài khoản chỉ có một review (248.178) hoặc nội dung trùng (230.988, phần lớn là câu ngắn kiểu ``good game''). Tỷ lệ gắn cờ cao cho thấy vì sao không nên xóa: nhiều review ngắn trùng nhau là ý kiến thật, nên cờ chỉ dùng để lọc khi cần, không dùng để kết luận là spam.
+
+\paragraph{Cảm xúc và khía cạnh (B5).} Review tiếng Anh được chấm điểm cảm xúc bằng VADER~\cite{vader}, một mô hình dựa trên luật và từ điển. Một từ điển 8 khía cạnh (gameplay, story, graphics, performance, bug, server, price, cheating) đếm số lần mỗi khía cạnh được nhắc trong review khen và review chê. Cuối cùng, TF-IDF theo game cho ra các từ khóa nổi bật của từng game.
+
+\paragraph{Trending và giảm giá (B6).} Số review theo ngày được lấy từ \textbf{histogram của Steam} thay vì từ review đã crawl, vì với game lớn hệ thống chỉ crawl được vài ngày gần nhất. Tăng trưởng được tính trên cửa sổ 7 ngày và xếp hạng bằng z-score. Tác động của giảm giá được đo bằng cách so sánh số review và \% tích cực trong 7 ngày trước và 7 ngày sau mỗi lần game chuyển sang giá giảm.
+
+\paragraph{Phát hiện bất thường (B7, S2, S3).} S2 cảnh báo review bombing khi thỏa \textbf{đồng thời ba} điều kiện: số review tiêu cực trong cửa sổ $\geq$ 10; số đó vượt $\mu + 3\sigma$ của số review tiêu cực mỗi giờ trong 7 ngày trước; và \% tích cực thấp hơn baseline ít nhất 20 điểm. Điều kiện thứ nhất và thứ ba là ngưỡng tuyệt đối, ngăn cảnh báo khi chỉ có vài review chê. Độ lệch chuẩn theo giờ được ước lượng có thêm thành phần Poisson:
+\begin{equation}
+\sigma_{\text{giờ}} = \sqrt{\mu_{\text{giờ}} + \frac{\mathrm{Var}(\text{số review/ngày})}{24^2}}.
+\label{eq:sigma}
+\end{equation}
+Với dữ liệu dạng số đếm, phương sai tự nhiên xấp xỉ bằng trung bình. Ở game ít review, phương sai giữa các ngày gần bằng 0, nên nếu chỉ dùng thành phần thứ hai thì $\sigma$ gần 0 và chỉ 2--3 review chê đã vượt ngưỡng. Thành phần $\mu_{\text{giờ}}$ trong~\eqref{eq:sigma} giữ cho $\sigma$ không bị co về 0 (Mục~\ref{sec:l-alarm}).
+
+S3 cảnh báo khi $|CCU - \text{baseline}| / \text{baseline} > 50\%$, trong đó baseline là CCU trung bình ở cùng khung giờ UTC, vì số người chơi dao động mạnh theo giờ trong ngày. Game có baseline dưới 100 người được bỏ qua vì dao động tương đối ở mức này không có ý nghĩa. Hàm \code{detect} được dùng chung cho job streaming và unit test, nên luật được kiểm thử chính là luật chạy thật.
+
+\paragraph{Phân cụm (B8).} K-Means với $k=6$ trên các đặc trưng: \% tích cực, tỷ lệ chê sớm, giờ chơi trung vị, giá và tỷ trọng các khía cạnh. Hệ số silhouette 0,242 cho thấy các cụm không tách biệt rõ, nên kết quả chỉ dùng để mô tả nhóm game, không dùng để phân loại.
+
+\section{Dashboard}
+\label{sec:dash}
+
+Bốn dashboard Kibana được dựng bằng Vega và sinh hoàn toàn từ code (\code{dashboards/setup_kibana.py}), nên định nghĩa của chúng nằm trong Git và có thể import lại trên một cụm mới. Hai dashboard đầu thuộc phân hệ phân tích lịch sử (đọc batch view), hai dashboard sau thuộc phân hệ giám sát thời gian thực.
+
+\textbf{D1 -- Tổng quan thị trường} (Hình~\ref{fig:d1}) dành cho người làm phân tích thị trường: các chỉ số tổng (tổng review, \% tích cực, số game, CCU đỉnh), nhịp độ review theo ngày, mức hài lòng theo thể loại, top 10 game theo CCU, phân bố ngôn ngữ và heatmap giữa giá với mức hài lòng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/d1_1000g.png}
+\caption{Dashboard D1 -- Tổng quan thị trường (1.000 game)}
+\label{fig:d1}
+\end{figure}
+
+\textbf{D2 -- Chi tiết game} (Hình~\ref{fig:d2}) dành cho nhà phát triển theo dõi một game cụ thể (lọc bằng \code{appid:<id>}): diễn biến số review và \% tích cực theo ngày, cảm xúc trung bình, các khía cạnh được nhắc trong review khen và chê, phân bố theo nhóm giờ chơi và từ khóa TF-IDF.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/d2_1000g.png}
+\caption{Dashboard D2 -- Chi tiết game (lọc \texttt{appid:730}, Counter-Strike 2)}
+\label{fig:d2}
+\end{figure}
+
+\textbf{D3 -- Thời gian thực} (Hình~\ref{fig:d3}) hiển thị số review và \% tích cực theo cửa sổ 5 phút, CCU theo cửa sổ 10 phút trong 24 giờ gần nhất. \textbf{D4 -- Cảnh báo và xu hướng} (Hình~\ref{fig:d4}) dành cho bộ phận vận hành: số cảnh báo theo ngày và theo loại, danh sách cảnh báo, bảng xếp hạng trending và thay đổi \% tích cực quanh các đợt giảm giá.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/d3_1000g.png}
+\caption{Dashboard D3 -- Thời gian thực (dữ liệu trong ảnh là tải phát lại của SC3)}
+\label{fig:d3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/d4_1000g.png}
+\caption{Dashboard D4 -- Cảnh báo và xu hướng. Cảnh báo REVIEW\_BOMBING trong ảnh sinh ra từ tải phát lại SC3, không phải hoạt động thật của Steam}
+\label{fig:d4}
+\end{figure}
+
+\section{Kết quả phân tích: trả lời năm câu hỏi nghiệp vụ}
+\label{sec:findings}
+
+Các kết quả dưới đây được tính trong \code{notebooks/04_business_questions.ipynb} trên bộ phân tích 1.000 game: 1.418.449 review sau làm sạch, được tạo trong khoảng 16/10/2010 đến 26/11/2026, với tỷ lệ tích cực chung 81,56\%. Mỗi câu hỏi được trình bày theo trình tự: kết quả, diễn giải, và hạn chế nếu có.
+
+\subsection{Câu 1: Mức hài lòng theo thời gian}
+
+Ở cấp toàn thị trường, tỷ lệ tích cực theo tháng trong 12 tháng gần nhất rất ổn định, dao động trong khoảng 81,4--84,3\%. Bức tranh ở cấp từng game lại khác hẳn. Với 307 game có ít nhất 50 review trong 30 ngày gần nhất (27/10--26/11), trung vị chênh lệch giữa tỷ lệ tích cực gần đây và tỷ lệ trọn đời chỉ là $-0{,}3$ điểm, nhưng có 24 game giảm từ 10 điểm trở lên (VRChat $-27$, HELLDIVERS 2 $-26$) và 21 game tăng từ 10 điểm trở lên (Overwatch $+28$, Slay the Spire 2 $+25$).
+
+Điều này cho thấy \textbf{tỷ lệ tích cực trọn đời mà Steam hiển thị có thể che giấu những thay đổi lớn gần đây}: một game được đánh giá tốt trong lịch sử vẫn có thể đang bị chê mạnh sau một bản cập nhật, và ngược lại. Ngoài ra, nhóm \code{top_ccu} (game phổ biến) có tỷ lệ tích cực 78,7\%, thấp hơn nhóm \code{stratified} (83,4\%). \textit{Hạn chế:} với game lớn, hệ thống chỉ crawl được review gần đây.
+
+\subsection{Câu 2: Khía cạnh bị phàn nàn}
+
+Bảng~\ref{tab:aspects} thống kê tám khía cạnh trên 523.400 review tiếng Anh. Cột ``\% chê'' là tỷ lệ số lần khía cạnh được nhắc trong review chê trên tổng số lần nhắc.
+
+\begin{table}[H]
+\centering\small
+\caption{Khía cạnh trong review tiếng Anh (523.400 review)}
+\label{tab:aspects}
+\begin{tabular}{lrrrrr}
+\toprule
+Khía cạnh & Lần nhắc & Trong review chê & \% chê & \% chê (top\_ccu) & \% chê (stratified)\\\midrule
+gameplay & 164.831 & 38.526 & 23,4 & 30,0 & 21,4\\
+story & 92.051 & 18.265 & 19,8 & 21,9 & 19,5\\
+bug & 35.434 & 16.915 & 47,7 & 64,6 & 42,4\\
+price & 49.074 & 14.802 & 30,2 & 42,8 & 27,5\\
+cheating & 18.066 & 13.208 & \textbf{73,1} & 77,2 & 43,9\\
+server & 29.379 & 13.161 & 44,8 & 64,2 & 33,6\\
+performance & 30.678 & 13.117 & 42,8 & 49,7 & 40,6\\
+graphics & 45.825 & 8.992 & 19,6 & 19,2 & 19,7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng cho thấy cần phân biệt hai cách đọc. Theo \textit{số lần}, gameplay, story và bug được nhắc nhiều nhất trong review chê, đơn giản vì chúng được nhắc nhiều nói chung. Theo \textit{tỷ lệ}, bức tranh khác hẳn: \textbf{gian lận (73\%), lỗi (48\%) và server (45\%)} là các khía cạnh mà khi người chơi nhắc tới thì phần lớn là để phàn nàn. Ngược lại, graphics và story chủ yếu được nhắc trong review khen. Sự khác biệt giữa hai nhóm game cũng rõ: nhóm \code{top_ccu}, phần lớn là game online, bị chê về bug và server với tỷ lệ khoảng 64\%, cao hơn hẳn nhóm \code{stratified}. Đây là đặc thù của game online, nơi chất lượng vận hành ảnh hưởng trực tiếp tới trải nghiệm.
+
+\subsection{Câu 3: Giờ chơi và đánh giá}
+
+Tỷ lệ tích cực theo giờ chơi tại thời điểm viết review lần lượt là 64,5\% (dưới 2 giờ), 82,5\% (2--10 giờ), 85,8\% (10--50 giờ), 85,6\% (50--200 giờ) và 78,7\% (trên 200 giờ). Đường này có dạng chữ U ngược: \textbf{người bỏ sớm chê nhiều nhất}, những người chơi vừa phải hài lòng nhất, và người chơi rất lâu lại chê nhiều hơn, có thể vì họ đủ gắn bó để khó tính với các thay đổi.
+
+Tuy vậy, mối liên hệ này chỉ đúng ở cấp từng review. \textbf{Ở cấp game}, tương quan giữa giờ chơi trung vị và \% tích cực rất yếu (Spearman 0,11 trên 882 game): game được chơi lâu không nhất thiết được đánh giá cao hơn. Có 96 game với hơn 20\% review là ``chê khi chơi dưới 2 giờ'', một dấu hiệu cho thấy trải nghiệm giờ đầu có vấn đề. Về giá trị, điểm ``đáng tiền'' (giờ chơi trung vị nhân \% tích cực chia giá) xếp đầu là các game giá rẻ nhưng được chơi rất lâu, ví dụ Increlution (3,99 USD, 670 giờ chơi trung vị).
+
+\subsection{Câu 4: Bất thường}
+
+Áp luật S2 lên dữ liệu 12/11--26/11 (49.671 game-giờ) cho \textbf{453 giờ cảnh báo ở 27 game}. Tất cả đều là game lớn như ROB RUN (59 giờ cảnh báo, đỉnh 444 review chê/giờ), Call of Duty, HELLDIVERS 2 (58 giờ) và AION 2. Việc không có game nhỏ nào bị cảnh báo cho thấy cơ chế chống báo động giả ở Mục~\ref{sec:methods} hoạt động đúng; và các đợt review bombing thật thường kéo dài nhiều giờ chứ không phải một đợt ngắn.
+
+Luật S3 trên 73.179 snapshot CCU của 278 game, sau khi loại 106 snapshot bằng 0 do lượt thu lỗi, cho 1.301 snapshot cảnh báo ở 138 game (718 lần tăng, 583 lần giảm). Số cảnh báo CCU cao vì mỗi khung giờ của baseline mới chỉ có khoảng 7 mẫu. Kết quả này là giới hạn của dữ liệu chứ không phải của luật: cần thu CCU liên tục lâu hơn để baseline ổn định.
+
+\subsection{Câu 5: Tăng trưởng và tác động của giảm giá}
+
+Top trending ngày 25/11 gồm MECCHA CHAMELEON (13.400 review trong 7 ngày so với 266 review tuần trước đó), Valheim, Subnautica 2, shapez 2 và The Escapists 2. Về giảm giá, hệ thống ghi nhận 138 đợt bắt đầu giảm giá với mức giảm trung vị 70\%. Số review trong 7 ngày sau \textbf{gấp 1,28 lần} 7 ngày trước (58\% số đợt có tăng), trong khi \% tích cực gần như không đổi (+0,6 điểm). Điểm đáng chú ý là mức giảm \textbf{không tương quan} với mức tăng số review (Spearman $-0{,}03$): giảm sâu không thu hút thêm người chơi so với giảm nông. \textit{Hạn chế:} giai đoạn đo trùng mùa sale và không có nhóm đối chứng, nên đây là quan sát tương quan, chưa phải kết luận nhân quả.
+
+\subsection{Phân nhóm game}
+
+K-Means chia 1.000 game thành 6 cụm, mỗi cụm 36--354 game, và một số cụm có hồ sơ dễ diễn giải. Cụm 120 game có \% tích cực 60\%, tỷ lệ chê sớm 29\% và giờ chơi trung vị 2,7 giờ: đây là nhóm game ``thử rồi bỏ''. Cụm 36 game có giờ chơi trung vị 193 giờ: nhóm game chơi dài hạn. Cụm 92 game có tỷ trọng nhắc tới \textit{story} lên tới 40\%: nhóm game cốt truyện.
+
+\section{Ý nghĩa thực tiễn}
+\label{sec:practical}
+
+Các phát hiện trên có thể chuyển thành hành động cụ thể cho từng nhóm người dùng.
+
+\textbf{Nhà phát triển game online} nên ưu tiên chống gian lận và ổn định server, vì đây là các khía cạnh có tỷ lệ chê cao nhất, và game phổ biến bị chê về bug, server tới khoảng 64\%. Sau mỗi bản cập nhật, họ có thể theo dõi tỷ lệ chê theo khía cạnh trên D2 để thấy ngay bản cập nhật có giải quyết được vấn đề hay không.
+
+\textbf{Nhà phát triển ở giai đoạn đầu} nên đầu tư vào trải nghiệm giờ chơi đầu tiên (hướng dẫn, hiệu năng), vì review viết khi chơi dưới 2 giờ chỉ có 64,5\% tích cực. Tỷ lệ chê sớm có thể dùng như một chỉ số cảnh báo: 96 game có hơn 20\% review rơi vào trường hợp này.
+
+\textbf{Bộ phận vận hành và cộng đồng} nhận cảnh báo review bombing qua topic \code{steam.alerts} trong vòng vài chục giây, đủ sớm để phản hồi cộng đồng trước khi đợt chê kéo dài nhiều giờ như các trường hợp đã quan sát.
+
+\textbf{Bộ phận kinh doanh} có thể rút ra rằng không cần giảm giá sâu để tăng sự chú ý, vì mức giảm không tương quan với mức tăng review; tuy vậy cần một thí nghiệm có nhóm đối chứng trước khi kết luận nhân quả.
+
+\textbf{Người chơi} nên chọn game theo \% tích cực gần đây (trên D2) thay vì tỷ lệ trọn đời, vì nhiều game thay đổi hơn 10 điểm chỉ trong 30 ngày, và có thể dùng điểm ``đáng tiền'' để tìm game giá rẻ có thời lượng chơi dài.
+
+\section{Kết luận chương}
+
+Chương này cho thấy hệ thống không chỉ lưu trữ và xử lý được dữ liệu mà còn rút ra được tri thức có ích. Bằng các phương pháp đơn giản và giải thích được, hệ thống đã trả lời cả năm câu hỏi nghiệp vụ: tỷ lệ trọn đời che giấu biến động gần đây; gian lận, lỗi và server là các khía cạnh bị chê nhiều nhất; người bỏ sớm chê nhiều nhất; review bombing thật tập trung ở game lớn; giảm giá tăng số review nhưng mức giảm không quan trọng. Mỗi kết quả đều đi kèm cỡ mẫu và hạn chế, và được chuyển thành đề xuất cho từng nhóm người dùng.
+
+% =====================================================================
+\chapter{Đánh giá khả năng mở rộng và chịu lỗi}
+\label{chap:eval}
+% =====================================================================
+
+Chương này đánh giá hệ thống bằng thực nghiệm trên cụm k3s. Mục~\ref{sec:eval-goals} nêu các câu hỏi đánh giá, Mục~\ref{sec:eval-setup} mô tả thiết lập. Các mục tiếp theo lần lượt trả lời từng câu hỏi, và Mục~\ref{sec:eval-summary} tổng hợp kết quả.
+
+\section{Mục tiêu đánh giá}
+\label{sec:eval-goals}
+
+Thực nghiệm được thiết kế để trả lời bốn câu hỏi:
+\begin{enumerate}[label=(E\arabic*)]
+  \item \textbf{Batch:} thời gian xử lý của lớp batch giảm thế nào khi thêm executor, và tăng thế nào khi dữ liệu tăng?
+  \item \textbf{Speed:} lớp speed theo kịp được tải bao nhiêu bản ghi mỗi giây, với độ trễ bao nhiêu?
+  \item \textbf{Serving:} dashboard còn đáp ứng nhanh không khi dữ liệu trong Elasticsearch tăng?
+  \item \textbf{Chịu lỗi:} khi một thành phần hoặc cả một máy hỏng, hệ thống có mất dữ liệu đã xác nhận không, và cần bao lâu để phục hồi?
+\end{enumerate}
+
+\section{Thiết lập thực nghiệm}
+\label{sec:eval-setup}
+
+\paragraph{Dữ liệu và ma trận thí nghiệm.} Ba tập con 100, 500 và 1.000 game được cắt từ cùng một snapshot bằng \code{make_scale_subsets.py}, lồng nhau như đã trình bày ở Mục~\ref{sec:targets}, và đưa lên \code{/steam/bench} trên HDFS. Mỗi quy mô được chạy với 1, 2 và 4 executor, mỗi cấu hình lặp 3 lần, và báo cáo giá trị trung vị. Các lượt hỏng vẫn được ghi lại với \code{status=fail} thay vì bị bỏ đi.
+
+\paragraph{Ghi kết quả.} Mọi số đo được ghi qua \code{tests/results_log.py} vào \code{tests/results/common/} theo cùng một lược đồ (run\_id, experiment, scale, env, executors, repeat, metric, value, status, git\_commit\ldots). Chỉ các dòng cùng \code{dataset} và \code{env} mới được so sánh với nhau, và mọi con số trong báo cáo đều truy được về một file CSV hoặc notebook.
+
+\paragraph{Giám sát và bằng chứng.} Metrics Server (\code{kubectl top}) lấy mẫu CPU và RAM; \code{StreamingQueryProgress} được ghi ra \code{progress.jsonl}; trạng thái các thành phần được kiểm tra bằng \code{kafka-topics.sh --describe} (ISR), \code{hdfs dfsadmin -report}, \code{hdfs fsck} và \code{_cluster/health}. Mỗi lượt chạy lưu manifest, log driver, vị trí pod, image ID và SHA commit.
+
+\paragraph{Kiểm thử chức năng.} Trước khi đo hiệu năng, 59/59 unit test đạt, bao gồm luật S2/S3 trên DataFrame tĩnh, B4, B9, trạng thái crawler và vòng phản hồi.
+
+\section{Khả năng mở rộng của Batch Layer (SC1, SC2)}
+\label{sec:sc-batch}
+
+Chỉ số chính là \code{total_pipeline}, gồm thời gian khởi động Spark và các job B2--B8 (B9 được đo riêng). Trên k3s, N executor là N pod, mỗi pod 1 core. Ở local (WSL2), N executor tương ứng với \code{local[N]}. Bảng~\ref{tab:sc1} cho thời gian và speedup so với 1 executor; Bảng~\ref{tab:perjob} tách thời gian theo từng job ở quy mô 1.000 game.
+
+\begin{table}[H]
+\centering\small
+\caption{Thời gian \texttt{total\_pipeline} (trung vị 3 lần, giây) và speedup so với 1 executor}
+\label{tab:sc1}
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{3}{c}{Thời gian (s)} & \multicolumn{3}{c}{Speedup}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Môi trường & Executor & 100 & 500 & 1.000 & 100 & 500 & 1.000\\\midrule
+\multirow{3}{*}{k3s} & 1 & 255,1 & 979,3 & 1.480,9 & 1,00 & 1,00 & 1,00\\
+ & 2 & 187,3 & 519,4 & 911,6 & 1,36 & 1,89 & 1,62\\
+ & 4 & 219,7 & 403,3 & \textbf{527,9} & 1,16 & 2,43 & \textbf{2,81}\\\midrule
+\multirow{3}{*}{Local} & 1 & 138,5 & 401,1 & 575,5 & 1,00 & 1,00 & 1,00\\
+ & 2 & 112,1 & 256,9 & 401,3 & 1,24 & 1,56 & 1,43\\
+ & 4 & 105,7 & 221,2 & 323,3 & 1,31 & 1,81 & 1,78\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Thời gian từng job ở 1.000 game (trung vị, giây)}
+\label{tab:perjob}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{k3s} & \multicolumn{3}{c}{Local}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Job & e=1 & e=2 & e=4 & e=1 & e=2 & e=4\\\midrule
+Khởi động Spark & 8,1 & 8,2 & 9,2 & 3,3 & 3,3 & 3,8\\
+B2 làm sạch & 239,8 & 153,1 & 117,8 & 161,4 & 107,9 & 103,7\\
+B5 cảm xúc, khía cạnh & 1.090,0 & 640,2 & 293,5 & 347,9 & 231,1 & 168,5\\
+B3 thống kê & 80,2 & 66,4 & 60,0 & 38,7 & 29,9 & 24,8\\
+B4 / B6 / B7 / B8 & 48,1 & 39,4 & 42,3 & 21,5 & 20,6 & 19,7\\
+B9 (riêng) & 151,2 & 110,4 & 83,6 & 86,3 & 64,3 & 59,2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Mở rộng theo tài nguyên (SC1).} Ở quy mô 1.000 game, 4 executor trên k3s đạt speedup 2,81$\times$, tức hiệu suất song song khoảng 70\%. Đáng chú ý là \textbf{trên cụm, batch mở rộng tốt hơn hẳn trên một máy} (2,81$\times$ so với 1,78$\times$ ở local). Nguyên nhân là trên một máy, \code{local[1]} không thật sự chỉ dùng một lõi: lúc đỉnh nó vẫn dùng 7--9 lõi cho garbage collection, JIT và các Python worker, nên tăng N không tăng thêm nhiều tài nguyên. Trên k3s, mỗi executor bị giới hạn đúng 1 core, nên thêm executor là thêm tài nguyên thật.
+
+\paragraph{Nút thắt nằm ở B5.} Bảng~\ref{tab:perjob} cho thấy B5 chiếm khoảng ba phần tư thời gian khi chạy 1 executor trên k3s (1.090 trên 1.480,9 giây), và cũng là job tăng tốc tốt nhất: từ 1.090 xuống 294 giây, tức 3,7$\times$ với 4 executor. Lý do là B5 tính độc lập trên từng review, không cần trao đổi dữ liệu giữa các executor (shuffle). Ngược lại, B2 phải shuffle để khử trùng theo khóa nên chỉ đạt 2,0$\times$, còn các job nhỏ gần như không đổi vì phần lớn thời gian là chi phí cố định.
+
+\paragraph{Thêm tài nguyên không phải lúc nào cũng tốt.} Ở 100 game, 4 executor lại \textit{chậm hơn} 2 executor (219,7 so với 187,3 giây): khi dữ liệu nhỏ, chi phí lập lịch, khởi động pod và trao đổi qua mạng lớn hơn phần tính toán được chia ra. Mở rộng ngang chỉ có hiệu quả khi dữ liệu đủ lớn.
+
+\paragraph{Mở rộng theo dữ liệu (SC2).} Với 4 executor trên k3s, khi số review tăng từ 1$\times$ lên 3,2$\times$ rồi 4,8$\times$, thời gian chỉ tăng 1,8$\times$ và 2,4$\times$, tức \textbf{tăng chậm hơn tuyến tính}. Một phần thời gian là chi phí cố định không phụ thuộc lượng dữ liệu, và khi dữ liệu nhiều hơn, các executor được sử dụng đầy đủ hơn.
+
+\paragraph{Giá của phân tán.} Về thời gian tuyệt đối, k3s chậm hơn local vì mỗi executor chỉ có 1 core và 1 GiB heap trên VM, đồng thời đọc ghi HDFS qua mạng ảo. Ngoài ra, cấu hình 1.000 game với 2 executor bị OOMKilled ở B9 trong 2/3 lần, và chỉ đạt khi tăng \code{memoryOverhead} (Mục~\ref{sec:l-oom}).
+
+\section{Khả năng mở rộng của Speed Layer (SC3)}
+\label{sec:sc3}
+
+Bộ phát tải phát lại review và CCU vào Kafka (dời timestamp về hiện tại) ở hai bậc tải 1.000 và 5.000 bản ghi/giây, mỗi bậc 60 giây, với trigger 10 giây và ghi vào Elasticsearch thật. Một job được coi là \textit{theo kịp} nếu thời gian xử lý mỗi micro-batch không vượt quá trigger; \textit{lag} là offset cuối của topic trừ offset đã xử lý, lấy giá trị đỉnh trong bậc tải.
+
+\begin{table}[H]
+\centering\small
+\caption{SC3 trên k3s, 1.000 game, bậc 5.000 bản ghi/giây (trung vị 3 lần)}
+\label{tab:sc3}
+\begin{tabular}{llrrrrr}
+\toprule
+Job & Executor & Thông lượng (rows/s) & e2e p50 (s) & e2e p95 (s) & Lag đỉnh (msg) & Theo kịp\\\midrule
+\multirow{3}{*}{S1} & 1 & 4.885 & 12,0 & 17,9 & 98.049 & 0/3\\
+ & 2 & 7.859 & 8,4 & 14,4 & 76.378 & 3/3\\
+ & 4 & 10.268 & 7,7 & 12,8 & 70.028 & 3/3\\\midrule
+\multirow{3}{*}{S2} & 1 & 9.918 & 8,6 & 14,3 & 75.163 & 3/3\\
+ & 2 & 11.212 & 7,2 & 12,9 & 71.525 & 3/3\\
+ & 4 & 13.038 & 7,0 & 12,4 & 68.589 & 3/3\\\midrule
+\multirow{3}{*}{S3} & 1 & 12.015 & 3,5 & 11,1 & 65.000 & 3/3\\
+ & 2 & 16.111 & 2,7 & 9,0 & 60.000 & 3/3\\
+ & 4 & 19.868 & 2,6 & 6,7 & 60.000 & 3/3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lớp speed mở rộng theo số executor.} Thông lượng của S1 tăng từ 4.885 lên 7.859 rồi 10.268 rows/s (2,1$\times$ với 4 executor). Với 1 executor, S1 không theo kịp tải 5.000 bản ghi/giây ở cả ba lượt, vì thông lượng tối đa của nó còn thấp hơn tải; từ 2 executor trở lên, nó theo kịp ở mọi lượt. Ở bậc 1.000 bản ghi/giây, cả ba job đều theo kịp chỉ với 1 executor.
+
+\paragraph{Độ trễ chủ yếu do trigger.} Độ trễ p95 xấp xỉ trigger 10 giây cộng thời gian xử lý một micro-batch. Lag đỉnh cũng xấp xỉ tải nhân với tổng trigger và thời gian batch, tức là lượng dữ liệu đang chờ đến lượt tự nhiên chứ không phải tồn đọng tích lũy. Như vậy hệ thống đáp ứng mục tiêu phát cảnh báo trong vòng 2 phút với dư địa lớn.
+
+\paragraph{Khác biệt giữa các job.} S3 nhanh hơn S1 và S2 vì bản ghi CCU nhỏ và các appid xen kẽ đều nhau. Trên local (Kafka 1 partition, \code{local[2]}), cả ba job theo kịp 5.000 bản ghi/giây ở mọi quy mô, và thông lượng S1/S2 chỉ dao động $\pm$7\% giữa 100 và 1.000 game: số game theo dõi ảnh hưởng rất ít tới lớp speed, vì nó chỉ xử lý dữ liệu mới.
+
+\section{Hiệu năng truy vấn của lớp Serving (SC4)}
+\label{sec:sc4}
+
+Thí nghiệm chạy đúng các truy vấn Elasticsearch của từng panel D1--D4 với 8 luồng đồng thời, 60 giây cho mỗi dashboard, trên ES 1 node với heap 512 MB (môi trường local).
+
+\begin{table}[H]
+\centering\small
+\caption{SC4: hiệu năng truy vấn theo dashboard (trung vị 3 lần; 100 / 500 / 1.000 game)}
+\label{tab:sc4}
+\begin{tabularx}{\textwidth}{l c c c L}
+\toprule
+Dashboard & qps & p50 (ms) & p95 (ms) & Số doc\\\midrule
+D1 Tổng quan & 435 / 174 / 102 & 7,8 / 15,4 / 92,4 & 71 / 100 / 190 & 63k / 228k / 373k\\
+D2 Chi tiết game & 402 / 356 / 331 & 8,5 / 9,7 / 11,9 & 75 / 81 / 82 & 131k / 537k / 896k\\
+D3 Thời gian thực & 1.061 / 1.020 / 903 & 5,5 / 6,1 / 7,0 & 23 / 17 / 20 & 1,9k / 8,0k / 12,8k\\
+D4 Cảnh báo \& xu hướng & 329 / 261 / 202 & 14,9 / 20,9 / 26,8 & 77 / 87 / 104 & 35k / 168k / 297k\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hai dashboard D1 và D2 thể hiện hai hành vi trái ngược. \textbf{D1 là nút thắt}: nó tổng hợp trên toàn bộ dữ liệu 5 năm, nên khi số doc tăng 5,9$\times$ thì thông lượng giảm 4,3$\times$, gần tỷ lệ thuận với lượng dữ liệu. \textbf{D2 gần như không bị ảnh hưởng} dù index lớn lên nhiều lần (131k lên 896k doc), vì mọi truy vấn của nó đều lọc theo một appid và Elasticsearch chỉ phải đọc phần dữ liệu của game đó. D3 nhanh nhất vì realtime view luôn nhỏ nhờ được dọn sau mỗi lần merge. Trong toàn bộ thí nghiệm không có truy vấn nào lỗi.
+
+\section{Khả năng chịu lỗi (FT1--FT6)}
+\label{sec:ft}
+
+\paragraph{Phương pháp đo.} Để đo mất dữ liệu một cách khách quan, FT1, FT2 và FT5 dùng một tiến trình \textbf{observer} chạy trên worker-3, tách khỏi các node bị gây lỗi. Observer liên tục gửi các bản ghi có ID riêng vào một topic 3 partition (RF=3, min ISR=2), ghi lại mọi lần Kafka xác nhận (ACK), đồng thời đọc đi đọc lại một file HDFS có 2 bản sao. Cuối buổi, observer đọc lại toàn bộ bản ghi đã ACK. ``Mất dữ liệu'' được định nghĩa là số bản ghi đã ACK mà không đọc lại được.
+
+\begin{table}[H]
+\centering\small
+\caption{Kết quả kiểm thử chịu lỗi trên k3s}
+\label{tab:ft}
+\begin{tabularx}{\textwidth}{l p{3.4cm} r r L}
+\toprule
+Bài & Lỗi gây ra & Phục hồi (s) & Mất dữ liệu & Quan sát\\\midrule
+FT1 & Xóa pod Kafka broker \code{kafka-0} & 31 & 0 & Pod Ready sau 20 s, ISR đủ 3 sau 31 s; đọc lại đủ 292/292 bản tin đã ACK\\
+FT2 & Xóa pod HDFS \code{datanode-0} & 51 & 0 & 3 lỗi đọc WebHDFS trong lúc chuyển; đủ 2 bản sao sau 51 s\\
+FT3a & Xóa pod Spark executor trong B2 & 5,0 & 0 & Executor thay thế sau 5 s; đối chiếu ID review không thiếu, không trùng\\
+FT3b & Xóa pod driver S1 (streaming) & 66,3 & 0 & Driver mới phục hồi từ checkpoint HDFS với \code{batch_id} nối tiếp; tổng ES 10 $\rightarrow$ 25 đúng như dự kiến\\
+FT4 & Xóa một data node ES (cụm 3 node, 1 replica) & 63 & 0 & Đọc đủ 1.200/1.200 tài liệu trong lúc mất node; cụm về \code{green} sau 63 s\\
+FT5 & Tắt nguồn VM \code{steam-worker-1} & 323,6 & 0 & Kafka giữ 137/137; 34 lỗi đọc HDFS trong sự cố; Ready lại 131 s sau khi bật VM\\
+FT6 & Mock API Steam trả 429 & -- & 0 & Crawler giãn nhịp và hoàn tất (chạy local)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Kết quả.} Cả sáu kịch bản đều \textbf{không mất bản ghi nào đã được xác nhận}, và mỗi kịch bản kiểm chứng một cơ chế khác nhau: replication của Kafka (FT1), replication của HDFS (FT2), cơ chế tính lại task của Spark (FT3a), checkpoint của streaming (FT3b), replica của Elasticsearch (FT4), và cơ chế giãn nhịp của crawler (FT6). FT5 là kịch bản nặng nhất vì mất cùng lúc một broker Kafka và một DataNode HDFS nằm trên cùng máy, nhưng Kafka vẫn giữ đủ 137/137 bản tin.
+
+\paragraph{Không mất dữ liệu không có nghĩa là không gián đoạn.} FT2 và FT5 ghi nhận lỗi đọc HDFS trong lúc client chuyển sang bản sao còn lại. Thời gian phục hồi của FT5 dài (323,6 giây) một phần vì Hyper-V cấp IP mới cho VM khi khởi động lại (Mục~\ref{sec:l-infra}). Ngoài ra, với StorageClass \code{local-path}, PVC gắn chặt vào máy ban đầu: khi máy mất, Kafka và HDFS tiếp tục phục vụ nhờ bản sao ở tầng ứng dụng trên các máy còn sống, chứ Kubernetes không di chuyển được dữ liệu. Bằng chứng (log observer, \code{fsck}, trạng thái node và pod, video) được lưu trong \code{tests/results/phase3-local-20261124/}.
+
+\section{Tổng hợp và thảo luận}
+\label{sec:eval-summary}
+
+Bảng~\ref{tab:eval-summary} tổng hợp kết quả theo bốn câu hỏi đánh giá.
+
+\begin{table}[H]
+\centering\small
+\caption{Tóm tắt kết quả theo các câu hỏi đánh giá}
+\label{tab:eval-summary}
+\begin{tabularx}{\textwidth}{p{2.6cm} L}
+\toprule
+Câu hỏi & Kết quả chính\\\midrule
+(E1) Batch & Speedup 2,81$\times$ với 4 executor ở 1.000 game (local chỉ 1,78$\times$); dữ liệu tăng 4,8$\times$ thì thời gian tăng 2,4$\times$. Ở 100 game, thêm executor có thể chậm hơn.\\
+(E2) Speed & Theo kịp 5.000 bản ghi/giây từ 2 executor, p95 dưới 15 s; thông lượng S1 tăng 2,1$\times$ từ 1 lên 4 executor.\\
+(E3) Serving & Dashboard lọc theo game (D2) gần như không đổi khi dữ liệu tăng; dashboard tổng hợp toàn cục (D1) giảm thông lượng gần tỷ lệ với số doc.\\
+(E4) Chịu lỗi & 6/6 kịch bản không mất dữ liệu đã xác nhận, kể cả tắt nguồn một worker; phục hồi trong 5--324 s.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nhìn chung, các đặc tính của kiến trúc đã được kiểm chứng bằng số đo: lớp batch mở rộng ngang khi dữ liệu đủ lớn, lớp speed giữ độ trễ thấp nhờ chỉ xử lý dữ liệu mới, và replication ở tầng ứng dụng bảo vệ dữ liệu khi mất máy. Cũng cần nói rõ những điểm hệ thống chưa tốt. Thời gian tuyệt đối trên k3s chậm hơn chạy trên một máy, do giới hạn tài nguyên mỗi executor và chi phí mạng ảo. Dashboard tổng hợp toàn cục là phần cần thêm tài nguyên Elasticsearch đầu tiên khi dữ liệu tăng. Và hệ thống vẫn còn các điểm lỗi đơn là NameNode HDFS, Elasticsearch của pipeline và k3s server.
+
+% =====================================================================
+\chapter{Bài học kinh nghiệm}
+\label{chap:lessons}
+% =====================================================================
+
+Trong quá trình xây dựng hệ thống, nhiều vấn đề chỉ lộ ra khi làm việc với dữ liệu thật và cụm máy thật. Chương này tổng kết những bài học quan trọng nhất; mỗi bài học được trình bày theo trình tự vấn đề, giải pháp, kết quả và điều rút ra.
+
+\section{Chất lượng nguồn dữ liệu quan trọng hơn khối lượng}
+\label{sec:l-source}
+
+\textbf{Vấn đề.} Bộ dữ liệu ban đầu (khoảng 1,1 triệu review) trộn Steam API, Kaggle/Hugging Face và SteamSpy để có ``đủ lớn''. Vì không ghi rõ bản ghi nào đến từ nguồn nào, số review mỗi ngày và các xu hướng bị lệch mà không giải thích được, kéo theo baseline của S2 cũng sai.
+
+\textbf{Giải pháp.} Chỉ dùng API chính thức, chọn game có phương pháp (Mục~\ref{sec:targets}), crawl tăng dần và đếm review theo ngày bằng histogram của Steam.
+
+\textbf{Kết quả.} Dữ liệu rõ nguồn gốc, và việc mở rộng từ 100 lên 1.000 game không phải thu lại dữ liệu cũ.
+
+\textbf{Rút ra:} nguồn gốc dữ liệu (lineage) cần được ưu tiên trước khối lượng; khi phân phối dữ liệu thật lệch mạnh, cách lấy mẫu phải được thiết kế chứ không thể để ngẫu nhiên.
+
+\section{Vấn đề file nhỏ ở tầng raw và clean}
+\label{sec:l2}
+
+\textbf{Vấn đề.} Crawler ghi file sau mỗi game để an toàn khi bị ngắt, và B2 ban đầu phân vùng review theo ngày. Ở 100 game, tầng raw có 1.421 file và \code{clean/reviews} có 9.587 file Parquet chỉ cho 87.407 review. HDFS và Spark tốn nhiều chi phí cho mỗi file, nên số file lớn làm chậm toàn bộ pipeline.
+
+\textbf{Giải pháp.} Gộp raw bằng \code{compact_raw.py}; phân vùng clean theo tháng; ghi với \code{partitionOverwriteMode=static} để dọn các thư mục của sơ đồ phân vùng cũ.
+
+\begin{table}[H]
+\centering\small
+\caption{Trước và sau khi xử lý file nhỏ (100 game, \texttt{local[4]})}
+\label{tab:smallfiles}
+\begin{tabular}{lrrr}
+\toprule
+& Trước & Sau & Thay đổi\\\midrule
+Raw: số file & 1.421 & 3 & $-99{,}8\%$\\
+\code{clean/reviews}: số file Parquet & 9.587 & 156 & $-98{,}4\%$\\
+\code{clean/reviews}: dung lượng & 197 MB & 41 MB & $-79\%$\\
+Thời gian B2 & 104 s & 34 s & $-67\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Rút ra:} khóa phân vùng cần chọn theo phân phối của dữ liệu, không chỉ theo cách truy vấn; ghi file thường xuyên để an toàn và gộp file định kỳ là hai việc tách biệt, cần làm cả hai.
+
+\section{Múi giờ và mốc cutoff khi hợp nhất view}
+
+\textbf{Vấn đề.} PySpark trả \code{datetime} theo giờ máy (UTC+7) mà không kèm múi giờ, Elasticsearch hiểu là UTC, nên realtime view bị lệch 7 giờ. Thêm vào đó, điều kiện \code{lte: "YYYY-MM-DD"} bị ES làm tròn lên cuối ngày, nên mỗi lần batch chạy lại xóa nhầm realtime của hôm nay.
+
+\textbf{Giải pháp.} Mọi mốc thời gian khi lưu trữ đều là UTC có ghi múi giờ; cutoff được ghi chính xác đến giây.
+
+\textbf{Kết quả.} Merge xóa đúng 4.576 cửa sổ của hôm qua và giữ nguyên 2.690 cửa sổ của hôm nay.
+
+\textbf{Rút ra:} ranh giới giữa batch và realtime là chỗ dễ sai nhất của Kiến trúc Lambda; cần chuẩn hóa UTC ở mọi ranh giới giữa các hệ thống.
+
+\section{Kiểm chứng phép đo trước khi tin kết quả}
+
+\textbf{Vấn đề.} Lượt SC3 đầu tiên lấy lag từ \code{maxOffsetsBehindLatest}; vì không đặt \code{maxOffsetsPerTrigger}, chỉ số này luôn bằng 0. Lượt đo lại bị ảnh hưởng do laptop chuyển sang chế độ ngủ, và một producer Python chỉ gửi được 3.300--3.900 bản ghi/giây, thấp hơn tải mục tiêu.
+
+\textbf{Giải pháp.} Tự tính lag từ offset; thêm chỉ số \code{final_lag}; dùng nhiều producer song song; ghi tải thực tế bên cạnh tải mục tiêu; giữ lại CSV của các lượt đo sai.
+
+\textbf{Kết quả.} Phép đo mới phát hiện đúng trường hợp S1 với 1 executor không theo kịp, trong khi cách đo cũ báo là ``theo kịp''.
+
+\textbf{Rút ra:} một metric luôn bằng 0 là dấu hiệu phép đo sai; và bản thân bộ phát tải cũng có thể là nút thắt.
+
+\section{Executor hết bộ nhớ do vùng nhớ ngoài heap}
+\label{sec:l-oom}
+
+\textbf{Vấn đề.} Cấu hình 1.000 game với 2 executor bị OOMKilled ở B9 trong 2/3 lần, dù heap JVM chưa đầy. Nguyên nhân là bộ nhớ ngoài heap (Python worker, buffer của CountVectorizer) vượt mức overhead 512 MiB, và Kubernetes giết pod khi tổng bộ nhớ vượt giới hạn.
+
+\textbf{Giải pháp.} Giữ heap 1 GiB và tăng overhead lên 768 MiB: cả hai lượt chạy lại đều đạt. Lượt chạy này được ghi tách khỏi ma trận thí nghiệm ban đầu.
+
+\textbf{Rút ra:} giới hạn bộ nhớ của pod bằng heap cộng overhead; với PySpark, tăng overhead hiệu quả hơn tăng heap; và ít executor hơn nghĩa là mỗi executor phải gánh nhiều dữ liệu hơn.
+
+\section{Hạ tầng cụm tự dựng: quorum Kafka và địa chỉ IP}
+\label{sec:l-infra}
+
+\textbf{Vấn đề.} Kafka của bản demo được format với quorum KRaft chỉ có một controller; chỉ đổi \code{replicas=3} không tạo được quorum ba controller. Ở FT5, Hyper-V cấp IP mới cho VM khởi động lại, khiến node ở trạng thái \code{NotReady} lâu.
+
+\textbf{Giải pháp.} Tạo namespace và PVC mới, format quorum ba controller ngay từ đầu; cập nhật IP cho k3s agent; dựa vào bản sao ở tầng ứng dụng trong lúc node chưa trở lại.
+
+\textbf{Rút ra:} node trong cụm cần địa chỉ ổn định; quorum là trạng thái được ghi trên đĩa chứ không phải cấu hình có thể đổi tùy ý; với ổ đĩa cục bộ, khả năng chịu lỗi đến từ replication của ứng dụng, còn Kubernetes chỉ khởi động lại pod.
+
+\section{Báo động giả ở game ít review}
+\label{sec:l-alarm}
+
+\textbf{Vấn đề.} Với game ít review, độ lệch chuẩn $\sigma$ tính từ dữ liệu gần bằng 0, nên chỉ 2--3 review chê đã vượt ngưỡng $\mu + 3\sigma$.
+
+\textbf{Giải pháp.} Thêm thành phần Poisson vào $\sigma$ (Công thức~\eqref{eq:sigma}), đặt ngưỡng tối thiểu 10 review chê, yêu cầu \% tích cực giảm ít nhất 20 điểm, và dùng tỷ lệ trọn đời làm baseline khi baseline có dưới 30 review.
+
+\textbf{Kết quả.} Demo trên dữ liệu thật không có cảnh báo giả; 453 giờ cảnh báo trong 15 ngày đều rơi vào các game lớn có biến cố thật.
+
+\textbf{Rút ra:} luật thống kê trên số đếm nhỏ cần một mô hình phương sai phù hợp và các ngưỡng tuyệt đối.
+
+\section{Các bài học khác}
+
+\begin{itemize}
+  \item \textbf{Tương thích phiên bản.} Hive Metastore 4.x không dùng được với Spark 3.5 (client Hive 2.3); phải dùng HMS 3.1.3.
+  \item \textbf{Topic compacted.} Khóa phải tách theo loại bản ghi; dùng chung \code{appid} sẽ làm các loại bản ghi đè lên nhau.
+  \item \textbf{Image bất biến.} Tag gắn với commit và import cùng một archive vào mọi node; không dùng tag \code{latest}.
+  \item \textbf{Kết quả tái lập được.} K-Means cho kết quả khác nhau giữa các máy do thứ tự partition; cần gom về một partition và sắp theo \code{appid}.
+  \item \textbf{Dữ liệu demo.} Sự kiện demo có nhãn riêng và bị B2 loại, nên không làm bẩn dữ liệu batch.
+  \item \textbf{Speedup trên một máy.} \code{local[N]} không giới hạn CPU của JVM và Python worker; số đo trên một máy không thay thế được số đo trên cụm.
+  \item \textbf{Quy ước số liệu.} Dùng một mẫu CSV chung, lấy trung vị 3 lần, và mọi con số trong báo cáo phải truy được về CSV hoặc notebook.
+\end{itemize}
+
+% =====================================================================
+\chapter{Kết luận và hướng phát triển}
+\label{chap:conclusion}
+% =====================================================================
+
+\section{Kết luận}
+
+Đề tài đã xây dựng một hệ thống phân tích trải nghiệm người chơi game trên Steam theo Kiến trúc Lambda, từ thu thập, lưu trữ, xử lý, truy vấn đến trực quan hóa, và triển khai trên một cụm Kubernetes bốn máy ảo. Xuất phát điểm của thiết kế là hai yêu cầu trái ngược của bài toán: cần tổng hợp chính xác trên toàn bộ lịch sử, đồng thời phải phát hiện biến cố ngay khi xảy ra. Kiến trúc Lambda đáp ứng cả hai bằng hai nhánh xử lý đọc từ cùng một hàng đợi Kafka, và hợp nhất kết quả bằng một mốc thời gian chính xác để không cửa sổ nào bị tính hai lần.
+
+Kết quả của đề tài có thể tóm tắt thành bốn phát hiện chính.
+
+\textit{Thứ nhất}, về dữ liệu, chất lượng nguồn quan trọng hơn khối lượng. Chỉ dùng API chính thức và lấy mẫu phân tầng giúp bộ dữ liệu 1.000 game rõ nguồn gốc, phủ đều các tầng game, và mở rộng được mà không phải thu lại.
+
+\textit{Thứ hai}, về khả năng mở rộng, mở rộng ngang có hiệu quả khi dữ liệu đủ lớn. Lớp batch đạt speedup 2,81$\times$ với 4 executor ở 1.000 game, thời gian tăng chậm hơn khối lượng dữ liệu, còn lớp speed theo kịp 5.000 bản ghi/giây từ 2 executor với độ trễ p95 dưới 15 giây. Ngược lại, ở quy mô nhỏ, thêm executor có thể làm hệ thống chậm đi.
+
+\textit{Thứ ba}, về chịu lỗi, replication ở tầng ứng dụng là cơ chế bảo vệ dữ liệu chính. Cả sáu kịch bản, kể cả tắt nguồn một máy worker, đều không mất bản ghi nào đã được xác nhận, dù có gián đoạn đọc ngắn trong lúc chuyển sang bản sao.
+
+\textit{Thứ tư}, về giá trị nghiệp vụ, các phương pháp đơn giản vẫn rút ra được tri thức hữu ích: gian lận, lỗi và server là các khía cạnh bị chê nhiều nhất; người bỏ sớm chê nhiều nhất; tỷ lệ tích cực trọn đời che giấu biến động gần đây; và mức giảm giá không liên quan tới mức tăng chú ý.
+
+\section{Những kết quả đạt được}
+
+\begin{enumerate}
+  \item Xây dựng bộ dữ liệu 1.000 game từ bảy endpoint chính thức của Steam (1.484.774 bản ghi review thô, 171.673 snapshot CCU), với cơ chế crawl tăng dần và lấy mẫu phân tầng (Chương~\ref{chap:data}).
+  \item Cài đặt đầy đủ các thành phần của kiến trúc tham chiếu: Kafka ba broker, HDFS ba tầng, chín job batch, ba job streaming, Elasticsearch 15 index, Spark SQL, bốn dashboard Kibana và vòng phản hồi (Chương~\ref{chap:arch}).
+  \item Triển khai trên cụm k3s bốn VM với các thành phần có trạng thái trải trên nhiều node, image gắn với commit và cấu hình tách khỏi mã nguồn (Chương~\ref{chap:deploy}).
+  \item Trả lời năm câu hỏi nghiệp vụ bằng số liệu, kèm cỡ mẫu, hạn chế và đề xuất ứng dụng cho từng nhóm người dùng (Chương~\ref{chap:analysis}).
+  \item Đánh giá khả năng mở rộng trên ma trận 3 quy mô $\times$ 3 mức executor $\times$ 3 lần, và kiểm thử chịu lỗi với sáu kịch bản có bằng chứng lưu lại (Chương~\ref{chap:eval}).
+\end{enumerate}
+
+\section{Hạn chế}
+\label{sec:limits}
+
+\paragraph{Dữ liệu.} Bộ 1.000 game được chọn có phương pháp nên \textbf{không đại diện cho toàn bộ Steam}. Dữ liệu được thu trong 12/11--26/11 (11 ngày có dữ liệu, không liên tục), chưa đạt mục tiêu thu CCU liên tục ít nhất 14 ngày, nên baseline CCU còn ít mẫu.
+
+\paragraph{Hạ tầng.} Bốn VM chạy trên cùng một host vật lý, nên tắt VM chỉ mô phỏng việc mất node chứ không phải mất máy thật. NameNode, Elasticsearch của pipeline và k3s server vẫn là điểm lỗi đơn, và một số thành phần đã được thu gọn so với thiết kế gốc (Mục~\ref{sec:reduced}).
+
+\paragraph{Phương pháp.} Phân tích văn bản chỉ áp dụng cho review tiếng Anh (khoảng 37\% số review). Phân tích tác động của giảm giá không có nhóm đối chứng và trùng mùa sale, nên chỉ là quan sát tương quan.
+
+\section{Hướng phát triển}
+
+\begin{enumerate}
+  \item \textbf{Dữ liệu liên tục hơn.} Thu CCU liên tục ít nhất 14 ngày bằng CronJob trên cụm để baseline ổn định, và bật lại vòng phản hồi trending.
+  \item \textbf{Loại bỏ điểm lỗi đơn.} Nâng HDFS lên 3 DataNode với replication 3, Elasticsearch của pipeline lên 3 node, thêm HA cho NameNode và k3s server, và cấp IP tĩnh cho các node.
+  \item \textbf{Giám sát liên tục.} Triển khai Prometheus và Grafana trên cụm.
+  \item \textbf{Tăng tốc nút thắt B5.} Chuyển B5 sang Pandas UDF hoặc thư viện JVM để giảm chi phí tuần tự hóa giữa JVM và Python, và dùng mô hình cảm xúc đa ngôn ngữ để phân tích được cả review không phải tiếng Anh.
+\end{enumerate}
+
+\section{Phân công công việc}
+
+\begin{table}[H]
+\centering\small
+\caption{Phân công công việc}
+\label{tab:tasks}
+\begin{tabularx}{\textwidth}{l L}
+\toprule
+Thành viên & Công việc\\\midrule
+Nguyễn Quang Kiên (trưởng nhóm) & Kiến trúc, tích hợp pipeline, phân tích B6/B8, 5 câu hỏi nghiệp vụ, review PR, tổng hợp báo cáo\\
+\fillme{(Họ)} Hải Long & Crawler, chọn game, thu thập và đóng gói dữ liệu, đo chi phí crawl\\
+\fillme{(Họ)} Mạnh Hùng & Batch layer B2--B9, xử lý file nhỏ, SC1/SC2, mô hình B9\\
+\fillme{(Họ)} Mai Kiên & Speed layer S1--S3, Elasticsearch, dashboard Kibana, SC3/SC4\\
+\fillme{(Họ)} Nhật Trung & Cụm k3s trên Hyper-V, FT1--FT5, số liệu tài nguyên\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibitem{marz2015} N. Marz and J. Warren, \textit{Big Data: Principles and Best Practices of Scalable Realtime Data Systems}. Manning Publications, 2015.
+\bibitem{lin2017} J. Lin, ``The lambda and the kappa,'' \textit{IEEE Internet Computing}, vol. 21, no. 5, pp. 60--66, 2017.
+\bibitem{kafka} J. Kreps, N. Narkhede, and J. Rao, ``Kafka: A distributed messaging system for log processing,'' in \textit{Proc. NetDB}, 2011. Tài liệu KRaft: \url{https://kafka.apache.org/39/operations/kraft/}.
+\bibitem{hdfs} K. Shvachko, H. Kuang, S. Radia, and R. Chansler, ``The Hadoop distributed file system,'' in \textit{Proc. IEEE MSST}, 2010, pp. 1--10.
+\bibitem{spark} M. Zaharia et al., ``Resilient distributed datasets: A fault-tolerant abstraction for in-memory cluster computing,'' in \textit{Proc. USENIX NSDI}, 2012. Spark on Kubernetes 3.5.7: \url{https://spark.apache.org/docs/3.5.7/running-on-kubernetes.html}.
+\bibitem{structured} M. Armbrust et al., ``Structured Streaming: A declarative API for real-time applications in Apache Spark,'' in \textit{Proc. ACM SIGMOD}, 2018, pp. 601--613.
+\bibitem{es} Elastic, \textit{Elasticsearch Guide 8.x}. \url{https://www.elastic.co/guide/en/elasticsearch/reference/8.19/}.
+\bibitem{vader} C. J. Hutto and E. Gilbert, ``VADER: A parsimonious rule-based model for sentiment analysis of social media text,'' in \textit{Proc. ICWSM}, 2014.
+\bibitem{steamapi} Valve Corporation, \textit{Steamworks Web API Reference}. \url{https://partner.steamgames.com/doc/webapi}.
+\end{thebibliography}
+
+% =====================================================================
+\appendix
+
+\chapter{Mã nguồn và cấu trúc dự án}
+\label{app:code}
+
+Repository: \url{https://github.com/Ragnarok-84/steam-player-insights}. Môi trường: Python 3.11, JDK 17, PySpark 3.5.7; các thư viện được chốt phiên bản trong \code{requirements*.txt}.
+
+\begin{lstlisting}[language={},caption={Cấu trúc dự án},numbers=none]
+steam-player-insights/
+|-- pipeline.py              # Diem chay chung moi job: python pipeline.py <lenh>
+|-- crawlers/                # reviews, ccu, appdetails, store, histogram, applist,
+|   `-- common/              #   rate limiter, review_state (crawl tang dan)
+|-- processing/
+|   |-- common/              # SparkSession, doc raw, ghi Parquet/Hive, es_writer
+|   |-- batch/               # b1_ingest_raw ... b9_sentiment_classifier
+|   |-- streaming/           # s1, s2_review_bombing_detector, s3_ccu_spike_detector
+|   `-- serving/merge_views.py
+|-- storage/                 # mapping 15 index ES, script HDFS, truy van Hive mau
+|-- dashboards/              # setup_kibana.py (Vega, D1-D4)
+|-- k8s/                     # demo/, fault-test/, phase3/, kafka/, hdfs/, spark/ ...
+|-- infra/k3s/               # install-node.sh, render_phase3.py, FAULT_TEST.md
+|-- containers/              # Dockerfile.spark, Dockerfile.crawler
+|-- scripts/                 # k3s-fault-test.sh, compact_raw.py
+|-- tests/                   # unit/, scalability/, fault_tolerance/, results/
+`-- notebooks/               # 01 EDA, 02 cam xuc, 03 kiem thu, 04 cau hoi nghiep vu
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={Khử trùng và gắn cờ review trong B2 (rút gọn)}]
+def latest_per_key(df, keys, order_cols):
+    w = Window.partitionBy(*keys).orderBy(*[col(c).desc_nulls_last() for c in order_cols])
+    return df.withColumn("_rn", row_number().over(w)).filter(col("_rn") == 1).drop("_rn")
+
+dedup = latest_per_key(parsed, ["recommendationid"], ["timestamp_updated", "ingest_timestamp"])
+flagged = (processed.join(dup_counts, "text_hash", "left")
+    .withColumn("is_suspicious",
+        (coalesce(col("playtime_at_review"), lit(0.0)) < SUSPICIOUS_PLAYTIME_MINUTES)
+        | (coalesce(col("num_reviews"), lit(0)) == 1)
+        | coalesce(col("received_for_free"), lit(False))
+        | ((col("text_dup_count") >= DUPLICATE_TEXT_THRESHOLD) & (col("review_length") > 0)))
+    .withColumn("ym", date_format(col("dt"), "yyyy-MM")))
+write_table(spark, flagged.repartition("ym"), f"{clean_root}/reviews", "clean_reviews",
+            partition_by=["ym"], partition_overwrite_mode="static")
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python,caption={Cửa sổ và luật review bombing trong S2 (rút gọn)}]
+windowed = (reviews.withWatermark("event_time", "15 minutes")
+    .groupBy(window(col("event_time"), "60 minutes", "10 minutes"), col("appid"))
+    .agg(count("*").alias("total_reviews"),
+         count(when(~col("voted_up"), 1)).alias("negative_reviews"), ...))
+
+def detect(windowed, baseline):
+    j = windowed.join(baseline, "appid", "left")
+    has_base = col("neg_per_hour_mean").isNotNull()
+    threshold = col("neg_per_hour_mean") + lit(SIGMA) * col("neg_per_hour_std")
+    rule_baseline = (has_base & (col("negative_reviews") >= MIN_NEGATIVE)
+        & (col("negative_reviews") > threshold)
+        & (col("positive_ratio") < col("baseline_positive_ratio") - DROP_POINTS))
+    rule_fallback = (~has_base) & (col("total_reviews") >= FALLBACK_MIN_REVIEWS) \
+                    & (col("positive_ratio") <= FALLBACK_MAX_POSITIVE)
+    return j.filter(rule_baseline | rule_fallback)
+\end{lstlisting}
+
+\chapter{Lệnh triển khai trên k3s}
+\label{app:cmd}
+
+\begin{lstlisting}[language=bash,caption={Triển khai hạ tầng và chạy một cấu hình batch}]
+kubectl create secret generic steam-api --from-literal=STEAM_API_KEY='YOUR_KEY'
+bash scripts/k3s-fault-test.sh label-nodes steam-server steam-worker-1 steam-worker-2
+kubectl apply --dry-run=server -k k8s/fault-test
+bash scripts/k3s-fault-test.sh deploy
+bash scripts/k3s-fault-test.sh status      # ISR du 3, HDFS "Live datanodes (2)"
+kubectl label node steam-worker-3 steam.insights/compute=true
+
+python3 infra/k3s/render_phase3.py batch --name p3-batch-1000-e4 \
+  --image localhost/steam-spark:k3s-20261124-1d45953 \
+  --revision "$sha" --scale 1000 --executors 4 > p3-batch-1000-e4.json
+kubectl create -f p3-batch-1000-e4.json
+kubectl -n steam-ft top pods -l steam-benchmark=p3-batch-1000-e4
+\end{lstlisting}
+
+\begin{table}[H]
+\centering\small
+\caption{Các dịch vụ và cách truy cập}
+\label{tab:services}
+\begin{tabular}{lll}
+\toprule
+Dịch vụ & Truy cập & Ghi chú\\\midrule
+Kibana & \url{http://localhost:5601} & D1--D4\\
+Elasticsearch & \url{http://localhost:9200} & 15 index\\
+Spark UI & cổng 4040 của pod driver & \code{kubectl port-forward}\\
+HDFS NameNode UI & cổng 9870 & \code{hdfs dfsadmin -report}\\
+Kafka & \code{kafka:9092} trong cụm & \code{kafka-topics.sh --describe}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Đối chiếu Logistic Regression và VADER (B9)}
+\label{app:b9}
+
+Phần này là phụ và được đặt ở phụ lục vì môn học không tập trung vào mô hình học máy. Mục đích của B9 là kiểm tra xem phương pháp VADER dùng trong B5 sai lệch đến mức nào so với một mô hình được huấn luyện trên chính dữ liệu Steam.
+
+Pipeline MLlib gồm: RegexTokenizer $\rightarrow$ StopWordsRemover (giữ lại các từ phủ định) $\rightarrow$ CountVectorizer (\code{minDF=20}) $\rightarrow$ IDF $\rightarrow$ LogisticRegression (\code{regParam=0.1}, trọng số lớp cân bằng). Tập train/test được chia 80/20 \textbf{theo thời gian} để tránh rò rỉ thông tin từ tương lai, và VADER được chấm trên cùng tập test.
+
+\begin{table}[H]
+\centering\small
+\caption{B9 so với VADER trên cùng tập test}
+\label{tab:b9}
+\begin{tabular}{llrrrrr}
+\toprule
+Quy mô & Mô hình & Train / test & Accuracy & F1 & F1 lớp chê & AUC\\\midrule
+\multirow{2}{*}{100} & LogReg & \multirow{2}{*}{43.658 / 10.929} & 0,821 & 0,822 & 0,715 & 0,874\\
+ & VADER & & 0,668 & 0,679 & 0,558 & 0,734\\\midrule
+\multirow{2}{*}{500} & LogReg & \multirow{2}{*}{156.797 / 39.154} & 0,852 & 0,851 & 0,737 & 0,897\\
+ & VADER & & 0,688 & 0,700 & 0,547 & 0,741\\\midrule
+\multirow{2}{*}{1.000} & LogReg & \multirow{2}{*}{237.747 / 59.435} & 0,860 & 0,860 & 0,727 & 0,901\\
+ & VADER & & 0,700 & 0,715 & 0,526 & 0,747\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Logistic Regression hơn VADER 15--16 điểm accuracy ở mọi quy mô, và chỉ số trên k3s trùng với local đến 4 chữ số thập phân. Điều này cho thấy điểm VADER chỉ nên dùng như một tín hiệu bổ sung, còn nhãn thích/không thích của Steam vẫn là thước đo chính. Các từ âm có trọng số lớn nhất ở quy mô 1.000 game là \textit{boring, abandoned, unplayable, refunded, waste, worst, crashes}; 21/30 từ âm hàng đầu cũng nằm trong top từ khóa tiêu cực TF-IDF của B5, khớp với kết quả của từ điển khía cạnh.
+
+\end{document}

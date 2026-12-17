@@ -49,8 +49,15 @@ def vl(title, data, mark, encoding, transform=None):
     return spec
 
 
-def date_hist(field, interval, **sub):
-    a = {"date_histogram": {"field": field, "calendar_interval": interval, "min_doc_count": 1}}
+def date_hist(field, interval, min_doc_count=1, **sub):
+    a = {"date_histogram": {"field": field, "calendar_interval": interval, "min_doc_count": min_doc_count}}
+    if sub:
+        a["aggs"] = sub
+    return a
+
+
+def fixed_date_hist(field, interval, **sub):
+    a = {"date_histogram": {"field": field, "fixed_interval": interval, "min_doc_count": 1}}
     if sub:
         a["aggs"] = sub
     return a
@@ -110,8 +117,8 @@ PANELS = {
                                                               {"term": {"period": "week"}}, time_field="period_start"),
                              {"type": "line", "point": True},
                              {"x": {"field": "key", **T, "title": "Tuần"}, "y": {"field": "positive_pct", "type": "quantitative", "title": "% tích cực"}}, POS_RATIO),
-    "d2_ccu": vl("CCU trung bình / đỉnh theo ngày", es_data("batch_game_daily", date_hist("dt", "day", avg=a("avg_ccu"), peak=m("peak_ccu")), time_field="dt"),
-                 {"type": "line"},
+    "d2_ccu": vl("CCU trung bình và cao nhất theo ngày", es_data("batch_game_daily", date_hist("dt", "day", min_doc_count=0, avg=a("avg_ccu"), peak=m("peak_ccu")), time_field="dt"),
+                 {"type": "line", "point": True},
                  {"x": {"field": "key", **T, "title": "Ngày"}, "y": {"field": "value", "type": "quantitative", "title": "CCU"},
                   "color": {"field": "metric", "type": "nominal"}},
                  [{"fold": ["avg.value", "peak.value"], "as": ["metric", "value"]}]),
@@ -124,14 +131,22 @@ PANELS = {
                              "color": {"field": "loai", "type": "nominal", "scale": {"range": ["#d6604d", "#4393c3"]}}},
                      [{"fold": ["neg.value", "pos.value"], "as": ["loai", "value"]}]),
     # D3 Thời gian thực
-    "d3_reviews_5m": vl("Review mới mỗi 5 phút", es_data("realtime_game_metrics", date_hist("window_start", "hour", r=s("review_count_window")),
+    "d3_reviews_5m": vl("Số review trong mỗi cửa sổ 5 phút", es_data("realtime_game_metrics", fixed_date_hist("window_start", "5m", r=s("review_count_window")),
                                                          {"term": {"metric_type": "reviews"}}, {"term": {"window_size": "5m"}}, time_field="window_start"),
-                        "bar", {"x": {"field": "key", **T, "title": "Giờ"}, "y": {"field": "r.value", "type": "quantitative", "title": "Review"}}),
-    "d3_positive_60m": vl("% tích cực cửa sổ 60 phút", es_data("realtime_game_metrics", date_hist("window_start", "hour", p=a("positive_ratio_percent")),
-                                                               {"term": {"metric_type": "reviews"}}, {"term": {"window_size": "60m"}}, time_field="window_start"),
+                        "bar", {"x": {"field": "key", **T, "title": "Bắt đầu cửa sổ 5 phút"},
+                                "x2": {"field": "window_end"},
+                                "y": {"field": "r.value", "type": "quantitative", "title": "Review"},
+                                "tooltip": [{"field": "key", **T, "title": "Bắt đầu"},
+                                            {"field": "window_end", **T, "title": "Kết thúc"},
+                                            {"field": "r.value", "type": "quantitative", "title": "Review"}]},
+                        [{"calculate": "datum.key + 300000", "as": "window_end"}]),
+    "d3_positive_60m": vl("% tích cực trong cửa sổ 60 phút (cập nhật mỗi 5 phút)",
+                          es_data("realtime_game_metrics", fixed_date_hist("window_start", "5m", pos=s("positive_count_window"), tot=s("review_count_window")),
+                                  {"term": {"metric_type": "reviews"}}, {"term": {"window_size": "60m"}}, time_field="window_start"),
                           {"type": "line", "point": True},
-                          {"x": {"field": "key", **T}, "y": {"field": "p.value", "type": "quantitative", "title": "% tích cực", "scale": {"domain": [0, 100]}}}),
-    "d3_top_ccu_now": vl("CCU hiện tại — top game", es_data("realtime_game_metrics", terms("appid", 15, {"c": "desc"}, c=m("current_ccu")),
+                          {"x": {"field": "key", **T, "title": "Bắt đầu cửa sổ 60 phút"},
+                           "y": {"field": "positive_pct", "type": "quantitative", "title": "% tích cực", "scale": {"domain": [0, 100]}}}, POS_RATIO),
+    "d3_top_ccu_now": vl("Top game theo CCU trung bình 10 phút cao nhất trong khoảng chọn", es_data("realtime_game_metrics", terms("appid", 15, {"c": "desc"}, c=m("current_ccu")),
                                                            {"term": {"metric_type": "ccu"}}, time_field="window_start"),
                          "bar", {"y": {"field": "key", "type": "nominal", "sort": "-x", "title": "appid"}, "x": {"field": "c.value", "type": "quantitative", "title": "CCU"}}),
     # D4 Cảnh báo & xu hướng
